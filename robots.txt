@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://masrouri-verify.github.io/masrouri-verify/sitemap.xml
