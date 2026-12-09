@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -451,17 +450,14 @@
     }
   }
 
-  // جایگزینی نمایش کارت‌ها با نسخه قیمت‌دار
   window.renderCoins = paintCards;
 
   paintCards();
 
   updatePrices();
 
-  // منبع قیمت طبق اطلاعات منتشرشده هر ۳۰ دقیقه به‌روزرسانی می‌شود.
   window.setInterval(updatePrices, 30 * 60 * 1000);
 
-  // اتصال قیمت به صفحه استعلام
   if (typeof window.showCoin === "function") {
     const originalShowCoin = window.showCoin;
 
