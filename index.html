@@ -4,338 +4,569 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a3a">
-<title>بورس سکه مسروری | MASROURI COIN | قیمت و استعلام اصالت سکه</title>
-<meta name="description" content="بورس سکه مسروری در بروجن؛ معرفی سکه‌های بانکی و عادی، مشاهده وزن و عیار ۹۰۰، قیمت روز و استعلام شناسه اختصاصی سکه.">
+<title>بورس سکه مسروری | MASROURI COIN</title>
+<meta name="description" content="بورس سکه مسروری در بروجن؛ مشاهده قیمت سکه‌های بانکی و عادی، نمودار بازار، مقایسه و استعلام اصالت با QR اختصاصی.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="MASROURI COIN">
 <meta name="google-site-verification" content="5QYOvqYgS_BMMlTsnU3Gj9B-1YHIaTfBGzUORjOjjn0">
 <link rel="canonical" href="https://masrouri-verify.github.io/masrouri-verify/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fa_IR">
-<meta property="og:site_name" content="MASROURI COIN">
-<meta property="og:title" content="بورس سکه مسروری | MASROURI COIN">
-<meta property="og:description" content="معرفی سکه‌های مسروری، مشاهده مشخصات و قیمت و استعلام شناسه اختصاصی هر سکه.">
-<meta property="og:url" content="https://masrouri-verify.github.io/masrouri-verify/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="بورس سکه مسروری">
-<meta name="twitter:description" content="سامانه معرفی و استعلام سکه‌های مسروری">
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@graph":[
-    {
-      "@type":"WebSite",
-      "@id":"https://masrouri-verify.github.io/masrouri-verify/#website",
-      "url":"https://masrouri-verify.github.io/masrouri-verify/",
-      "name":"بورس سکه مسروری",
-      "alternateName":"MASROURI COIN",
-      "inLanguage":"fa-IR"
-    },
-    {
-      "@type":"Store",
-      "@id":"https://masrouri-verify.github.io/masrouri-verify/#store",
-      "name":"بورس سکه مسروری",
-      "url":"https://masrouri-verify.github.io/masrouri-verify/",
-      "telephone":"+989131839848",
-      "sameAs":["https://www.instagram.com/Bourse_seke_masrouri/"],
-      "address":{
-        "@type":"PostalAddress",
-        "streetAddress":"خیابان طالقانی میانی، نرسیده به بانک ملت",
-        "addressLocality":"بروجن",
-        "addressRegion":"چهارمحال و بختیاری",
-        "addressCountry":"IR"
-      }
-    }
-  ]
-}
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--navy:#071a3a;--navy2:#102c58;--gold:#d5a64b;--goldlight:#f6d98d;--ink:#172b49;--muted:#718096;--line:#e5eaf2}
+:root{
+ --navy:#071a3a;--navy2:#102c58;--gold:#d5a64b;
+ --goldlight:#f6d98d;--bg:#f5f7fb;--card:#fff;
+ --ink:#172b49;--muted:#718096;--line:#e5eaf2;
+ --green:#16845b;--red:#c34242;
+}
+body.dark{
+ --bg:#081326;--card:#101f36;--ink:#edf3fc;
+ --muted:#a9b8cc;--line:#263954;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#f7f9fc;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;transition:.2s}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.topbar{background:var(--navy);color:#fff;padding:10px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
+.topbar{background:#041329;color:white;padding:9px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
 .topbar a,footer a{color:var(--goldlight)}
-.nav{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:13px 5%;gap:15px;flex-wrap:wrap;box-shadow:0 4px 18px #071a3a0c;border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-direction:column;gap:3px}
-.brand strong{color:var(--navy);font-size:22px;font-weight:900}
-.brand small{color:#9a6b1c;font-size:11px;font-weight:800}
-.navlinks{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:12px}
-.navlinks a:hover{color:#b47c1c}
-.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--navy);color:white;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
-.btn:hover{background:var(--navy2);transform:translateY(-1px)}
-.btn.gold{background:linear-gradient(120deg,#f4d28c,#c18a2e);color:var(--navy)}
-.hero{background:radial-gradient(ellipse at 15% 15%,#183d70 0,transparent 43%),linear-gradient(120deg,#06152e,#0c2850 65%,#06152e);color:#fff;padding:65px 6%;text-align:center}
-.hero-inner{max-width:900px;margin:auto}
-.eyebrow{color:#b47c1c;font-size:12px;font-weight:800}
+.nav{position:sticky;top:0;z-index:20;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:15px;flex-wrap:wrap;box-shadow:0 4px 18px #071a3a12;border-bottom:1px solid var(--line)}
+.brand strong{display:block;color:var(--gold);font-size:21px;font-weight:900}
+.brand small{color:var(--muted);font-size:10px}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+.navlinks a:hover{color:var(--gold)}
+.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--navy);color:white;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:linear-gradient(120deg,#f4d28c,#c18a2e);color:#071a3a}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#a83232}
+.hero{background:radial-gradient(ellipse at 15% 15%,#183d70,transparent 43%),linear-gradient(120deg,#06152e,#0c2850 65%,#06152e);color:white;padding:55px 6%;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:10px 0;font-weight:900}
+.hero-sub{color:var(--goldlight);font-size:clamp(18px,3vw,26px);font-weight:800}
+.hero p{max-width:760px;margin:17px auto;line-height:2.3;color:#e2e9f5;font-size:13px}
+.eyebrow{color:#b47c1c;font-size:11px;font-weight:900}
 .hero .eyebrow{color:#f2c46e}
-.hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;margin:12px 0}
-.hero-sub{display:block;color:#f5d58e;font-size:clamp(19px,3vw,28px);font-weight:800}
-.hero p{color:#e2e9f5;max-width:760px;margin:18px auto;line-height:2.4;font-size:14px}
-.hero-en{color:#d9b96f;font-size:11px;font-weight:700;letter-spacing:3px;direction:ltr}
-.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.features{background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:22px 5%;gap:10px;border-bottom:1px solid var(--line)}
-.feature{text-align:center;padding:8px;border-left:1px solid var(--line)}
-.feature:last-child{border:0}
-.feature b{display:block;margin:5px 0;font-size:14px}
-.feature small{color:var(--muted);font-size:11px}
-.section{padding:42px 5%}
-.section-head{text-align:center;margin-bottom:25px}
-.section-head h2{margin:7px 0;color:var(--navy);font-size:27px;font-weight:900}
-.section-head p{color:var(--muted);font-size:13px;line-height:2}
-.price-panel{margin:0 0 18px;padding:15px 18px;background:#fff;border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.price-panel strong{color:var(--navy);font-size:18px}
-.price-panel p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:2}
-.price-status{font-size:11px;color:#68788e;line-height:2}
-.filters{display:grid;grid-template-columns:minmax(180px,1fr) 190px auto;gap:10px;margin-bottom:18px}
-.filters input,.filters select{width:100%;border:1px solid #dce4ef;border-radius:11px;background:#fff;padding:12px;color:var(--navy);outline:none}
-.filters input:focus,.filters select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5a64b25}
-.results-count{font-size:12px;color:var(--muted);margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{position:relative;background:linear-gradient(160deg,#fff,#f8faff);border:1px solid #e1e8f1;border-radius:20px;padding:17px;box-shadow:0 8px 25px #102c5808;transition:.2s;overflow:hidden}
-.card:before{content:"";position:absolute;top:0;right:18px;left:18px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #102c5818;border-color:var(--gold)}
+.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.section{padding:38px 5%}
+.section-head{text-align:center;margin-bottom:22px}
+.section-head h2{color:var(--ink);font-size:25px;margin:7px 0}
+.section-head p{color:var(--muted);font-size:12px;line-height:2}
+.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 5px 18px #071a3a08}
+.metric small{display:block;color:var(--muted);font-size:11px}
+.metric strong{display:block;color:var(--ink);font-size:18px;margin-top:8px;overflow-wrap:anywhere}
+.metric em{font-size:10px;color:var(--muted);font-style:normal}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:18px}
+.panel h3{margin:0 0 12px;color:var(--ink);font-size:16px}
+.price-status{font-size:11px;color:var(--muted);line-height:2}
+.chart-wrap{height:250px;position:relative}
+canvas{width:100%;height:100%;display:block}
+.chart-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chart-tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:7px 12px;font-size:11px}
+.chart-tabs button.active{background:var(--navy);color:white}
+.filters{display:grid;grid-template-columns:1fr 180px auto;gap:9px;margin-bottom:15px}
+.filters input,.filters select,.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 7px 22px #071a3a09;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
 .card-top{display:flex;gap:12px;align-items:center}
-.coin-photo{width:125px;height:132px;flex-shrink:0;border-radius:16px;background:#f3f6fb;display:grid;place-items:center;overflow:hidden;border:1px solid #edf0f5}
+.coin-photo{width:112px;height:120px;flex-shrink:0;border-radius:13px;background:var(--bg);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
 .coin-photo img{width:100%;height:100%;object-fit:contain}
-.coin-fallback{width:88px;height:88px;border-radius:50%;display:none;place-items:center;font-size:23px;color:#8d5918;background:radial-gradient(circle at 30% 25%,#fff0a3,#dba33e 45%,#a66b21 68%,#f5d77b 75%,#a36b1f);border:5px double #f7dda0}
+.coin-fallback{display:none;place-items:center;width:85px;height:85px;border-radius:50%;background:radial-gradient(circle,#fff0a3,#dba33e 55%,#a66b21);color:#714916;font-weight:900}
 .card-info{flex:1;min-width:0}
-.card h3{font-size:16px;margin:0 0 9px;color:var(--navy)}
-.serial{display:inline-block;background:#fff1d2;color:#775016;border-radius:7px;padding:4px 7px;font-size:10px;font-weight:800;direction:ltr;white-space:nowrap}
-.spec{font-size:12px;line-height:2.1;color:#455873;margin-top:7px}
-.coin-price{margin-top:9px;padding:8px;border-radius:10px;background:#fff8e9;border:1px solid #f1dfba}
-.coin-price strong{display:block;color:#805716;font-size:15px;font-weight:900;line-height:1.8}
-.coin-price small{display:block;color:#8b7654;font-size:10px;line-height:1.8}
-.card-bottom{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #edf0f5}
-.qr{width:70px;height:70px;object-fit:contain;background:#fff;padding:4px;border:1px solid #e3e8f0;border-radius:9px}
-.qr-text{font-size:10px;color:var(--muted);text-align:center;margin-top:3px}
-.card-bottom .btn{flex:1;font-size:12px;padding:10px 6px}
-.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #ccd6e4;border-radius:14px;grid-column:1/-1}
-.detail-wrap{padding:0 5% 35px;scroll-margin-top:90px}
-.detail{display:none;background:linear-gradient(130deg,#06162f,#102f5c);color:#fff;border:1px solid var(--gold);border-radius:22px;padding:25px}
+.card h3{font-size:15px;margin:0 0 8px}
+.serial{display:inline-block;background:#fff1d2;color:#775016;border-radius:7px;padding:4px 7px;font-size:10px;font-weight:900;direction:ltr}
+.spec{font-size:11px;line-height:2;color:var(--muted);margin-top:7px}
+.coin-price{margin-top:8px;padding:8px;background:#fff8e9;border:1px solid #f1dfba;border-radius:9px}
+.coin-price strong{display:block;color:#805716;font-size:14px}
+.coin-price small{font-size:9px;color:#8b7654}
+.card-bottom{display:flex;align-items:center;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.qr{width:64px;height:64px;background:white;padding:3px;border:1px solid #ddd;border-radius:8px}
+.qr-text{font-size:9px;text-align:center;color:var(--muted)}
+.card-bottom .btn{flex:1;font-size:11px;padding:9px 5px}
+.compare-check{font-size:10px;color:var(--muted);margin-right:auto}
+.results-count{font-size:11px;color:var(--muted);margin-bottom:10px}
+.empty{padding:25px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:13px;grid-column:1/-1}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px;font-size:12px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--gold);background:var(--bg)}
+.detail{display:none;background:linear-gradient(130deg,#06162f,#102f5c);color:white;border:1px solid var(--gold);border-radius:20px;padding:22px}
 .detail.visible{display:block}
 .detail h2{margin:8px 0}
-.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.detail-item{padding:13px;border:1px solid #ffffff26;border-radius:11px;background:#ffffff08;overflow-wrap:anywhere}
-.detail-item small{display:block;color:#c7d5e8;margin-bottom:5px}
-.detail-item strong{font-size:15px;color:#f5cc78}
-.detail-photo{width:145px;max-height:170px;object-fit:contain;background:#fff;border-radius:11px;padding:5px}
-.detail-note{font-size:11px;line-height:2.1;color:#d7e1f1}
-.lookup{margin:0 5% 42px;padding:27px;border-radius:20px;background:linear-gradient(120deg,#06162f,#102f5c);color:#fff;display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center;border:1px solid var(--gold)}
-.lookup p{color:#d6e0ef;font-size:13px;line-height:2.2}
-.lookup-form{display:flex;gap:9px}
-.lookup input{min-width:0;flex:1;border:1px solid #dbe3ef;border-radius:11px;padding:12px;background:#fff;color:var(--navy);direction:ltr;text-align:left;outline:none}
-.lookup-result{font-size:12px;color:#f4ce80;margin-top:10px;line-height:2}
-.trust-panel{background:#fff;border:1px solid #e1e8f1;border-radius:18px;padding:25px;box-shadow:0 8px 25px #102c5808}
-.trust-panel h2{color:var(--navy);margin:7px 0}
-.trust-panel p{color:#4b5d76;font-size:13px;line-height:2.4}
-.trust-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.trust-tags span{background:#fff3d8;color:#765116;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:700}
-.faq-list{max-width:900px;margin:auto}
-.faq-item{background:#fff;border:1px solid #e1e8f1;border-radius:13px;padding:15px 18px;margin-bottom:10px}
-.faq-item h3{font-size:14px;color:var(--navy);margin:0 0 7px}
-.faq-item p{font-size:12px;line-height:2.2;color:#53647a;margin:0}
-.contact-panel{margin:0 5% 42px;padding:25px;border-radius:20px;background:linear-gradient(120deg,#fff,#fff9ec);border:1px solid #ead8b4;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.contact-panel h2{color:var(--navy);margin:5px 0;font-size:20px}
-.contact-panel p{color:#617087;font-size:12px;line-height:2}
-.contact-buttons{display:flex;flex-wrap:wrap;gap:9px}
-footer{background:#041329;color:#fff;padding:28px 5%}
-.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer p{font-size:12px;color:#d5deec;line-height:2.2}
-.footer-title{font-size:20px;font-weight:900;color:#f2c46e}
-.footer-bottom{border-top:1px solid #ffffff25;margin-top:18px;padding-top:14px;text-align:center;font-size:11px;color:#c5d1e3}
-@media(max-width:900px){.navlinks{order:3;width:100%;justify-content:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:repeat(2,1fr)}.feature:nth-child(2){border:0}.lookup{grid-template-columns:1fr}}
-@media(max-width:560px){.topbar{justify-content:center;text-align:center}.nav{padding:12px 4%}.brand strong{font-size:19px}.navlinks{font-size:11px;gap:10px}.hero{padding:45px 5%}.hero h1{font-size:35px}.hero p{font-size:12px}.grid{grid-template-columns:1fr}.coin-photo{width:112px;height:120px}.section{padding:32px 4%}.section-head h2{font-size:23px}.filters{grid-template-columns:1fr}.detail{padding:18px}.detail-grid{grid-template-columns:1fr 1fr}.lookup{margin-inline:4%;padding:20px}.lookup-form{flex-direction:column}.contact-panel{margin-inline:4%;padding:20px}.contact-buttons{width:100%}.contact-buttons .btn{flex:1}}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.detail-item{padding:12px;border:1px solid #ffffff26;border-radius:10px;background:#ffffff08;overflow-wrap:anywhere}
+.detail-item small{display:block;color:#c7d5e8;margin-bottom:5px;font-size:10px}
+.detail-item strong{font-size:14px;color:#f5cc78}
+.detail-photo{width:125px;max-height:150px;object-fit:contain;background:white;border-radius:10px;padding:4px}
+.lookup{background:linear-gradient(120deg,#06162f,#102f5c);color:white;border:1px solid var(--gold);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:center}
+.lookup p{font-size:12px;line-height:2;color:#d6e0ef}
+.lookup-form{display:flex;gap:8px}
+.lookup input{min-width:0;flex:1;border:1px solid #ddd;border-radius:10px;padding:11px;direction:ltr;text-align:left}
+.lookup-result{font-size:11px;color:#f4ce80;margin-top:8px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--line);font-size:12px}
+.admin-row select{max-width:150px}
+.hidden{display:none!important}
+.trust{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:22px}
+.trust p{font-size:12px;line-height:2.4;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{background:#fff3d8;color:#765116;border-radius:20px;padding:6px 11px;font-size:10px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+footer{background:#041329;color:white;padding:25px 5%;font-size:12px;line-height:2.2}
+footer a{color:var(--goldlight)}
+.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;left:18px;z-index:99;background:#102c58;color:white;padding:12px 17px;border-radius:12px;box-shadow:0 5px 25px #0003;font-size:12px;display:none}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:repeat(2,1fr)}.navlinks{order:3;width:100%;justify-content:center}.lookup{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.nav{padding:10px 4%}.navlinks{font-size:10px;gap:9px}.hero{padding:40px 5%}.section{padding:28px 4%}.detail-grid{grid-template-columns:1fr 1fr}.admin-grid{grid-template-columns:1fr}.lookup-form{flex-direction:column}.card-bottom .btn{font-size:10px}.coin-photo{width:105px;height:112px}}
 </style>
 </head>
+
 <body>
 <div class="topbar">
-  <span>📷 <a href="https://www.instagram.com/Bourse_seke_masrouri/" target="_blank" rel="noopener noreferrer">Bourse_seke_masrouri</a></span>
-  <span>☎ <a href="tel:09131839848">09131839848</a></span>
-  <span>☎ <a href="tel:03834236539">038-34236539</a></span>
-  <span>📍 بروجن، خیابان طالقانی میانی، نرسیده به بانک ملت</span>
+ <span>📷 <a href="https://www.instagram.com/Bourse_seke_masrouri/" target="_blank" rel="noopener">Bourse_seke_masrouri</a></span>
+ <span>☎ <a href="tel:09131839848">09131839848</a></span>
+ <span>☎ <a href="tel:03834236539">038-34236539</a></span>
+ <span>📍 بروجن، خیابان طالقانی میانی</span>
 </div>
+
 <header class="nav">
-  <a class="brand" href="#home"><strong>بورس سکه مسروری</strong><small>سامانه معرفی و استعلام سکه</small></a>
-  <nav class="navlinks">
-    <a href="#home">صفحه اصلی</a><a href="#coins">سکه‌ها و قیمت</a><a href="#lookup">استعلام</a><a href="#trust">درباره ما</a><a href="#faq">سؤالات متداول</a><a href="#contact">تماس</a>
-  </nav>
-  <a class="btn" href="#lookup">استعلام سکه</a>
+ <a class="brand" href="#home"><strong>بورس سکه مسروری</strong><small>MASROURI COIN</small></a>
+ <nav class="navlinks">
+  <a href="#home">خانه</a><a href="#market">بازار</a><a href="#coins">سکه‌ها</a>
+  <a href="#compare">مقایسه</a><a href="#lookup">استعلام</a><a href="#admin">مدیریت</a>
+ </nav>
+ <button class="btn ghost" id="themeBtn">🌙 حالت شب</button>
 </header>
 
 <section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="eyebrow">اعتماد • شفافیت • اصالت</div>
-    <h1>بورس سکه مسروری</h1>
-    <span class="hero-sub">معرفی سکه و سامانه استعلام اصالت</span>
-    <p>با اسکن QR اختصاصی یا وارد کردن شناسه هر سکه، مشخصات ثبت‌شده آن شامل نوع، وزن و عیار را مشاهده کنید. شفافیت اطلاعات و احترام به اعتماد مشتریان، از اصول ماست.</p>
-    <div class="hero-en">MASROURI COIN</div>
-    <div class="hero-actions"><a class="btn gold" href="#lookup">استعلام اصالت سکه ←</a><a class="btn" href="#coins">مشاهده سکه‌ها</a></div>
-  </div>
-</section>
-
-<section class="features">
-  <div class="feature"><div>♧</div><b>اعتماد مشتریان</b><small>پاسخ‌گویی و احترام به مشتری</small></div>
-  <div class="feature"><div>♢</div><b>شفافیت اطلاعات</b><small>نمایش مشخصات ثبت‌شده سکه</small></div>
-  <div class="feature"><div>▦</div><b>شناسه اختصاصی</b><small>کد مشخص برای هر سکه</small></div>
-  <div class="feature"><div>◈</div><b>استعلام آنلاین</b><small>دسترسی آسان به اطلاعات</small></div>
+ <div class="eyebrow">اعتماد • شفافیت • اصالت</div>
+ <h1>بورس سکه مسروری</h1>
+ <div class="hero-sub">مرکز معرفی، قیمت و استعلام سکه</div>
+ <p>مشاهده قیمت سکه‌های بانکی و عادی، بررسی نمودار بازار، مقایسه مشخصات و استعلام شناسه اختصاصی هر سکه با QR.</p>
+ <div class="hero-actions">
+  <a class="btn gold" href="#market">مشاهده بازار</a>
+  <a class="btn" href="#lookup">استعلام سکه</a>
+ </div>
 </section>
 
 <main>
+<section class="section" id="market">
+ <div class="section-head">
+  <div class="eyebrow">MASROURI MARKET</div>
+  <h2>مرکز بازار مسروری</h2>
+  <p>نمای کلی نرخ‌های مرجع و وضعیت اطلاعات بازار</p>
+ </div>
+
+ <div class="dashboard">
+  <div class="metric"><small>طلای ۱۸ عیار</small><strong id="goldMetric">در انتظار نرخ</strong><em>تومان برای هر گرم</em></div>
+  <div class="metric"><small>تمام سکه بانکی</small><strong id="fullMetric">—</strong><em>نرخ مستقل بازار</em></div>
+  <div class="metric"><small>تعداد سکه‌های سامانه</small><strong id="coinMetric">۶</strong><em>سکه ثبت‌شده</em></div>
+  <div class="metric"><small>استعلام‌های این دستگاه</small><strong id="checkMetric">۰</strong><em>آمار محلی مرورگر</em></div>
+ </div>
+
+ <div class="panel">
+  <h3>وضعیت نرخ بازار</h3>
+  <div class="price-status" id="marketStatus">در حال دریافت اطلاعات از منبع قیمت...</div>
+ </div>
+
+ <div class="panel">
+  <h3>نمودار تغییرات قیمت طلای ۱۸ عیار</h3>
+  <div class="chart-tabs">
+   <button class="active" data-range="24">۲۴ ساعت</button>
+   <button data-range="7">۷ روز</button>
+   <button data-range="30">۳۰ روز</button>
+  </div>
+  <div class="chart-wrap"><canvas id="priceChart"></canvas></div>
+  <div class="price-status" id="chartMessage">نمودار با داده‌های واقعی ذخیره‌شده در این مرورگر ساخته می‌شود.</div>
+ </div>
+</section>
+
 <section class="section" id="coins">
-  <div class="section-head">
-    <div class="eyebrow">مجموعه بورس سکه مسروری</div>
-    <h2>انواع سکه‌های مسروری</h2>
-    <p>مشخصات، شناسه اختصاصی، وزن، عیار و قیمت هر سکه را مشاهده کنید.</p>
+ <div class="section-head"><div class="eyebrow">COIN COLLECTION</div><h2>سکه‌های مسروری</h2><p>مشاهده مشخصات و قیمت سکه‌ها</p></div>
+ <div class="filters">
+  <input id="coinSearch" type="search" placeholder="جست‌وجو نام یا شناسه سکه">
+  <select id="coinTypeFilter"><option value="همه">همه سکه‌ها</option><option value="بانکی">سکه بانکی</option><option value="عادی">سکه عادی</option></select>
+  <button class="btn" id="resetFilters">پاک‌کردن فیلتر</button>
+ </div>
+ <div class="results-count" id="resultsCount">۶ سکه</div>
+ <div class="grid" id="coinGrid"></div>
+</section>
+
+<section class="section" id="compare">
+ <div class="section-head"><div class="eyebrow">SMART COMPARISON</div><h2>مقایسه سکه‌ها</h2><p>سکه‌های موردنظر را از کارت‌ها انتخاب کن.</p></div>
+ <div class="panel">
+  <div id="compareResult" class="price-status">هنوز سکه‌ای برای مقایسه انتخاب نشده است.</div>
+  <button class="btn gold" id="clearCompare">پاک‌کردن مقایسه</button>
+ </div>
+</section>
+
+<section class="section" id="lookup">
+ <div class="lookup">
+  <div><div class="eyebrow">DIGITAL COIN ID</div><h2>شناسنامه دیجیتال سکه</h2>
+   <p>QR روی پلمپ را اسکن کنید یا شناسه اختصاصی را وارد کنید تا مشخصات ثبت‌شده سکه نمایش داده شود.</p>
   </div>
-  <div class="price-panel">
-    <div><div class="eyebrow">نرخ مرجع طلا</div><strong id="masrouriGoldPrice">در حال دریافت نرخ طلای ۱۸ عیار...</strong><p>سکه عادی: ارزش طلای عیار ۹۰۰ + ۲ درصد | سکه بانکی: نرخ مستقل بازار</p></div>
-    <div class="price-status" id="masrouriPriceStatus" aria-live="polite">در حال اتصال به منبع قیمت...</div>
+  <div>
+   <form class="lookup-form" id="lookupForm">
+    <input id="serialInput" placeholder="MSR-000006" autocomplete="off" required>
+    <button class="btn gold" type="submit">استعلام</button>
+   </form>
+   <div class="lookup-result" id="lookupMessage"></div>
   </div>
-  <div class="filters">
-    <input id="coinSearch" type="search" placeholder="جست‌وجو بر اساس نام یا شناسه سکه..." aria-label="جست‌وجوی سکه">
-    <select id="coinTypeFilter" aria-label="فیلتر نوع سکه">
-      <option value="همه">همه سکه‌ها</option><option value="بانکی">فقط سکه‌های بانکی</option><option value="عادی">فقط سکه‌های عادی</option>
-    </select>
-    <button class="btn" id="resetFilters" type="button">پاک‌کردن فیلترها</button>
-  </div>
-  <p class="results-count" id="resultsCount" aria-live="polite">۶ سکه</p>
-  <div class="grid" id="coinGrid"></div>
+ </div>
+</section>
+
+<section class="section" id="detailArea">
+ <div class="detail" id="detail">
+  <div class="eyebrow">DIGITAL CERTIFICATE</div>
+  <h2 id="detailTitle">مشخصات سکه</h2>
+  <div id="detailPhoto"></div>
+  <div class="detail-grid" id="detailGrid"></div>
+  <p class="price-status">این صفحه اطلاعات ثبت‌شده در سامانه را نمایش می‌دهد و به‌تنهایی تأیید کارشناسی یا تضمین اصالت فیزیکی سکه نیست.</p>
+  <button class="btn gold" onclick="closeDetail()">بستن شناسنامه</button>
+ </div>
 </section>
 
 <section class="section">
-  <div class="trust-panel">
-    <div class="eyebrow">معرفی مجموعه</div><h2>بورس سکه مسروری در بروجن</h2>
-    <p>بورس سکه مسروری مجموعه‌ای فعال در زمینه معرفی و عرضه انواع سکه بانکی و عادی در شهر بروجن، استان چهارمحال و بختیاری است. در این سامانه امکان مشاهده مشخصات سکه‌ها، بررسی وزن و عیار ثبت‌شده و استعلام شناسه اختصاصی هر سکه از طریق QR فراهم شده است. هدف این سامانه فراهم کردن دسترسی آسان به اطلاعات سکه‌ها و افزایش شفافیت در ارائه مشخصات آن‌هاست.</p>
-    <div class="trust-tags"><span>بورس سکه مسروری</span><span>بروجن</span><span>سکه بانکی</span><span>سکه عادی</span><span>استعلام QR</span></div>
+ <div class="panel">
+  <h3>هشدار قیمت</h3>
+  <p class="price-status">برای هر سکه یک قیمت هدف تعیین کن. اگر نرخ دریافتی به آن برسد، هنگام باز بودن سایت هشدار داده می‌شود.</p>
+  <div class="admin-grid">
+   <select id="alertCoin" class="field"></select>
+   <input id="alertTarget" class="field" type="number" min="1" placeholder="قیمت هدف به تومان">
   </div>
+  <button class="btn gold" id="saveAlert" style="margin-top:10px">ثبت هشدار</button>
+  <div id="alertList" class="price-status" style="margin-top:12px"></div>
+ </div>
 </section>
 
-<section class="detail-wrap" id="detailArea">
-  <div class="detail" id="detail" aria-live="polite">
-    <div class="eyebrow">سامانه استعلام شناسه سکه</div><h2 id="detailTitle">مشخصات سکه</h2>
-    <div id="detailPhoto"></div><div class="detail-grid" id="detailGrid"></div>
-    <p class="detail-note">این صفحه مشخصات ثبت‌شده برای شناسه انتخاب‌شده را نمایش می‌دهد. نمایش اطلاعات به‌تنهایی تأیید کارشناسی یا تضمین اصالت فیزیکی سکه و پلمپ نیست. برای بررسی بیشتر با بورس سکه مسروری تماس بگیرید.</p>
-    <button class="btn gold" type="button" onclick="closeDetail()">بستن مشخصات</button>
+<section class="section" id="admin">
+ <div class="section-head"><div class="eyebrow">LOCAL ADMIN PANEL</div><h2>پنل مدیریت</h2><p>مدیریت وضعیت نمایشی سکه‌ها در همین مرورگر</p></div>
+ <div class="panel">
+  <div id="adminLogin">
+   <p class="price-status">برای ورود، رمز محلی پنل را وارد کن. رمز اولیه: <b>masrouri1405</b></p>
+   <input id="adminPassword" class="field" type="password" placeholder="رمز مدیریت">
+   <button class="btn gold" id="adminEnter" style="margin-top:9px">ورود به پنل</button>
+   <div id="adminMessage" class="price-status"></div>
   </div>
+  <div id="adminPanel" class="hidden">
+   <h3>مدیریت وضعیت سکه‌ها</h3>
+   <div id="adminCoins"></div>
+   <p class="price-status">تغییرات این پنل فقط در مرورگر فعلی ذخیره می‌شوند و برای انتشار عمومی یا مدیریت امن چندکاربره به سرور و پایگاه داده نیاز است.</p>
+   <button class="btn danger" id="adminExit">خروج</button>
+  </div>
+ </div>
 </section>
 
-<section class="lookup" id="lookup">
-  <div><div class="eyebrow">استعلام سریع و آسان</div><h2>سامانه استعلام سکه</h2><p>شناسه روی پلمپ را وارد کنید تا اطلاعات مربوط به همان شناسه نمایش داده شود. همچنین می‌توانید QR اختصاصی روی بسته‌بندی را اسکن کنید.</p></div>
+<section class="section">
+ <div class="trust">
+  <div class="eyebrow">ABOUT MASROURI</div>
+  <h2>بورس سکه مسروری در بروجن</h2>
+  <p>بورس سکه مسروری مجموعه‌ای فعال در زمینه معرفی انواع سکه بانکی و عادی در شهر بروجن، استان چهارمحال و بختیاری است. این سامانه با هدف دسترسی آسان به اطلاعات سکه‌ها، نمایش قیمت‌های مرجع و استعلام شناسه اختصاصی طراحی شده است.</p>
+  <div class="tags"><span>سکه بانکی</span><span>سکه عادی</span><span>عیار ۹۰۰</span><span>استعلام QR</span><span>شفافیت اطلاعات</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="contact">
+  <div><div class="eyebrow">CONTACT</div><h2>ارتباط با بورس سکه مسروری</h2><p class="price-status">بروجن، خیابان طالقانی میانی، نرسیده به بانک ملت</p></div>
   <div>
-    <form class="lookup-form" id="lookupForm"><input id="serialInput" placeholder="مثلاً MSR-000006" autocomplete="off" required aria-label="شناسه سکه"><button class="btn gold" type="submit">مشاهده مشخصات ←</button></form>
-    <div class="lookup-result" id="lookupMessage" aria-live="polite"></div>
+   <a class="btn gold" href="tel:09131839848">تماس با مجموعه</a>
+   <a class="btn" href="https://www.instagram.com/Bourse_seke_masrouri/" target="_blank" rel="noopener">اینستاگرام</a>
   </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="section-head"><div class="eyebrow">راهنمای استفاده</div><h2>سؤالات متداول</h2><p>پاسخ پرسش‌های رایج درباره سامانه استعلام سکه.</p></div>
-  <div class="faq-list">
-    <div class="faq-item"><h3>چگونه مشخصات سکه را استعلام کنیم؟</h3><p>QR اختصاصی روی پلمپ را اسکن کنید یا شناسه درج‌شده روی بسته‌بندی را در قسمت استعلام وارد کنید.</p></div>
-    <div class="faq-item"><h3>شناسه اختصاصی سکه چیست؟</h3><p>هر سکه معرفی‌شده در این سامانه دارای یک شناسه اختصاصی است که برای نمایش مشخصات ثبت‌شده آن استفاده می‌شود.</p></div>
-    <div class="faq-item"><h3>عیار سکه‌های معرفی‌شده چقدر است؟</h3><p>عیار ثبت‌شده برای شش نوع سکه معرفی‌شده در این سامانه ۹۰۰ است.</p></div>
-    <div class="faq-item"><h3>قیمت سکه‌ها چگونه محاسبه می‌شود؟</h3><p>قیمت سکه‌های عادی بر اساس نرخ مرجع طلای ۱۸ عیار و ۲ درصد اضافه محاسبه می‌شود. قیمت سکه‌های بانکی از نرخ مستقل بازار دریافت می‌شود.</p></div>
-    <div class="faq-item"><h3>بورس سکه مسروری کجاست؟</h3><p>استان چهارمحال و بختیاری، شهرستان بروجن، خیابان طالقانی میانی، نرسیده به بانک ملت.</p></div>
-  </div>
-</section>
-
-<section class="section" id="trust">
-  <div class="trust-panel"><div class="eyebrow">اصول بورس سکه مسروری</div><h2>اعتماد، شفافیت و اعتبار</h2><p>در بورس سکه مسروری، اعتماد مشتریان، شفافیت در ارائه اطلاعات و احترام به مشتری از اصول اصلی فعالیت ماست. برای سکه‌های معرفی‌شده در سامانه، شناسه اختصاصی و مشخصات ثبت‌شده در نظر گرفته شده تا دسترسی به اطلاعات هر سکه ساده‌تر باشد.</p><div class="trust-tags"><span>شفافیت در اطلاعات</span><span>شناسه اختصاصی سکه</span><span>پاسخ‌گویی به مشتریان</span></div></div>
-</section>
-
-<section class="contact-panel" id="contact">
-  <div><div class="eyebrow">ارتباط مستقیم با مجموعه</div><h2>برای اطلاع از موجودی و قیمت نهایی تماس بگیرید</h2><p>جهت دریافت اطلاعات بیشتر درباره سکه‌ها و شرایط عرضه، با بورس سکه مسروری در ارتباط باشید.</p></div>
-  <div class="contact-buttons"><a class="btn gold" href="tel:09131839848">تماس با مجموعه</a><a class="btn" href="https://www.instagram.com/Bourse_seke_masrouri/" target="_blank" rel="noopener noreferrer">صفحه اینستاگرام</a></div>
+ </div>
 </section>
 </main>
 
 <footer>
-  <div class="footer-row">
-    <div><div class="footer-title">بورس سکه مسروری</div><p>سامانه معرفی و استعلام سکه</p></div>
-    <div><p>☎ همراه: <a href="tel:09131839848">09131839848</a><br>☎ تلفن: <a href="tel:03834236539">038-34236539</a></p></div>
-    <div><p>📍 بروجن، خیابان طالقانی میانی، نرسیده به بانک ملت</p><p>📷 <a href="https://www.instagram.com/Bourse_seke_masrouri/" target="_blank" rel="noopener noreferrer">Bourse_seke_masrouri</a></p></div>
-  </div>
-  <div class="footer-bottom">بورس سکه مسروری • MASROURI COIN • اعتماد، شفافیت و انتخاب آگاهانه</div>
+ <div class="footer-row">
+  <div><b style="color:#f2c46e;font-size:18px">بورس سکه مسروری</b><p>MASROURI COIN</p></div>
+  <div>همراه: <a href="tel:09131839848">09131839848</a><br>تلفن: <a href="tel:03834236539">038-34236539</a></div>
+  <div>بروجن، خیابان طالقانی میانی<br><a href="https://www.instagram.com/Bourse_seke_masrouri/">Bourse_seke_masrouri</a></div>
+ </div>
+ <hr style="border-color:#ffffff20;margin-top:18px">
+ <div style="text-align:center">بورس سکه مسروری • اعتماد، شفافیت و انتخاب آگاهانه</div>
 </footer>
+
+<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-const SITE_URL = "https://masrouri-verify.github.io/masrouri-verify/";
-const coins = [
- {id:"MSR-000006",name:"ربع سکه عادی",weight:"۲٫۰۳۳",type:"عادی",image:"rob-adi-MSR-000006.jpg"},
- {id:"MSR-000005",name:"نیم سکه عادی",weight:"۴٫۰۶۶",type:"عادی",image:"nim-adi-MSR-000005.jpg"},
- {id:"MSR-000004",name:"تمام سکه عادی",weight:"۸٫۱۳۳",type:"عادی",image:"tamam-adi-MSR-000004.jpg"},
- {id:"MSR-000003",name:"ربع سکه بانکی",weight:"۲٫۰۳۳",type:"بانکی",image:"rob-banki-MSR-000003.jpg"},
- {id:"MSR-000002",name:"نیم سکه بانکی",weight:"۴٫۰۶۶",type:"بانکی",image:"nim-banki-MSR-000002.jpg"},
- {id:"MSR-000001",name:"تمام سکه بانکی",weight:"۸٫۱۳۳",type:"بانکی",image:"tamam-banki-MSR-000001.jpg"}
+
+const SITE_URL="https://masrouri-verify.github.io/masrouri-verify/";
+const coins=[
+{id:"MSR-000006",name:"ربع سکه عادی",weight:"۲٫۰۳۳",type:"عادی",image:"rob-adi-MSR-000006.jpg"},
+{id:"MSR-000005",name:"نیم سکه عادی",weight:"۴٫۰۶۶",type:"عادی",image:"nim-adi-MSR-000005.jpg"},
+{id:"MSR-000004",name:"تمام سکه عادی",weight:"۸٫۱۳۳",type:"عادی",image:"tamam-adi-MSR-000004.jpg"},
+{id:"MSR-000003",name:"ربع سکه بانکی",weight:"۲٫۰۳۳",type:"بانکی",image:"rob-banki-MSR-000003.jpg"},
+{id:"MSR-000002",name:"نیم سکه بانکی",weight:"۴٫۰۶۶",type:"بانکی",image:"nim-banki-MSR-000002.jpg"},
+{id:"MSR-000001",name:"تمام سکه بانکی",weight:"۸٫۱۳۳",type:"بانکی",image:"tamam-banki-MSR-000001.jpg"}
 ];
-function findCoin(id){const key=String(id||"").trim().toUpperCase();return coins.find(c=>c.id===key);}
-function coinURL(coin){return SITE_URL+"?code="+encodeURIComponent(coin.id);}
-function qrURL(coin){return "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data="+encodeURIComponent(coinURL(coin));}
-function imageURL(coin){return new URL(coin.image,SITE_URL).href;}
+
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const fa=n=>new Intl.NumberFormat("fa-IR").format(Math.round(n));
+const money=n=>fa(n)+" تومان";
+const normalize=s=>String(s||"").trim().toUpperCase();
+const findCoin=id=>coins.find(c=>c.id===normalize(id));
+const imageURL=c=>new URL(c.image,SITE_URL).href;
+const coinURL=c=>SITE_URL+"?code="+encodeURIComponent(c.id);
+const qrURL=c=>"https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data="+encodeURIComponent(coinURL(c));
+
+let selectedCompare=read("masrouri-compare",[]);
+let chartRange=24;
+let currentAdmin=false;
+
+function toast(msg){
+ $("toast").textContent=msg;
+ $("toast").style.display="block";
+ setTimeout(()=>$("toast").style.display="none",3200);
+}
+
+function getLocalStatus(c){
+ const statuses=read("masrouri-stock-status",{});
+ return statuses[c.id]||"موجودی اعلام نشده";
+}
+
 function renderCoins(list=coins){
- const grid=document.getElementById("coinGrid");
- if(!list.length){grid.innerHTML='<div class="empty">هیچ سکه‌ای با این جست‌وجو پیدا نشد.</div>';document.getElementById("resultsCount").textContent="۰ سکه";return;}
- grid.innerHTML=list.map(coin=>`
- <article class="card">
+ $("coinGrid").innerHTML=list.length?list.map(c=>{
+ const p=window.MasrouriPrices?.getPrice(c);
+ const status=getLocalStatus(c);
+ return `<article class="card">
   <div class="card-top">
    <div class="coin-photo">
-    <img src="${imageURL(coin)}" alt="تصویر ${coin.name} بورس سکه مسروری" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+    <img src="${imageURL(c)}" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
     <div class="coin-fallback">سکه</div>
    </div>
    <div class="card-info">
-    <h3>${coin.name}</h3><span class="serial">${coin.id}</span>
-    <div class="spec">⚖ وزن: ${coin.weight} گرم<br>◈ عیار: ۹۰۰<br>دسته: ${coin.type}</div>
-    <div class="coin-price" data-price-for="${coin.id}"><strong>در حال دریافت قیمت...</strong><small>نرخ از منبع بازار دریافت می‌شود</small></div>
+    <h3>${c.name}</h3><span class="serial">${c.id}</span>
+    <div class="spec">وزن: ${c.weight} گرم<br>عیار: ۹۰۰<br>نوع: ${c.type}<br>${status}</div>
+    <div class="coin-price" data-price-for="${c.id}">
+     <strong>${p?money(p.price):"در انتظار نرخ معتبر"}</strong>
+     <small>${p?p.basis:"قیمت فعلاً در دسترس نیست"}</small>
+    </div>
    </div>
   </div>
   <div class="card-bottom">
-   <div><a href="${coinURL(coin)}" aria-label="استعلام ${coin.name}"><img class="qr" src="${qrURL(coin)}" alt="QR اختصاصی ${coin.name}" loading="lazy"></a><div class="qr-text">QR اختصاصی</div></div>
-   <button class="btn" type="button" onclick="showCoin('${coin.id}',true)">مشاهده مشخصات ←</button>
+   <div><a href="${coinURL(c)}"><img class="qr" src="${qrURL(c)}" alt="QR ${c.name}" loading="lazy"></a><div class="qr-text">QR اختصاصی</div></div>
+   <button class="btn" onclick="showCoin('${c.id}',true)">شناسنامه سکه</button>
+   <label class="compare-check"><input type="checkbox" ${selectedCompare.includes(c.id)?"checked":""} onchange="toggleCompare('${c.id}',this.checked)"> مقایسه</label>
   </div>
- </article>`).join("");
- document.getElementById("resultsCount").textContent=list.length+" سکه";
+ </article>`;
+ }).join(""):'<div class="empty">سکه‌ای پیدا نشد.</div>';
+ $("resultsCount").textContent=fa(list.length)+" سکه";
 }
+
 function applyFilters(){
- const term=document.getElementById("coinSearch").value.trim().toLowerCase();
- const type=document.getElementById("coinTypeFilter").value;
- const filtered=coins.filter(c=>(type==="همه"||c.type===type)&&(`${c.name} ${c.id}`.toLowerCase().includes(term)));
- renderCoins(filtered);
- if(window.MasrouriPrices) window.MasrouriPrices.refreshVisible();
+ const term=$("coinSearch").value.trim().toLowerCase();
+ const type=$("coinTypeFilter").value;
+ renderCoins(coins.filter(c=>(type==="همه"||c.type===type)&&(`${c.name} ${c.id}`.toLowerCase().includes(term))));
 }
+$("coinSearch").addEventListener("input",applyFilters);
+$("coinTypeFilter").addEventListener("change",applyFilters);
+$("resetFilters").onclick=()=>{$("coinSearch").value="";$("coinTypeFilter").value="همه";applyFilters()};
+
 function showCoin(id,updateURL=false){
- const coin=findCoin(id),message=document.getElementById("lookupMessage");
- if(!coin){message.textContent="این شناسه در فهرست سکه‌ها پیدا نشد. لطفاً کد را بررسی کنید.";return;}
- document.getElementById("detailTitle").textContent=coin.name;
- const photo=document.getElementById("detailPhoto");photo.innerHTML="";
- const img=document.createElement("img");img.className="detail-photo";img.alt="تصویر "+coin.name;img.src=imageURL(coin);img.onerror=()=>img.style.display="none";photo.appendChild(img);
- document.getElementById("detailGrid").innerHTML=`
- <div class="detail-item"><small>نام سکه</small><strong>${coin.name}</strong></div>
- <div class="detail-item"><small>شناسه اختصاصی</small><strong>${coin.id}</strong></div>
- <div class="detail-item"><small>وزن ثبت‌شده</small><strong>${coin.weight} گرم</strong></div>
- <div class="detail-item"><small>عیار ثبت‌شده</small><strong>۹۰۰</strong></div>
- <div class="detail-item"><small>دسته‌بندی</small><strong>سکه ${coin.type}</strong></div>
- <div class="detail-item" id="detailPrice"><small>قیمت</small><strong>در حال دریافت...</strong></div>`;
- document.getElementById("detail").classList.add("visible");
- document.getElementById("serialInput").value=coin.id;
- message.textContent="مشخصات "+coin.name+" نمایش داده شد.";
- if(updateURL)history.pushState({coinId:coin.id},"","?code="+encodeURIComponent(coin.id));
- document.getElementById("detailArea").scrollIntoView({behavior:"smooth",block:"start"});
- if(window.MasrouriPrices)window.MasrouriPrices.refreshDetail(coin);
+ const c=findCoin(id);
+ if(!c){$("lookupMessage").textContent="شناسه موردنظر پیدا نشد.";return}
+ const p=window.MasrouriPrices?.getPrice(c);
+ $("detailTitle").textContent=c.name;
+ $("detailPhoto").innerHTML=`<img class="detail-photo" src="${imageURL(c)}" alt="${c.name}" onerror="this.style.display='none'">`;
+ $("detailGrid").innerHTML=`
+ <div class="detail-item"><small>نام سکه</small><strong>${c.name}</strong></div>
+ <div class="detail-item"><small>شناسه اختصاصی</small><strong>${c.id}</strong></div>
+ <div class="detail-item"><small>وزن</small><strong>${c.weight} گرم</strong></div>
+ <div class="detail-item"><small>عیار</small><strong>۹۰۰</strong></div>
+ <div class="detail-item"><small>نوع</small><strong>${c.type}</strong></div>
+ <div class="detail-item"><small>قیمت مرجع</small><strong>${p?money(p.price):"در دسترس نیست"}</strong></div>
+ <div class="detail-item"><small>وضعیت نمایشی</small><strong>${getLocalStatus(c)}</strong></div>`;
+ $("detail").classList.add("visible");
+ $("serialInput").value=c.id;
+ $("lookupMessage").textContent="شناسنامه "+c.name+" نمایش داده شد.";
+ const checks=read("masrouri-checks",0)+1;
+ write("masrouri-checks",checks);
+ $("checkMetric").textContent=fa(checks);
+ if(updateURL)history.pushState({coinId:c.id},"","?code="+encodeURIComponent(c.id));
+ $("detailArea").scrollIntoView({behavior:"smooth"});
 }
-function closeDetail(){document.getElementById("detail").classList.remove("visible");document.getElementById("lookupMessage").textContent="";history.pushState({},"",location.pathname);}
-document.getElementById("lookupForm").addEventListener("submit",e=>{e.preventDefault();showCoin(document.getElementById("serialInput").value,true);});
-document.getElementById("coinSearch").addEventListener("input",applyFilters);
-document.getElementById("coinTypeFilter").addEventListener("change",applyFilters);
-document.getElementById("resetFilters").addEventListener("click",()=>{document.getElementById("coinSearch").value="";document.getElementById("coinTypeFilter").value="همه";applyFilters();});
-function readCoinFromURL(){const p=new URLSearchParams(location.search),id=p.get("code")||p.get("id");if(id)showCoin(id,false);else document.getElementById("detail").classList.remove("visible");}
-window.addEventListener("popstate",readCoinFromURL);
-renderCoins();readCoinFromURL();
+window.showCoin=showCoin;
+
+function closeDetail(){
+ $("detail").classList.remove("visible");
+ $("lookupMessage").textContent="";
+ history.pushState({},"",location.pathname);
+}
+window.closeDetail=closeDetail;
+
+$("lookupForm").addEventListener("submit",e=>{
+ e.preventDefault();showCoin($("serialInput").value,true);
+});
+
+function toggleCompare(id,checked){
+ selectedCompare=checked?[...new Set([...selectedCompare,id])]:selectedCompare.filter(x=>x!==id);
+ if(selectedCompare.length>4){selectedCompare=selectedCompare.slice(0,4);toast("حداکثر ۴ سکه را مقایسه کن.");}
+ write("masrouri-compare",selectedCompare);
+ renderCompare();
+ renderCoins(coins.filter(c=>( $("coinTypeFilter").value==="همه"||c.type===$("coinTypeFilter").value)&&(`${c.name} ${c.id}`.toLowerCase().includes($("coinSearch").value.trim().toLowerCase()))));
+}
+
+function renderCompare(){
+ const chosen=coins.filter(c=>selectedCompare.includes(c.id));
+ if(!chosen.length){$("compareResult").textContent="هنوز سکه‌ای برای مقایسه انتخاب نشده است.";return}
+ $("compareResult").innerHTML=`<div class="table-wrap"><table>
+ <thead><tr><th>مشخصات</th>${chosen.map(c=>`<th>${c.name}</th>`).join("")}</tr></thead>
+ <tbody>
+ <tr><td>شناسه</td>${chosen.map(c=>`<td>${c.id}</td>`).join("")}</tr>
+ <tr><td>وزن</td>${chosen.map(c=>`<td>${c.weight} گرم</td>`).join("")}</tr>
+ <tr><td>عیار</td>${chosen.map(()=>"<td>۹۰۰</td>").join("")}</tr>
+ <tr><td>نوع</td>${chosen.map(c=>`<td>${c.type}</td>`).join("")}</tr>
+ <tr><td>قیمت</td>${chosen.map(c=>{const p=window.MasrouriPrices?.getPrice(c);return `<td>${p?money(p.price):"ناموجود"}</td>`}).join("")}</tr>
+ </tbody></table></div>`;
+}
+$("clearCompare").onclick=()=>{selectedCompare=[];write("masrouri-compare",[]);renderCompare();renderCoins()};
+
+function updateDashboard(){
+ const p=window.MasrouriPrices;
+ if(!p?.getGold())return;
+ $("goldMetric").textContent=money(p.getGold());
+ const full=p.getPrice(findCoin("MSR-000001"));
+ $("fullMetric").textContent=full?money(full.price):"—";
+ $("marketStatus").textContent=p.getStatus();
+ renderCoins();
+ renderCompare();
+ refreshDetailIfOpen();
+ drawChart();
+ checkAlerts();
+}
+function refreshDetailIfOpen(){
+ if(!$("detail").classList.contains("visible"))return;
+ const c=findCoin($("serialInput").value);
+ if(c)showDetailWithoutCount(c);
+}
+function showDetailWithoutCount(c){
+ const p=window.MasrouriPrices?.getPrice(c);
+ const cells=$("detailGrid").querySelectorAll(".detail-item");
+ if(cells.length>=6)cells[5].innerHTML=`<small>قیمت مرجع</small><strong>${p?money(p.price):"در دسترس نیست"}</strong>`;
+}
+
+function drawChart(){
+ const canvas=$("priceChart"),ctx=canvas.getContext("2d");
+ const rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
+ ctx.scale(dpr,dpr);
+ const w=rect.width,h=rect.height;
+ ctx.clearRect(0,0,w,h);
+ const history=read("masrouri-gold-history",[]);
+ const cutoff=Date.now()-chartRange*60*60*1000;
+ const data=history.filter(x=>x.t>=cutoff).slice(-180);
+ if(data.length<2){
+  $("chartMessage").textContent="برای رسم نمودار تاریخی هنوز داده کافی ذخیره نشده است. با گذشت زمان داده‌های واقعی جمع‌آوری می‌شوند.";
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");
+  ctx.textAlign="center";ctx.font="12px Vazirmatn";
+  ctx.fillText("اطلاعات تاریخی کافی نیست",w/2,h/2);
+  return;
+ }
+ $("chartMessage").textContent="نمودار بر اساس "+fa(data.length)+" نقطه قیمت ذخیره‌شده در این مرورگر است.";
+ const vals=data.map(x=>x.p),min=Math.min(...vals),max=Math.max(...vals),pad=25;
+ const y=v=>h-pad-(v-min)/(max-min||1)*(h-pad*2);
+ ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--line");
+ ctx.lineWidth=1;
+ for(let i=0;i<4;i++){let yy=pad+i*(h-2*pad)/3;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();}
+ ctx.beginPath();
+ data.forEach((d,i)=>{const x=i*(w-8)/(data.length-1)+4;i?ctx.lineTo(x,y(d.p)):ctx.moveTo(x,y(d.p));});
+ ctx.strokeStyle="#d5a64b";ctx.lineWidth=3;ctx.stroke();
+ ctx.lineTo(w-4,h-pad);ctx.lineTo(4,h-pad);ctx.closePath();
+ ctx.fillStyle="rgba(213,166,75,.12)";ctx.fill();
+}
+document.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-range]").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");chartRange=Number(b.dataset.range);drawChart();
+});
+
+function loadAlerts(){
+ const alerts=read("masrouri-alerts",[]);
+ $("alertCoin").innerHTML=coins.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+ $("alertList").innerHTML=alerts.length?alerts.map((a,i)=>`<div class="admin-row">${findCoin(a.id)?.name||a.id} — ${money(a.target)} <button class="btn danger" onclick="removeAlert(${i})">حذف</button></div>`).join(""):"هشداری ثبت نشده است.";
+}
+window.removeAlert=i=>{const a=read("masrouri-alerts",[]);a.splice(i,1);write("masrouri-alerts",a);loadAlerts()};
+$("saveAlert").onclick=()=>{
+ const id=$("alertCoin").value,target=Number($("alertTarget").value);
+ if(!target||target<=0){toast("قیمت هدف معتبر وارد کن.");return}
+ const a=read("masrouri-alerts",[]);
+ a.push({id,target,done:false});
+ write("masrouri-alerts",a);$("alertTarget").value="";loadAlerts();toast("هشدار قیمت ذخیره شد.");
+};
+function checkAlerts(){
+ const alerts=read("masrouri-alerts",[]);
+ let changed=false;
+ alerts.forEach(a=>{
+  const c=findCoin(a.id),p=c&&window.MasrouriPrices?.getPrice(c);
+  if(p&&!a.done&&p.price<=a.target){
+   a.done=true;changed=true;
+   toast("هشدار قیمت: "+c.name+" به محدوده تعیین‌شده رسیده است.");
+   if("Notification" in window&&Notification.permission==="granted")new Notification("هشدار قیمت مسروری",{body:c.name+" به قیمت هدف شما رسیده است."});
+  }
+ });
+ if(changed)write("masrouri-alerts",alerts);
+}
+
+function renderAdmin(){
+ $("adminCoins").innerHTML=coins.map(c=>`<div class="admin-row">
+ <span>${c.name} <small>${c.id}</small></span>
+ <select class="field" data-stock="${c.id}">
+ <option ${getLocalStatus(c)==="موجود"?"selected":""}>موجود</option>
+ <option ${getLocalStatus(c)==="ناموجود"?"selected":""}>ناموجود</option>
+ <option ${getLocalStatus(c)==="موجودی اعلام نشده"?"selected":""}>موجودی اعلام نشده</option>
+ </select></div>`).join("");
+ document.querySelectorAll("[data-stock]").forEach(s=>s.onchange=()=>{
+  const data=read("masrouri-stock-status",{});
+  data[s.dataset.stock]=s.value;write("masrouri-stock-status",data);
+  renderCoins();toast("وضعیت محلی سکه ذخیره شد.");
+ });
+}
+$("adminEnter").onclick=()=>{
+ if($("adminPassword").value==="masrouri1405"){
+  currentAdmin=true;$("adminLogin").classList.add("hidden");$("adminPanel").classList.remove("hidden");renderAdmin();
+ }else $("adminMessage").textContent="رمز واردشده صحیح نیست.";
+};
+$("adminExit").onclick=()=>{currentAdmin=false;$("adminPanel").classList.add("hidden");$("adminLogin").classList.remove("hidden");$("adminPassword").value=""};
+
+$("themeBtn").onclick=()=>{
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ localStorage.setItem("masrouri-theme",dark?"dark":"light");
+ $("themeBtn").textContent=dark?"☀️ حالت روز":"🌙 حالت شب";
+ drawChart();
+};
+if(localStorage.getItem("masrouri-theme")==="dark"){$("themeBtn").click();}
+
+if("Notification" in window && Notification.permission==="default"){
+ $("saveAlert").addEventListener("dblclick",()=>Notification.requestPermission());
+}
+
+$("coinMetric").textContent=fa(coins.length);
+$("checkMetric").textContent=fa(read("masrouri-checks",0));
+renderCoins();renderCompare();loadAlerts();
+
+const params=new URLSearchParams(location.search);
+if(params.get("code")||params.get("id"))showCoin(params.get("code")||params.get("id"),false);
+
+window.addEventListener("popstate",()=>{
+ const p=new URLSearchParams(location.search),id=p.get("code")||p.get("id");
+ if(id)showCoin(id,false);else $("detail").classList.remove("visible");
+});
+
+window.addEventListener("resize",drawChart);
+window.addEventListener("masrouri-prices-updated",updateDashboard);
+setInterval(updateDashboard,15000);
+setTimeout(updateDashboard,1200);
 </script>
-<script src="prices-fixed.js?v=20261209-3"></script>
+
+<script src="prices-fixed.js?v=20261209-4"></script>
 </body>
 </html>
