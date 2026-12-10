@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#071a3a">
+
+  <title>پنل مدیریت | MASROURI COIN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      background: #071a3a;
+      color: #fff;
+      font-family: Vazirmatn, sans-serif;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 440px;
+      padding: 30px 25px;
+      border: 1px solid #d5a64b;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #102c58, #071a3a);
+      box-shadow: 0 15px 45px #0006;
+    }
+
+    .brand {
+      text-align: center;
+      color: #f6d98d;
+      font-size: 25px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 21px;
+      margin: 12px 0;
+    }
+
+    .description {
+      text-align: center;
+      color: #c5cddd;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 13px 0;
+      border: 1px solid #52698b;
+      border-radius: 10px;
+      background: #071a3a;
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    input:focus {
+      outline: 2px solid #d5a64b;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #d5a64b;
+      color: #071a3a;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .logout {
+      background: #263f64;
+      color: white;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 2;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      color: #9af0b2;
+    }
+
+    .error {
+      color: #ffaaaa;
+    }
+
+    #adminArea {
+      display: none;
+    }
+
+    .admin-card {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid #52698b;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .admin-card h2 {
+      color: #f6d98d;
+      font-size: 19px;
+    }
+
+    .back {
+      display: block;
+      margin-top: 20px;
+      color: #f6d98d;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="panel">
+
+    <div class="brand">MASROURI COIN</div>
+
+    <section id="loginArea">
+      <h1>ورود مدیر</h1>
+      <p class="description">
+        پنل اختصاصی مدیریت بورس سکه مسروری
+      </p>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="ایمیل مدیر"
+        autocomplete="username"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="رمز عبور"
+        autocomplete="current-password"
+      >
+
+      <button id="loginBtn" onclick="login()">
+        ورود به پنل مدیریت
+      </button>
+    </section>
+
+    <section id="adminArea">
+
+      <div class="admin-card">
+        <h2>ورود موفقیت‌آمیز بود</h2>
+        <p>حساب شما به‌عنوان مدیر تأیید شد.</p>
+        <p class="success">دسترسی مدیر فعال است.</p>
+      </div>
+
+      <button class="logout" onclick="logout()">
+        خروج از حساب
+      </button>
+
+    </section>
+
+    <div id="message"></div>
+
+    <a class="back" href="./index.html">
+      بازگشت به سایت
+    </a>
+
+  </main>
+
+<script>
+  // اطلاعات اتصال Supabase
+
+  const SUPABASE_URL =
+    "https://votfgccikwehvynbhhtx.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_qdF5kDrXd2TVZIGhJiXmzA_5EL7TVw-";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const message = document.getElementById("message");
+
+  function showMessage(text, type = "") {
+    message.textContent = text;
+    message.className = type;
+  }
+
+  async function checkAdmin() {
+
+    const {
+      data: { session },
+      error: sessionError
+    } = await db.auth.getSession();
+
+    if (sessionError || !session) {
+      return;
+    }
+
+    const { data, error } = await db
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+
+    if (error || !data) {
+      await db.auth.signOut();
+      showMessage(
+        "این حساب اجازه ورود به پنل مدیریت را ندارد.",
+        "error"
+      );
+      return;
+    }
+
+    document.getElementById("loginArea").style.display = "none";
+    document.getElementById("adminArea").style.display = "block";
+
+    showMessage(
+      "خوش آمدید. دسترسی مدیر تأیید شد.",
+      "success"
+    );
+  }
+
+  async function login() {
+
+    const email =
+      document.getElementById("email").value.trim();
+
+    const password =
+      document.getElementById("password").value;
+
+    const button =
+      document.getElementById("loginBtn");
+
+    if (!email || !password) {
+      showMessage(
+        "لطفاً ایمیل و رمز عبور را وارد کنید.",
+        "error"
+      );
+      return;
+    }
+
+    button.disabled = true;
+    showMessage("در حال بررسی اطلاعات...");
+
+    try {
+
+      const { error } = await db.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) {
+        showMessage(
+          "ورود ناموفق بود. ایمیل یا رمز عبور را بررسی کنید.",
+          "error"
+        );
+        return;
+      }
+
+      await checkAdmin();
+
+    } catch (error) {
+
+      showMessage(
+        "ارتباط با سرور برقرار نشد. دوباره تلاش کنید.",
+        "error"
+      );
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+  }
+
+  async function logout() {
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+      showMessage("خروج انجام نشد. دوباره تلاش کنید.", "error");
+      return;
+    }
+
+    document.getElementById("loginArea").style.display = "block";
+    document.getElementById("adminArea").style.display = "none";
+    document.getElementById("password").value = "";
+
+    showMessage("از حساب خود خارج شدید.");
+  }
+
+  checkAdmin();
+
+</script>
+
+</body>
+</html>
