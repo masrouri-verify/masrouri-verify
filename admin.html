@@ -1,332 +1,810 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#071a3a">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071a3a">
+<title>مدیریت | MASROURI COIN</title>
 
-  <title>پنل مدیریت | MASROURI COIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 20px;
-      display: grid;
-      place-items: center;
-      background: #071a3a;
-      color: #fff;
-      font-family: Vazirmatn, sans-serif;
-    }
-
-    .panel {
-      width: 100%;
-      max-width: 440px;
-      padding: 30px 25px;
-      border: 1px solid #d5a64b;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #102c58, #071a3a);
-      box-shadow: 0 15px 45px #0006;
-    }
-
-    .brand {
-      text-align: center;
-      color: #f6d98d;
-      font-size: 25px;
-      font-weight: 800;
-      direction: ltr;
-    }
-
-    h1 {
-      text-align: center;
-      font-size: 21px;
-      margin: 12px 0;
-    }
-
-    .description {
-      text-align: center;
-      color: #c5cddd;
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-
-    input {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      margin: 13px 0;
-      border: 1px solid #52698b;
-      border-radius: 10px;
-      background: #071a3a;
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      direction: ltr;
-      text-align: left;
-    }
-
-    input:focus {
-      outline: 2px solid #d5a64b;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: 0;
-      border-radius: 10px;
-      background: #d5a64b;
-      color: #071a3a;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .logout {
-      background: #263f64;
-      color: white;
-    }
-
-    #message {
-      margin-top: 18px;
-      text-align: center;
-      font-size: 14px;
-      line-height: 2;
-      overflow-wrap: anywhere;
-    }
-
-    .success {
-      color: #9af0b2;
-    }
-
-    .error {
-      color: #ffaaaa;
-    }
-
-    #adminArea {
-      display: none;
-    }
-
-    .admin-card {
-      margin-top: 20px;
-      padding: 18px;
-      border: 1px solid #52698b;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .admin-card h2 {
-      color: #f6d98d;
-      font-size: 19px;
-    }
-
-    .back {
-      display: block;
-      margin-top: 20px;
-      color: #f6d98d;
-      text-align: center;
-      text-decoration: none;
-      font-size: 14px;
-    }
-  </style>
+<style>
+:root{
+ --navy:#071a3a;
+ --panel:#102c58;
+ --panel2:#0b2247;
+ --gold:#d5a64b;
+ --gold2:#f6d98d;
+ --text:#f4f6fb;
+ --muted:#aebbd0;
+ --green:#77dfa0;
+ --red:#ff9292;
+ --border:#314d75;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--navy);color:var(--text);
+ font-family:Vazirmatn,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;margin-bottom:22px;
+}
+.brand{color:var(--gold2);font-size:23px;font-weight:800;direction:ltr}
+.header-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}
+.btn{
+ border:0;border-radius:10px;padding:11px 16px;
+ background:var(--gold);color:var(--navy);font-weight:800;
+}
+.btn.secondary{background:#263f64;color:white}
+.btn.danger{background:#713b49;color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.login{
+ max-width:440px;margin:9vh auto;padding:28px;
+ background:linear-gradient(145deg,var(--panel),var(--navy));
+ border:1px solid var(--gold);border-radius:20px;
+}
+h1,h2,h3{margin-top:0}
+.login h1{text-align:center;font-size:22px}
+.login p{text-align:center;color:var(--muted);font-size:14px}
+input,select{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid var(--border);border-radius:9px;
+ background:#061630;color:white;outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.login button{width:100%;margin-top:12px}
+#message{margin-top:14px;text-align:center;line-height:2;font-size:13px}
+.success{color:var(--green)}
+.error{color:var(--red)}
+#dashboard{display:none}
+.nav{
+ display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;
+ padding:10px;background:var(--panel2);border-radius:13px;
+}
+.nav button{
+ border:1px solid transparent;border-radius:9px;
+ padding:10px 14px;background:transparent;color:var(--text);
+}
+.nav button.active{background:var(--gold);color:var(--navy);font-weight:800}
+.section{display:none}
+.section.active{display:block}
+.section-title{
+ color:var(--gold2);font-size:20px;margin:8px 0 16px;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:13px;margin-bottom:22px;
+}
+.stat,.card{
+ background:linear-gradient(145deg,var(--panel),var(--panel2));
+ border:1px solid var(--border);border-radius:14px;padding:17px;
+}
+.stat .label{font-size:13px;color:var(--muted)}
+.stat .value{font-size:25px;font-weight:800;color:var(--gold2);margin-top:7px}
+.card{margin-bottom:16px}
+.card h3{font-size:16px;color:var(--gold2)}
+.form-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:10px;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--gold2);font-weight:700}
+td{color:#e7edf7}
+.badge{
+ display:inline-block;padding:4px 9px;border-radius:20px;
+ background:#23456c;color:#dce9ff;font-size:11px;
+}
+.coin-image{
+ width:48px;height:48px;object-fit:cover;border-radius:8px;
+ border:1px solid var(--border);
+}
+.notice{
+ padding:13px;border-radius:10px;background:#3a321d;
+ color:#f6d98d;font-size:13px;line-height:2;margin-bottom:15px;
+}
+.empty{color:var(--muted);padding:15px;text-align:center}
+.switch-row{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;
+}
+.switch{
+ width:52px;height:28px;appearance:none;background:#53647d;
+ border-radius:30px;position:relative;cursor:pointer;margin:0;
+}
+.switch:checked{background:#299b65}
+.switch:before{
+ content:"";position:absolute;width:20px;height:20px;
+ top:4px;right:4px;background:white;border-radius:50%;
+ transition:.2s;
+}
+.switch:checked:before{right:28px}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin:30px 0}
+@media(max-width:600px){
+ .wrap{padding:13px}
+ .brand{font-size:19px}
+ .stat .value{font-size:21px}
+ .nav button{font-size:12px;padding:9px}
+}
+</style>
 </head>
 
 <body>
 
-  <main class="panel">
+<div class="wrap">
 
-    <div class="brand">MASROURI COIN</div>
+<!-- LOGIN -->
+<section id="loginArea" class="login">
+ <div class="brand" style="text-align:center">MASROURI COIN</div>
+ <h1>ورود مدیر</h1>
+ <p>پنل اختصاصی مدیریت بورس سکه مسروری</p>
 
-    <section id="loginArea">
-      <h1>ورود مدیر</h1>
-      <p class="description">
-        پنل اختصاصی مدیریت بورس سکه مسروری
-      </p>
+ <input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username">
+ <input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
 
-      <input
-        id="email"
-        type="email"
-        placeholder="ایمیل مدیر"
-        autocomplete="username"
-      >
+ <button class="btn" id="loginBtn" onclick="login()">ورود به پنل مدیریت</button>
+ <div id="message"></div>
+</section>
 
-      <input
-        id="password"
-        type="password"
-        placeholder="رمز عبور"
-        autocomplete="current-password"
-      >
+<!-- DASHBOARD -->
+<main id="dashboard">
 
-      <button id="loginBtn" onclick="login()">
-        ورود به پنل مدیریت
-      </button>
-    </section>
+<header>
+ <div>
+  <div class="brand">MASROURI COIN</div>
+  <div class="small">سامانه مدیریت بورس سکه مسروری</div>
+ </div>
+ <div class="header-right">
+  <span id="adminEmail" class="small"></span>
+  <button class="btn secondary" onclick="refreshAll()">بروزرسانی</button>
+  <button class="btn danger" onclick="logout()">خروج</button>
+ </div>
+</header>
 
-    <section id="adminArea">
+<nav class="nav">
+ <button class="active" data-tab="overview" onclick="openTab('overview',this)">داشبورد</button>
+ <button data-tab="coins" onclick="openTab('coins',this)">مدیریت سکه‌ها</button>
+ <button data-tab="prices" onclick="openTab('prices',this)">مدیریت قیمت‌ها</button>
+ <button data-tab="history" onclick="openTab('history',this)">تاریخچه قیمت</button>
+ <button data-tab="activity" onclick="openTab('activity',this)">فعالیت مدیر</button>
+</nav>
 
-      <div class="admin-card">
-        <h2>ورود موفقیت‌آمیز بود</h2>
-        <p>حساب شما به‌عنوان مدیر تأیید شد.</p>
-        <p class="success">دسترسی مدیر فعال است.</p>
-      </div>
+<!-- OVERVIEW -->
+<section id="overview" class="section active">
+ <h2 class="section-title">داشبورد مدیریتی</h2>
 
-      <button class="logout" onclick="logout()">
-        خروج از حساب
-      </button>
+ <div class="grid">
+  <div class="stat">
+   <div class="label">تعداد سکه‌ها</div>
+   <div class="value" id="statCoins">۰</div>
+  </div>
+  <div class="stat">
+   <div class="label">بازدیدهای ثبت‌شده</div>
+   <div class="value" id="statViews">۰</div>
+  </div>
+  <div class="stat">
+   <div class="label">استعلام‌های ثبت‌شده</div>
+   <div class="value" id="statLookups">۰</div>
+  </div>
+  <div class="stat">
+   <div class="label">حالت قیمت</div>
+   <div class="value" id="statMode" style="font-size:19px">خودکار</div>
+  </div>
+ </div>
 
-    </section>
+ <div class="card">
+  <h3>وضعیت سامانه</h3>
+  <p id="dashboardStatus" class="small">در حال دریافت اطلاعات...</p>
+  <div class="actions">
+   <button class="btn" onclick="openTab('coins')">مدیریت سکه‌ها</button>
+   <button class="btn secondary" onclick="openTab('prices')">مدیریت قیمت‌ها</button>
+  </div>
+ </div>
 
-    <div id="message"></div>
+ <div class="notice">
+  آمار بازدید و استعلام از رویدادهایی محاسبه می‌شود که سایت ثبت می‌کند.
+  این اعداد لزوماً آمار یکتای کاربران نیستند.
+ </div>
+</section>
 
-    <a class="back" href="./index.html">
-      بازگشت به سایت
-    </a>
+<!-- COINS -->
+<section id="coins" class="section">
+ <h2 class="section-title">مدیریت سکه‌ها</h2>
 
-  </main>
+ <div class="card">
+  <h3>افزودن یا ویرایش سکه</h3>
+  <div class="form-grid">
+   <div>
+    <label class="small">شناسه سکه</label>
+    <input id="coinId" placeholder="MSR-000001" dir="ltr">
+   </div>
+   <div>
+    <label class="small">نام سکه</label>
+    <input id="coinTitle" placeholder="تمام سکه بانکی">
+   </div>
+   <div>
+    <label class="small">وزن (گرم)</label>
+    <input id="coinWeight" type="number" step="0.001" min="0">
+   </div>
+   <div>
+    <label class="small">عیار</label>
+    <input id="coinAssay" type="number" value="900" min="1">
+   </div>
+   <div style="grid-column:1/-1">
+    <label class="small">آدرس تصویر</label>
+    <input id="coinImage" placeholder="https://example.com/image.jpg" dir="ltr">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="btn" onclick="saveCoin()">ذخیره سکه</button>
+   <button class="btn secondary" onclick="clearCoinForm()">پاک‌کردن فرم</button>
+  </div>
+  <p class="small">برای تصویر، فعلاً آدرس مستقیم فایل را وارد کن؛ بارگذاری فایل در مرحله بعد اضافه می‌شود.</p>
+ </div>
+
+ <div class="card">
+  <h3>فهرست سکه‌ها</h3>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>تصویر</th><th>شناسه</th><th>نام</th>
+      <th>وزن</th><th>عیار</th><th>عملیات</th>
+     </tr>
+    </thead>
+    <tbody id="coinsTable">
+     <tr><td colspan="6" class="empty">در حال بارگذاری...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices" class="section">
+ <h2 class="section-title">مدیریت قیمت‌ها</h2>
+
+ <div class="card">
+  <div class="switch-row">
+   <div>
+    <h3>حالت قیمت‌گذاری</h3>
+    <p id="modeDescription" class="small">حالت خودکار فعال است.</p>
+   </div>
+   <label style="display:flex;align-items:center;gap:10px">
+    <span class="small">دستی</span>
+    <input id="manualSwitch" class="switch" type="checkbox" onchange="changeMode(this.checked)">
+   </label>
+  </div>
+ </div>
+
+ <div class="notice">
+  توجه: تغییر این گزینه در دیتابیس ذخیره می‌شود.
+  برای اثرگذاری واقعی روی قیمت‌های نمایش‌داده‌شده در سایت عمومی،
+  باید فایل prices-fixed(2).js نیز به این تنظیمات متصل شود.
+ </div>
+
+ <div class="card">
+  <h3>ویرایش قیمت‌ها</h3>
+  <p class="small">مبالغ به تومان وارد شوند.</p>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>عنوان</th><th>شناسه</th><th>قیمت (تومان)</th><th>ذخیره</th></tr>
+    </thead>
+    <tbody id="pricesTable">
+     <tr><td colspan="4" class="empty">در حال بارگذاری...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="section">
+ <h2 class="section-title">تاریخچه قیمت‌ها</h2>
+ <div class="card">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>عنوان</th><th>قیمت قبلی</th><th>قیمت جدید</th><th>زمان</th></tr>
+    </thead>
+    <tbody id="historyTable">
+     <tr><td colspan="4" class="empty">در حال بارگذاری...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- ACTIVITY -->
+<section id="activity" class="section">
+ <h2 class="section-title">گزارش فعالیت مدیر</h2>
+ <div class="card">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>عملیات</th><th>جزئیات</th><th>زمان</th></tr>
+    </thead>
+    <tbody id="activityTable">
+     <tr><td colspan="3" class="empty">در حال بارگذاری...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<div id="dashboardMessage" class="small" style="text-align:center;margin:15px"></div>
+<div class="footer">MASROURI COIN · پنل مدیریت اختصاصی</div>
+</main>
+</div>
 
 <script>
-  // اطلاعات اتصال Supabase
+"use strict";
 
-  const SUPABASE_URL =
-    "https://votfgccikwehvynbhhtx.supabase.co";
+/* اتصال Supabase */
+const SUPABASE_URL = "https://votfgccikwehvynbhhtx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qdF5kDrXd2TVZIGhJiXmzA_5EL7TVw-";
 
-  const SUPABASE_KEY =
-    "sb_publishable_qdF5kDrXd2TVZIGhJiXmzA_5EL7TVw-";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+let currentUser = null;
+let currentManualMode = false;
+let coinsCache = [];
+let pricesCache = [];
 
-  const message = document.getElementById("message");
+const $ = id => document.getElementById(id);
 
-  function showMessage(text, type = "") {
-    message.textContent = text;
-    message.className = type;
+function notify(text, type="") {
+ $("dashboardMessage").textContent = text;
+ $("dashboardMessage").className = type;
+}
+
+function loginMessage(text,type="") {
+ $("message").textContent = text;
+ $("message").className = type;
+}
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+}
+
+function money(value) {
+ return Number(value || 0).toLocaleString("fa-IR");
+}
+
+function dateText(value) {
+ if(!value) return "—";
+ const date = new Date(value);
+ return isNaN(date) ? "—" : date.toLocaleString("fa-IR");
+}
+
+async function checkAdmin() {
+ const {data:{session},error:sessionError} = await db.auth.getSession();
+
+ if(sessionError || !session) return false;
+
+ const {data,error} = await db
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",session.user.id)
+  .maybeSingle();
+
+ if(error || !data) {
+  await db.auth.signOut();
+  loginMessage("این حساب دسترسی مدیریت ندارد.","error");
+  return false;
+ }
+
+ currentUser = session.user;
+ $("loginArea").style.display = "none";
+ $("dashboard").style.display = "block";
+ $("adminEmail").textContent = currentUser.email || "";
+ await refreshAll();
+ return true;
+}
+
+async function login() {
+ const email = $("email").value.trim();
+ const password = $("password").value;
+ const button = $("loginBtn");
+
+ if(!email || !password) {
+  loginMessage("ایمیل و رمز عبور را وارد کن.","error");
+  return;
+ }
+
+ button.disabled = true;
+ loginMessage("در حال بررسی اطلاعات...");
+
+ try {
+  const {error} = await db.auth.signInWithPassword({email,password});
+  if(error) {
+   loginMessage("ورود ناموفق بود. اطلاعات را بررسی کن.","error");
+   return;
   }
+  const ok = await checkAdmin();
+  if(!ok) $("dashboard").style.display = "none";
+ } catch(error) {
+  loginMessage("ارتباط با سرور برقرار نشد.","error");
+ } finally {
+  button.disabled = false;
+ }
+}
 
-  async function checkAdmin() {
+async function logout() {
+ const {error} = await db.auth.signOut();
+ if(error) {
+  notify("خروج انجام نشد: "+error.message,"error");
+  return;
+ }
+ currentUser = null;
+ $("dashboard").style.display = "none";
+ $("loginArea").style.display = "block";
+ $("password").value = "";
+ loginMessage("از حساب خارج شدی.","success");
+}
 
-    const {
-      data: { session },
-      error: sessionError
-    } = await db.auth.getSession();
+function openTab(name,button) {
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
 
-    if (sessionError || !session) {
-      return;
-    }
+ $(name).classList.add("active");
 
-    const { data, error } = await db
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id", session.user.id)
-      .maybeSingle();
+ const navButton = button || document.querySelector('[data-tab="'+name+'"]');
+ if(navButton) navButton.classList.add("active");
 
-    if (error || !data) {
-      await db.auth.signOut();
-      showMessage(
-        "این حساب اجازه ورود به پنل مدیریت را ندارد.",
-        "error"
-      );
-      return;
-    }
+ if(name==="history") loadHistory();
+ if(name==="activity") loadActivity();
+}
 
-    document.getElementById("loginArea").style.display = "none";
-    document.getElementById("adminArea").style.display = "block";
+async function logActivity(action,details={}) {
+ if(!currentUser) return;
+ const {error} = await db.from("admin_activity").insert({
+  user_id:currentUser.id,
+  action,
+  details
+ });
+ if(error) console.warn("Activity log:",error.message);
+}
 
-    showMessage(
-      "خوش آمدید. دسترسی مدیر تأیید شد.",
-      "success"
-    );
+async function refreshAll() {
+ notify("در حال دریافت اطلاعات...");
+ await Promise.all([
+  loadCoins(),
+  loadPrices(),
+  loadStats(),
+  loadMode()
+ ]);
+ notify("اطلاعات بروزرسانی شد.","success");
+}
+
+async function loadCoins() {
+ const {data,error} = await db
+  .from("coin_admin")
+  .select("*")
+  .order("id");
+
+ if(error) {
+  $("coinsTable").innerHTML =
+   '<tr><td colspan="6" class="empty">خطا در دریافت سکه‌ها</td></tr>';
+  notify("خطای دریافت سکه‌ها: "+error.message,"error");
+  return;
+ }
+
+ coinsCache = data || [];
+ $("statCoins").textContent = money(coinsCache.length);
+
+ $("coinsTable").innerHTML = coinsCache.map(coin=>{
+  const image = coin.image
+   ? '<img class="coin-image" src="'+escapeHTML(coin.image)+'" alt="">'
+   : '<span class="badge">بدون عکس</span>';
+
+  return `<tr>
+   <td>${image}</td>
+   <td dir="ltr">${escapeHTML(coin.id)}</td>
+   <td>${escapeHTML(coin.title)}</td>
+   <td>${escapeHTML(coin.weight)} گرم</td>
+   <td>${escapeHTML(coin.assay)}</td>
+   <td>
+    <div class="actions">
+     <button class="btn" onclick="editCoin('${escapeHTML(coin.id)}')">ویرایش</button>
+     <button class="btn danger" onclick="deleteCoin('${escapeHTML(coin.id)}')">حذف</button>
+    </div>
+   </td>
+  </tr>`;
+ }).join("") || '<tr><td colspan="6" class="empty">هنوز سکه‌ای ثبت نشده است.</td></tr>';
+}
+
+function editCoin(id) {
+ const coin = coinsCache.find(item=>item.id===id);
+ if(!coin) return;
+
+ $("coinId").value = coin.id;
+ $("coinTitle").value = coin.title;
+ $("coinWeight").value = coin.weight;
+ $("coinAssay").value = coin.assay;
+ $("coinImage").value = coin.image || "";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function clearCoinForm() {
+ $("coinId").value = "";
+ $("coinTitle").value = "";
+ $("coinWeight").value = "";
+ $("coinAssay").value = "900";
+ $("coinImage").value = "";
+}
+
+async function saveCoin() {
+ const id = $("coinId").value.trim().toUpperCase();
+ const title = $("coinTitle").value.trim();
+ const weight = Number($("coinWeight").value);
+ const assay = Number($("coinAssay").value);
+ const image = $("coinImage").value.trim() || null;
+
+ if(!id || !title || !Number.isFinite(weight) || weight<=0 ||
+    !Number.isInteger(assay) || assay<=0) {
+  notify("اطلاعات سکه را درست وارد کن.","error");
+  return;
+ }
+
+ if(image) {
+  try {
+   const parsed = new URL(image);
+   if(!["https:","http:"].includes(parsed.protocol)) throw new Error();
+  } catch {
+   notify("آدرس تصویر معتبر نیست.","error");
+   return;
   }
+ }
 
-  async function login() {
+ const {error} = await db.from("coin_admin").upsert({
+  id,title,weight,assay,image,updated_at:new Date().toISOString()
+ },{onConflict:"id"});
 
-    const email =
-      document.getElementById("email").value.trim();
+ if(error) {
+  notify("ذخیره انجام نشد: "+error.message,"error");
+  return;
+ }
 
-    const password =
-      document.getElementById("password").value;
+ await logActivity("ذخیره مشخصات سکه",{id,title,weight,assay});
+ clearCoinForm();
+ await loadCoins();
+ notify("مشخصات سکه ذخیره شد.","success");
+}
 
-    const button =
-      document.getElementById("loginBtn");
+async function deleteCoin(id) {
+ if(!confirm("از حذف این سکه مطمئنی؟")) return;
 
-    if (!email || !password) {
-      showMessage(
-        "لطفاً ایمیل و رمز عبور را وارد کنید.",
-        "error"
-      );
-      return;
-    }
+ const {error} = await db.from("coin_admin").delete().eq("id",id);
 
-    button.disabled = true;
-    showMessage("در حال بررسی اطلاعات...");
+ if(error) {
+  notify("حذف انجام نشد: "+error.message,"error");
+  return;
+ }
 
-    try {
+ await logActivity("حذف سکه",{id});
+ await loadCoins();
+ notify("سکه حذف شد.","success");
+}
 
-      const { error } = await db.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
+async function loadMode() {
+ const {data,error} = await db
+  .from("market_settings")
+  .select("manual_mode")
+  .eq("id",1)
+  .maybeSingle();
 
-      if (error) {
-        showMessage(
-          "ورود ناموفق بود. ایمیل یا رمز عبور را بررسی کنید.",
-          "error"
-        );
-        return;
-      }
+ if(error || !data) {
+  notify("تنظیمات حالت قیمت دریافت نشد.","error");
+  return;
+ }
 
-      await checkAdmin();
+ currentManualMode = !!data.manual_mode;
+ $("manualSwitch").checked = currentManualMode;
+ updateModeLabels();
+}
 
-    } catch (error) {
+function updateModeLabels() {
+ $("modeDescription").textContent = currentManualMode
+  ? "حالت دستی فعال است؛ امکان ویرایش قیمت‌ها وجود دارد."
+  : "حالت خودکار انتخاب شده است؛ ویرایش دستی قیمت‌ها غیرفعال است.";
 
-      showMessage(
-        "ارتباط با سرور برقرار نشد. دوباره تلاش کنید.",
-        "error"
-      );
+ $("statMode").textContent = currentManualMode ? "دستی" : "خودکار";
+}
 
-    } finally {
+async function changeMode(value) {
+ const oldValue = currentManualMode;
+ $("manualSwitch").disabled = true;
 
-      button.disabled = false;
+ const {error} = await db.from("market_settings")
+  .update({
+   manual_mode:value,
+   updated_at:new Date().toISOString()
+  })
+  .eq("id",1);
 
-    }
-  }
+ $("manualSwitch").disabled = false;
 
-  async function logout() {
+ if(error) {
+  $("manualSwitch").checked = oldValue;
+  notify("تغییر حالت ذخیره نشد: "+error.message,"error");
+  return;
+ }
 
-    const { error } = await db.auth.signOut();
+ currentManualMode = value;
+ updateModeLabels();
 
-    if (error) {
-      showMessage("خروج انجام نشد. دوباره تلاش کنید.", "error");
-      return;
-    }
+ await logActivity("تغییر حالت قیمت",{manual_mode:value});
+ await loadPrices();
 
-    document.getElementById("loginArea").style.display = "block";
-    document.getElementById("adminArea").style.display = "none";
-    document.getElementById("password").value = "";
+ notify(value ? "حالت دستی فعال شد." : "حالت خودکار انتخاب شد.","success");
+}
 
-    showMessage("از حساب خود خارج شدید.");
-  }
+async function loadPrices() {
+ const {data,error} = await db
+  .from("market_prices")
+  .select("*")
+  .order("price_key");
 
-  checkAdmin();
+ if(error) {
+  $("pricesTable").innerHTML =
+   '<tr><td colspan="4" class="empty">خطا در دریافت قیمت‌ها</td></tr>';
+  notify("خطای دریافت قیمت‌ها: "+error.message,"error");
+  return;
+ }
 
+ pricesCache = data || [];
+
+ $("pricesTable").innerHTML = pricesCache.map(item=>`
+  <tr>
+   <td>${escapeHTML(item.title)}</td>
+   <td dir="ltr">${escapeHTML(item.price_key)}</td>
+   <td>
+    <input id="price-${escapeHTML(item.price_key)}"
+     type="number" min="0" step="1"
+     value="${escapeHTML(item.price)}"
+     ${currentManualMode ? "" : "disabled"}>
+   </td>
+   <td>
+    <button class="btn"
+     onclick="savePrice('${escapeHTML(item.price_key)}')"
+     ${currentManualMode ? "" : "disabled"}>ذخیره</button>
+   </td>
+  </tr>
+ `).join("") || '<tr><td colspan="4" class="empty">قیمتی ثبت نشده است.</td></tr>';
+}
+
+async function savePrice(key) {
+ if(!currentManualMode) {
+  notify("برای تغییر قیمت ابتدا حالت دستی را فعال کن.","error");
+  return;
+ }
+
+ const item = pricesCache.find(p=>p.price_key===key);
+ const input = $("price-"+key);
+ const newPrice = Number(input.value);
+
+ if(!item || !Number.isSafeInteger(newPrice) || newPrice<0) {
+  notify("قیمت واردشده معتبر نیست.","error");
+  return;
+ }
+
+ const oldPrice = Number(item.price || 0);
+
+ const {error:updateError} = await db.from("market_prices")
+  .update({
+   price:newPrice,
+   updated_at:new Date().toISOString(),
+   updated_by:currentUser.id
+  })
+  .eq("price_key",key);
+
+ if(updateError) {
+  notify("ذخیره قیمت ناموفق بود: "+updateError.message,"error");
+  return;
+ }
+
+ const {error:historyError} = await db.from("market_price_history").insert({
+  price_key:key,
+  title:item.title,
+  old_price:oldPrice,
+  new_price:newPrice,
+  changed_by:currentUser.id
+ });
+
+ await logActivity("تغییر قیمت",{
+  price_key:key,
+  old_price:oldPrice,
+  new_price:newPrice
+ });
+
+ await loadPrices();
+
+ if(historyError) {
+  notify("قیمت ذخیره شد، اما ثبت تاریخچه خطا داشت: "+historyError.message,"error");
+ } else {
+  notify("قیمت با موفقیت ذخیره شد.","success");
+ }
+}
+
+async function loadStats() {
+ const [views,lookups] = await Promise.all([
+  db.from("site_events").select("*",{count:"exact",head:true})
+   .eq("event_type","page_view"),
+  db.from("site_events").select("*",{count:"exact",head:true})
+   .eq("event_type","coin_lookup")
+ ]);
+
+ $("statViews").textContent = money(views.count || 0);
+ $("statLookups").textContent = money(lookups.count || 0);
+ $("dashboardStatus").textContent =
+  "ارتباط پنل با Supabase برقرار است. اطلاعات سکه‌ها و قیمت‌ها قابل دریافت هستند.";
+}
+
+async function loadHistory() {
+ const {data,error} = await db.from("market_price_history")
+  .select("*").order("created_at",{ascending:false}).limit(50);
+
+ if(error) {
+  $("historyTable").innerHTML =
+   '<tr><td colspan="4" class="empty">دریافت تاریخچه ناموفق بود.</td></tr>';
+  return;
+ }
+
+ $("historyTable").innerHTML = (data || []).map(row=>`
+  <tr>
+   <td>${escapeHTML(row.title)}</td>
+   <td>${money(row.old_price)} تومان</td>
+   <td>${money(row.new_price)} تومان</td>
+   <td>${dateText(row.created_at)}</td>
+  </tr>
+ `).join("") || '<tr><td colspan="4" class="empty">تاریخچه‌ای وجود ندارد.</td></tr>';
+}
+
+async function loadActivity() {
+ const {data,error} = await db.from("admin_activity")
+  .select("*").order("created_at",{ascending:false}).limit(50);
+
+ if(error) {
+  $("activityTable").innerHTML =
+   '<tr><td colspan="3" class="empty">دریافت گزارش ناموفق بود.</td></tr>';
+  return;
+ }
+
+ $("activityTable").innerHTML = (data || []).map(row=>`
+  <tr>
+   <td>${escapeHTML(row.action)}</td>
+   <td dir="ltr">${escapeHTML(JSON.stringify(row.details || {}))}</td>
+   <td>${dateText(row.created_at)}</td>
+  </tr>
+ `).join("") || '<tr><td colspan="3" class="empty">فعالیتی ثبت نشده است.</td></tr>';
+}
+
+/* بازیابی نشست قبلی */
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT") {
+  currentUser = null;
+  $("dashboard").style.display = "none";
+  $("loginArea").style.display = "block";
+ }
+});
+
+checkAdmin();
 </script>
 
 </body>
