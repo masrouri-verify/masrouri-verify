@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,46 +7,299 @@
 <meta name="robots" content="noindex,nofollow">
 <title>مدیریت پیشرفته | MASROURI COIN</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:dark;--bg:#071326;--panel:#10213b;--panel2:#0b1a30;--line:#29415f;--gold:#e0b65f;--text:#edf3fc;--muted:#a9bad0;--red:#e46b6b;--green:#61c79a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
-main{max-width:1120px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 22px}
-h1,h2,h3{margin:0 0 12px}h1{font-size:clamp(22px,4vw,32px);color:var(--gold)}h2{font-size:19px;color:var(--gold)}h3{font-size:15px}
-small,.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+:root{
+ --bg:#071326;
+ --panel:#10213b;
+ --panel2:#0b1a30;
+ --line:#29415f;
+ --gold:#e0b65f;
+ --gold2:#f5d994;
+ --text:#edf3fc;
+ --muted:#a9bad0;
+ --red:#e46b6b;
+ --green:#61c79a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 50% 5%,rgba(224,182,95,.10),transparent 38%),
+ radial-gradient(ellipse at 90% 90%,rgba(37,76,124,.20),transparent 40%),
+ var(--bg);
+ color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ min-height:100vh;
+}
+main{max-width:1120px;margin:auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 22px}
+h1,h2,h3{margin:0 0 12px}
+h1{font-size:clamp(22px,4vw,32px);color:var(--gold)}
+h2{font-size:19px;color:var(--gold)}
+h3{font-size:15px}
+small,.muted{color:var(--muted)}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:18px;
+ margin:14px 0;
+}
 label{display:block;color:var(--muted);font-size:12px;margin:7px 0 5px}
-input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;min-width:0}
+input,select,textarea{
+ width:100%;
+ padding:11px 12px;
+ border-radius:10px;
+ border:1px solid var(--line);
+ background:var(--panel2);
+ color:var(--text);
+ font:inherit;
+ min-width:0;
+}
 textarea{min-height:80px;resize:vertical}
-button{border:0;border-radius:10px;padding:10px 15px;background:var(--gold);color:#14233a;font:inherit;font-weight:800;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#263e5c;color:white}.danger{background:#8c343b;color:white}.success{background:#23664e;color:white}
-.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{
+ border:0;
+ border-radius:10px;
+ padding:10px 15px;
+ background:var(--gold);
+ color:#14233a;
+ font:inherit;
+ font-weight:800;
+ cursor:pointer;
+ transition:transform .2s,filter .2s,box-shadow .2s;
+}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.secondary{background:#263e5c;color:white}
+.danger{background:#8c343b;color:white}
+.success{background:#23664e;color:white}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .notice{font-size:13px;line-height:2;color:var(--gold);white-space:pre-wrap;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.stat strong{display:block;font-size:23px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.stat strong{display:block;font-size:23px;color:var(--gold)}
 .product{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:13px;margin:10px 0}
-.product-head{display:flex;align-items:center;gap:12px}.thumb{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex-shrink:0}
-.product-head .grow{flex:1;min-width:0}.product-title{font-weight:800}.tag{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#243b58;color:#d9e7f7;margin:4px 2px}
-.tag.off{background:#563036;color:#ffd9d9}.tag.on{background:#1d503f;color:#c5f6df}
+.product-head{display:flex;align-items:center;gap:12px}
+.thumb{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex-shrink:0}
+.product-head .grow{flex:1;min-width:0}
+.product-title{font-weight:800}
+.tag{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#243b58;color:#d9e7f7;margin:4px 2px}
+.tag.off{background:#563036;color:#ffd9d9}
+.tag.on{background:#1d503f;color:#c5f6df}
 .toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px}
-.preview{display:flex;align-items:center;gap:12px;margin-top:8px}.preview img{width:90px;height:90px;object-fit:contain;background:white;border-radius:10px;padding:4px}
-#loginBox{max-width:480px;margin:10vh auto}.filehint{font-size:11px;color:var(--muted);line-height:1.9}
-@media(max-width:650px){main{padding:12px}.grid,.stats,.toolbar{grid-template-columns:1fr}.panel{padding:14px}.product-head{align-items:flex-start}.thumb{width:62px;height:62px}}
+.preview{display:flex;align-items:center;gap:12px;margin-top:8px}
+.preview img{width:90px;height:90px;object-fit:contain;background:white;border-radius:10px;padding:4px}
+.filehint{font-size:11px;color:var(--muted);line-height:1.9}
+
+/* صفحه ورود جدید */
+#loginBox{
+ position:relative;
+ max-width:440px;
+ margin:8vh auto 50px;
+ padding:34px;
+ overflow:hidden;
+ border:1px solid rgba(224,182,95,.25);
+ border-radius:25px;
+ background:linear-gradient(145deg,rgba(19,39,66,.96),rgba(8,23,43,.98));
+ box-shadow:0 25px 80px rgba(0,0,0,.35),0 0 45px rgba(224,182,95,.045);
+}
+#loginBox:before{
+ content:"";
+ position:absolute;
+ width:240px;height:240px;
+ border:1px solid rgba(224,182,95,.08);
+ border-radius:50%;
+ top:-145px;left:-100px;
+ box-shadow:0 0 0 18px rgba(224,182,95,.025),0 0 0 38px rgba(224,182,95,.018);
+ pointer-events:none;
+}
+#loginBox:after{
+ content:"";
+ position:absolute;
+ width:180px;height:180px;
+ border:1px solid rgba(224,182,95,.055);
+ border-radius:50%;
+ bottom:-125px;right:-90px;
+ pointer-events:none;
+}
+.login-content{position:relative;z-index:1}
+.brand-mark{
+ width:66px;height:66px;
+ margin:0 auto 15px;
+ display:grid;place-items:center;
+ border:1px solid rgba(224,182,95,.55);
+ border-radius:20px;
+ color:var(--gold2);
+ background:linear-gradient(145deg,rgba(224,182,95,.16),rgba(224,182,95,.035));
+ font-size:25px;
+ box-shadow:0 0 30px rgba(224,182,95,.08);
+}
+.login-brand{text-align:center;margin-bottom:26px}
+.login-brand .brand-name{
+ color:var(--gold2);
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:2px;
+ direction:ltr;
+}
+.login-brand .brand-sub{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
+ letter-spacing:1px;
+}
+.login-title{
+ text-align:center;
+ font-size:20px;
+ color:var(--text);
+ margin-bottom:5px;
+}
+.login-description{
+ text-align:center;
+ font-size:12px;
+ color:var(--muted);
+ margin-bottom:25px;
+}
+.login-field{margin:15px 0}
+.login-field label{font-size:12px;color:#c2ccda;margin-bottom:8px}
+.login-input-wrap{position:relative}
+.login-input-wrap input{
+ height:48px;
+ border-radius:12px;
+ padding:12px 42px 12px 13px;
+ background:rgba(5,17,33,.72);
+ border:1px solid #304762;
+ transition:border-color .2s,box-shadow .2s;
+}
+.login-input-wrap input:focus{
+ outline:none;
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px rgba(224,182,95,.10);
+}
+.field-icon{
+ position:absolute;
+ right:14px;
+ top:50%;
+ transform:translateY(-50%);
+ color:#9aabc0;
+ font-size:15px;
+ pointer-events:none;
+}
+.password-toggle{
+ position:absolute;
+ left:8px;
+ top:50%;
+ transform:translateY(-50%);
+ padding:6px 9px;
+ background:transparent;
+ color:#aebdd0;
+ font-size:11px;
+ font-weight:500;
+}
+.password-toggle:hover{background:rgba(255,255,255,.06);transform:translateY(-50%)}
+.login-submit{
+ width:100%;
+ height:48px;
+ margin-top:15px;
+ border-radius:12px;
+ background:linear-gradient(110deg,#c99a43,#f0d18a,#d9ad59);
+ color:#17263d;
+ box-shadow:0 8px 22px rgba(201,154,67,.13);
+ font-size:14px;
+}
+.login-submit:hover{box-shadow:0 10px 28px rgba(201,154,67,.22)}
+.login-security{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:7px;
+ margin-top:22px;
+ color:#91a5bd;
+ font-size:10px;
+}
+.security-dot{
+ width:6px;height:6px;border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 9px rgba(97,199,154,.5);
+}
+.login-divider{
+ height:1px;
+ background:linear-gradient(90deg,transparent,rgba(224,182,95,.25),transparent);
+ margin:23px 0 14px;
+}
+.login-footer{text-align:center;color:#71869f;font-size:10px}
+#loginMsg{text-align:center;min-height:25px;font-size:12px}
+#logoutBtn{border:1px solid var(--line)}
+
+@media(max-width:650px){
+ main{padding:12px}
+ .grid,.stats,.toolbar{grid-template-columns:1fr}
+ .panel{padding:14px}
+ .product-head{align-items:flex-start}
+ .thumb{width:62px;height:62px}
+ #loginBox{margin:6vh 10px 30px;padding:27px 21px}
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header class="top">
- <div><h1>مدیریت بورس سکه مسروری</h1><small>MASROURI COIN · پنل اختصاصی مدیر</small></div>
+ <div>
+  <h1>مدیریت بورس سکه مسروری</h1>
+  <small>MASROURI COIN · پنل اختصاصی مدیر</small>
+ </div>
  <button id="logoutBtn" class="secondary hidden">خروج امن</button>
 </header>
 
+<!-- صفحه ورود -->
 <section class="panel" id="loginBox">
- <h2>ورود مدیر</h2>
- <label for="email">ایمیل حساب مدیر</label><input id="email" type="email" autocomplete="username">
- <label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password">
- <div class="actions"><button id="loginBtn">ورود به پنل</button></div>
- <div id="loginMsg" class="notice"></div>
+ <div class="login-content">
+
+  <div class="login-brand">
+   <div class="brand-mark">M</div>
+   <div class="brand-name">MASROURI COIN</div>
+   <div class="brand-sub">MANAGEMENT SYSTEM</div>
+  </div>
+
+  <h2 class="login-title">خوش آمدید</h2>
+  <div class="login-description">برای ورود به فضای مدیریت، اطلاعات حساب خود را وارد کنید.</div>
+
+  <label for="email">ایمیل حساب مدیر</label>
+  <div class="login-input-wrap">
+   <span class="field-icon">✉</span>
+   <input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب کاربری" dir="ltr">
+  </div>
+
+  <div class="login-field">
+   <label for="password">رمز عبور</label>
+   <div class="login-input-wrap">
+    <span class="field-icon">◆</span>
+    <input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور حساب" dir="ltr">
+    <button type="button" class="password-toggle" id="togglePassword">نمایش</button>
+   </div>
+  </div>
+
+  <button id="loginBtn" class="login-submit">ورود امن به پنل</button>
+  <div id="loginMsg" class="notice"></div>
+
+  <div class="login-divider"></div>
+  <div class="login-security">
+   <span class="security-dot"></span>
+   اتصال امن · دسترسی محدود به مدیران مجاز
+  </div>
+  <div class="login-footer">MASROURI COIN © مدیریت اختصاصی</div>
+
+ </div>
 </section>
 
+<!-- فضای مدیریت -->
 <div id="adminArea" class="hidden">
+
  <section class="panel">
   <div class="stats">
    <div class="stat"><small>کل محصولات</small><strong id="totalCount">۰</strong></div>
@@ -56,7 +310,11 @@ button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#263e5c;col
  </section>
 
  <section class="panel" id="editorPanel">
-  <div class="top"><h2 id="formTitle">افزودن محصول جدید</h2><button class="secondary" id="newBtn" type="button">فرم خالی</button></div>
+  <div class="top">
+   <h2 id="formTitle">افزودن محصول جدید</h2>
+   <button class="secondary" id="newBtn" type="button">فرم خالی</button>
+  </div>
+
   <form id="productForm">
    <div class="grid">
     <div><label for="pid">شناسه یکتا (مثلاً MSR-000007)</label><input id="pid" required maxlength="80" placeholder="MSR-000007"></div>
@@ -68,198 +326,473 @@ button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#263e5c;col
     <div><label for="priceMode">روش قیمت‌گذاری</label><select id="priceMode"><option value="auto">خودکار</option><option value="manual">دستی</option></select></div>
     <div><label for="displayOrder">ترتیب نمایش (عدد کمتر، بالاتر)</label><input id="displayOrder" type="number" step="1" value="0"></div>
    </div>
-   <label for="description">توضیحات محصول</label><textarea id="description" maxlength="1500" placeholder="توضیحات، ویژگی‌ها و اطلاعات تکمیلی..."></textarea>
-   <label for="imageFile">تصویر محصول از گوشی</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+
+   <label for="description">توضیحات محصول</label>
+   <textarea id="description" maxlength="1500" placeholder="توضیحات، ویژگی‌ها و اطلاعات تکمیلی..."></textarea>
+
+   <label for="imageFile">تصویر محصول از گوشی</label>
+   <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
    <div class="filehint">فرمت مجاز: JPG، PNG یا WebP · حداکثر حجم: ۵ مگابایت. اگر عکس جدید انتخاب نکنی، تصویر قبلی حفظ می‌شود.</div>
-   <div class="preview"><img id="imagePreview" alt="پیش‌نمایش تصویر" class="hidden"><span id="imageLabel" class="muted">تصویری انتخاب نشده است.</span></div>
+
+   <div class="preview">
+    <img id="imagePreview" alt="پیش‌نمایش تصویر" class="hidden">
+    <span id="imageLabel" class="muted">تصویری انتخاب نشده است.</span>
+   </div>
+
    <label><input id="isActive" type="checkbox" checked style="width:auto;margin-left:7px"> محصول در سایت عمومی نمایش داده شود</label>
-   <div class="actions"><button id="saveBtn" type="submit">ذخیره محصول</button><button id="cancelBtn" type="button" class="secondary">انصراف از ویرایش</button></div>
+
+   <div class="actions">
+    <button id="saveBtn" type="submit">ذخیره محصول</button>
+    <button id="cancelBtn" type="button" class="secondary">انصراف از ویرایش</button>
+   </div>
    <div id="formMsg" class="notice"></div>
   </form>
  </section>
 
  <section class="panel">
-  <div class="top"><h2>فهرست محصولات</h2><button class="secondary" id="reloadBtn">بارگذاری مجدد</button></div>
+  <div class="top">
+   <h2>فهرست محصولات</h2>
+   <button class="secondary" id="reloadBtn">بارگذاری مجدد</button>
+  </div>
+
   <div class="toolbar">
    <input id="searchBox" placeholder="جست‌وجوی نام یا شناسه...">
-   <select id="statusFilter"><option value="all">همه محصولات</option><option value="active">فقط فعال‌ها</option><option value="hidden">فقط مخفی‌ها</option></select>
+   <select id="statusFilter">
+    <option value="all">همه محصولات</option>
+    <option value="active">فقط فعال‌ها</option>
+    <option value="hidden">فقط مخفی‌ها</option>
+   </select>
   </div>
   <div id="productList" style="margin-top:12px">در حال دریافت اطلاعات...</div>
  </section>
+
 </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 "use strict";
+
 const SUPABASE_URL="https://votfgccikwehvynbhhtx.supabase.co";
 const SUPABASE_KEY="sb_publishable_qdF5kDrXd2TVZIGhJiXmzA_5EL7TVw-";
 const BUCKET="product-images";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+
 let products=[],editingId=null,currentImage="",pendingFile=null;
 
-function say(id,message){$(id).textContent=message||""}
-function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
-function fmt(n){return new Intl.NumberFormat("fa-IR").format(Number(n)||0)}
-function categoryName(c){return ({coin:"سکه",bar:"شمش",parsian:"پارسیان",other:"سایر"})[c]||"سایر"}
+function say(id,message){
+ $(id).textContent=message||"";
+}
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function fmt(n){
+ return new Intl.NumberFormat("fa-IR").format(Number(n)||0);
+}
+
+function categoryName(c){
+ return ({coin:"سکه",bar:"شمش",parsian:"پارسیان",other:"سایر"})[c]||"سایر";
+}
+
 function validImage(file){
  if(!file)return true;
  return ["image/jpeg","image/png","image/webp"].includes(file.type)&&file.size<=5*1024*1024;
 }
+
+/* نمایش و مخفی‌کردن رمز */
+$("togglePassword").onclick=()=>{
+ const field=$("password");
+ const visible=field.type==="password";
+ field.type=visible?"text":"password";
+ $("togglePassword").textContent=visible?"مخفی":"نمایش";
+};
+
+/* ورود و بررسی مجوز مدیر */
 async function checkAdmin(){
  const {data:{user},error}=await db.auth.getUser();
  if(error||!user)return false;
- const {data,error:e}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
- if(e){say("loginMsg","بررسی دسترسی ناموفق بود: "+e.message);return false}
+
+ const {data,error:e}=await db
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
+ if(e){
+  say("loginMsg","بررسی دسترسی ناموفق بود: "+e.message);
+  return false;
+ }
+
  return !!data;
 }
+
 async function enterPanel(){
  if(!await checkAdmin()){
   await db.auth.signOut();
   say("loginMsg","این حساب در فهرست مدیران مجاز نیست.");
   return;
  }
+
  $("loginBox").classList.add("hidden");
  $("adminArea").classList.remove("hidden");
  $("logoutBtn").classList.remove("hidden");
+
  await loadProducts();
 }
+
 $("loginBtn").onclick=async()=>{
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||!password){say("loginMsg","ایمیل و رمز عبور را وارد کن.");return}
- $("loginBtn").disabled=true;say("loginMsg","در حال بررسی حساب...");
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  say("loginMsg","ایمیل و رمز عبور را وارد کن.");
+  return;
+ }
+
+ $("loginBtn").disabled=true;
+ say("loginMsg","در حال بررسی حساب...");
+
  const {error}=await db.auth.signInWithPassword({email,password});
+
  $("loginBtn").disabled=false;
- if(error){say("loginMsg","ورود ناموفق: "+error.message);return}
+
+ if(error){
+  say("loginMsg","ورود ناموفق: "+error.message);
+  return;
+ }
+
  await enterPanel();
 };
+
 $("logoutBtn").onclick=async()=>{
  await db.auth.signOut();
- $("adminArea").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("loginBox").classList.remove("hidden");
- $("password").value="";say("loginMsg","از پنل خارج شدی.");
+
+ $("adminArea").classList.add("hidden");
+ $("logoutBtn").classList.add("hidden");
+ $("loginBox").classList.remove("hidden");
+ $("password").value="";
+ say("loginMsg","از پنل خارج شدی.");
 };
+
+/* دریافت محصولات */
 async function loadProducts(){
  say("globalMsg","در حال دریافت محصولات از پایگاه داده...");
  $("productList").textContent="در حال دریافت...";
- const {data,error}=await db.from("coin_admin").select("*").order("display_order",{ascending:true}).order("title",{ascending:true});
- if(error){say("globalMsg","خطا در دریافت محصولات: "+error.message);$("productList").textContent="دریافت اطلاعات ناموفق بود.";return}
+
+ const {data,error}=await db
+  .from("coin_admin")
+  .select("*")
+  .order("display_order",{ascending:true})
+  .order("title",{ascending:true});
+
+ if(error){
+  say("globalMsg","خطا در دریافت محصولات: "+error.message);
+  $("productList").textContent="دریافت اطلاعات ناموفق بود.";
+  return;
+ }
+
  products=data||[];
+
  $("totalCount").textContent=fmt(products.length);
  $("activeCount").textContent=fmt(products.filter(p=>p.is_active!==false).length);
  $("hiddenCount").textContent=fmt(products.filter(p=>p.is_active===false).length);
+
  say("globalMsg","اطلاعات به‌روز شد.");
  renderProducts();
 }
+
+/* نمایش فهرست */
 function renderProducts(){
- const term=$("searchBox").value.trim().toLowerCase(),filter=$("statusFilter").value;
+ const term=$("searchBox").value.trim().toLowerCase();
+ const filter=$("statusFilter").value;
+
  const rows=products.filter(p=>{
   const matches=(`${p.id} ${p.title}`).toLowerCase().includes(term);
-  const status=filter==="all"||(filter==="active"&&p.is_active!==false)||(filter==="hidden"&&p.is_active===false);
+  const status=filter==="all"||
+   (filter==="active"&&p.is_active!==false)||
+   (filter==="hidden"&&p.is_active===false);
+
   return matches&&status;
  });
- if(!rows.length){$("productList").innerHTML='<div class="product muted">محصولی با این مشخصات پیدا نشد.</div>';return}
+
+ if(!rows.length){
+  $("productList").innerHTML='<div class="product muted">محصولی با این مشخصات پیدا نشد.</div>';
+  return;
+ }
+
  $("productList").innerHTML=rows.map(p=>{
   const active=p.is_active!==false;
+
   return `<article class="product">
    <div class="product-head">
-    ${p.image?`<img class="thumb" src="${esc(p.image)}" alt="">`:`<div class="thumb" style="display:grid;place-items:center;color:#777">بدون عکس</div>`}
-    <div class="grow"><div class="product-title">${esc(p.title)}</div><small dir="ltr">${esc(p.id)}</small><div><span class="tag">${categoryName(p.category)}</span><span class="tag ${active?"on":"off"}">${active?"فعال":"مخفی"}</span><span class="tag">${p.price_mode==="manual"?"قیمت دستی":"قیمت خودکار"}</span></div></div>
+    ${p.image
+     ?`<img class="thumb" src="${esc(p.image)}" alt="">`
+     :`<div class="thumb" style="display:grid;place-items:center;color:#777">بدون عکس</div>`}
+    <div class="grow">
+     <div class="product-title">${esc(p.title)}</div>
+     <small dir="ltr">${esc(p.id)}</small>
+     <div>
+      <span class="tag">${categoryName(p.category)}</span>
+      <span class="tag ${active?"on":"off"}">${active?"فعال":"مخفی"}</span>
+      <span class="tag">${p.price_mode==="manual"?"قیمت دستی":"قیمت خودکار"}</span>
+     </div>
+    </div>
    </div>
-   <div class="muted" style="font-size:12px;line-height:2;margin-top:8px">وزن: ${fmt(p.weight)} گرم · عیار: ${fmt(p.assay)} · قیمت: ${p.price?fmt(p.price)+" تومان":"ثبت نشده"}</div>
+
+   <div class="muted" style="font-size:12px;line-height:2;margin-top:8px">
+    وزن: ${fmt(p.weight)} گرم · عیار: ${fmt(p.assay)} · قیمت: ${p.price?fmt(p.price)+" تومان":"ثبت نشده"}
+   </div>
+
    <div class="actions">
     <button type="button" onclick="editProduct('${esc(p.id)}')">ویرایش</button>
-    <button type="button" class="secondary" onclick="toggleActive('${esc(p.id)}',${active? "false":"true"})">${active?"مخفی‌کردن":"نمایش در سایت"}</button>
+    <button type="button" class="secondary" onclick="toggleActive('${esc(p.id)}',${active?"false":"true"})">
+     ${active?"مخفی‌کردن":"نمایش در سایت"}
+    </button>
     <button type="button" class="danger" onclick="deleteProduct('${esc(p.id)}')">حذف دائمی</button>
    </div>
   </article>`;
  }).join("");
 }
+
+/* فرم محصول */
 function resetForm(){
- editingId=null;currentImage="";pendingFile=null;
- $("productForm").reset();$("weight").value="0";$("assay").value="900";$("displayOrder").value="0";$("isActive").checked=true;
- $("pid").disabled=false;$("formTitle").textContent="افزودن محصول جدید";$("saveBtn").textContent="ذخیره محصول";
- $("imageFile").value="";$("imagePreview").classList.add("hidden");$("imagePreview").src="";$("imageLabel").textContent="تصویری انتخاب نشده است.";
+ editingId=null;
+ currentImage="";
+ pendingFile=null;
+
+ $("productForm").reset();
+ $("weight").value="0";
+ $("assay").value="900";
+ $("displayOrder").value="0";
+ $("isActive").checked=true;
+
+ $("pid").disabled=false;
+ $("formTitle").textContent="افزودن محصول جدید";
+ $("saveBtn").textContent="ذخیره محصول";
+
+ $("imageFile").value="";
+ $("imagePreview").classList.add("hidden");
+ $("imagePreview").src="";
+ $("imageLabel").textContent="تصویری انتخاب نشده است.";
+
  say("formMsg","");
 }
+
 function editProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- editingId=id;currentImage=p.image||"";pendingFile=null;
- $("pid").value=p.id;$("pid").disabled=true;$("title").value=p.title||"";
- $("category").value=p.category||"coin";$("weight").value=p.weight??0;$("assay").value=p.assay??900;
- $("price").value=p.price??"";$("priceMode").value=p.price_mode||"auto";
- $("displayOrder").value=p.display_order??0;$("description").value=p.description||"";
- $("isActive").checked=p.is_active!==false;$("imageFile").value="";
- $("formTitle").textContent="ویرایش محصول: "+p.title;$("saveBtn").textContent="ذخیره ویرایش";
- if(currentImage){$("imagePreview").src=currentImage;$("imagePreview").classList.remove("hidden");$("imageLabel").textContent="تصویر فعلی محصول";}
- else{$("imagePreview").classList.add("hidden");$("imageLabel").textContent="محصول تصویر ندارد."}
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ editingId=id;
+ currentImage=p.image||"";
+ pendingFile=null;
+
+ $("pid").value=p.id;
+ $("pid").disabled=true;
+ $("title").value=p.title||"";
+ $("category").value=p.category||"coin";
+ $("weight").value=p.weight??0;
+ $("assay").value=p.assay??900;
+ $("price").value=p.price??"";
+ $("priceMode").value=p.price_mode||"auto";
+ $("displayOrder").value=p.display_order??0;
+ $("description").value=p.description||"";
+ $("isActive").checked=p.is_active!==false;
+ $("imageFile").value="";
+
+ $("formTitle").textContent="ویرایش محصول: "+p.title;
+ $("saveBtn").textContent="ذخیره ویرایش";
+
+ if(currentImage){
+  $("imagePreview").src=currentImage;
+  $("imagePreview").classList.remove("hidden");
+  $("imageLabel").textContent="تصویر فعلی محصول";
+ }else{
+  $("imagePreview").classList.add("hidden");
+  $("imageLabel").textContent="محصول تصویر ندارد.";
+ }
+
  say("formMsg","در حال ویرایش محصول موجود هستی.");
  $("editorPanel").scrollIntoView({behavior:"smooth"});
 }
+
 window.editProduct=editProduct;
 
+/* انتخاب تصویر */
 $("imageFile").onchange=()=>{
- const f=$("imageFile").files[0];pendingFile=f||null;
- if(!f){return}
- if(!validImage(f)){pendingFile=null;$("imageFile").value="";say("formMsg","فایل باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");return}
- $("imagePreview").src=URL.createObjectURL(f);$("imagePreview").classList.remove("hidden");$("imageLabel").textContent=f.name;
+ const f=$("imageFile").files[0];
+ pendingFile=f||null;
+
+ if(!f)return;
+
+ if(!validImage(f)){
+  pendingFile=null;
+  $("imageFile").value="";
+  say("formMsg","فایل باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
+  return;
+ }
+
+ $("imagePreview").src=URL.createObjectURL(f);
+ $("imagePreview").classList.remove("hidden");
+ $("imageLabel").textContent=f.name;
  say("formMsg","");
 };
+
+/* آپلود تصویر */
 async function uploadImage(file,id){
  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+
  const path=`${id.replace(/[^a-zA-Z0-9_-]/g,"_")}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
- const {error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+
+ const {error}=await db.storage
+  .from(BUCKET)
+  .upload(path,file,{contentType:file.type,upsert:false});
+
  if(error)throw new Error("آپلود عکس ناموفق بود: "+error.message);
+
  const {data}=db.storage.from(BUCKET).getPublicUrl(path);
  return data.publicUrl;
 }
+
+/* ذخیره محصول */
 $("productForm").onsubmit=async e=>{
  e.preventDefault();
- const id=$("pid").value.trim(),title=$("title").value.trim(),weight=Number($("weight").value);
- const assay=Number($("assay").value),priceRaw=$("price").value.trim(),price=priceRaw===""?null:Number(priceRaw);
- const displayOrder=Number($("displayOrder").value)||0,file=pendingFile;
- if(!id||!title){say("formMsg","شناسه و نام محصول الزامی است.");return}
- if(!/^[A-Za-z0-9_-]+$/.test(id)){say("formMsg","شناسه فقط می‌تواند شامل حروف انگلیسی، عدد، خط تیره و زیرخط باشد.");return}
- if(!Number.isFinite(weight)||weight<0||!Number.isInteger(assay)||assay<0){say("formMsg","وزن یا عیار معتبر نیست.");return}
- if(price!==null&&(!Number.isFinite(price)||price<0)){say("formMsg","قیمت معتبر نیست.");return}
- if(!validImage(file)){say("formMsg","فرمت یا حجم عکس مجاز نیست.");return}
- $("saveBtn").disabled=true;say("formMsg","در حال ذخیره اطلاعات...");
+
+ const id=$("pid").value.trim();
+ const title=$("title").value.trim();
+ const weight=Number($("weight").value);
+ const assay=Number($("assay").value);
+ const priceRaw=$("price").value.trim();
+ const price=priceRaw===""?null:Number(priceRaw);
+ const displayOrder=Number($("displayOrder").value)||0;
+ const file=pendingFile;
+
+ if(!id||!title){
+  say("formMsg","شناسه و نام محصول الزامی است.");
+  return;
+ }
+
+ if(!/^[A-Za-z0-9_-]+$/.test(id)){
+  say("formMsg","شناسه فقط می‌تواند شامل حروف انگلیسی، عدد، خط تیره و زیرخط باشد.");
+  return;
+ }
+
+ if(!Number.isFinite(weight)||weight<0||!Number.isInteger(assay)||assay<0){
+  say("formMsg","وزن یا عیار معتبر نیست.");
+  return;
+ }
+
+ if(price!==null&&(!Number.isFinite(price)||price<0)){
+  say("formMsg","قیمت معتبر نیست.");
+  return;
+ }
+
+ if(!validImage(file)){
+  say("formMsg","فرمت یا حجم عکس مجاز نیست.");
+  return;
+ }
+
+ $("saveBtn").disabled=true;
+ say("formMsg","در حال ذخیره اطلاعات...");
+
  try{
   let image=currentImage;
+
   if(file)image=await uploadImage(file,id);
+
   const row={
-   id,title,category:$("category").value,weight,assay,
-   price,price_mode:$("priceMode").value,
-   display_order:displayOrder,description:$("description").value.trim(),
-   is_active:$("isActive").checked,image:image||null,updated_at:new Date().toISOString()
+   id,
+   title,
+   category:$("category").value,
+   weight,
+   assay,
+   price,
+   price_mode:$("priceMode").value,
+   display_order:displayOrder,
+   description:$("description").value.trim(),
+   is_active:$("isActive").checked,
+   image:image||null,
+   updated_at:new Date().toISOString()
   };
+
   const {error}=await db.from("coin_admin").upsert(row,{onConflict:"id"});
+
   if(error)throw new Error("ذخیره در جدول ناموفق بود: "+error.message);
+
   say("formMsg","محصول با موفقیت ذخیره شد.");
-  resetForm();await loadProducts();
- }catch(err){say("formMsg",err.message||"خطای ناشناخته هنگام ذخیره.");}
- finally{$("saveBtn").disabled=false}
+  resetForm();
+  await loadProducts();
+
+ }catch(err){
+  say("formMsg",err.message||"خطای ناشناخته هنگام ذخیره.");
+ }finally{
+  $("saveBtn").disabled=false;
+ }
 };
+
+/* فعال و مخفی کردن */
 async function toggleActive(id,next){
- const p=products.find(x=>x.id===id);if(!p)return;
- const {error}=await db.from("coin_admin").update({is_active:next,updated_at:new Date().toISOString()}).eq("id",id);
- if(error){say("globalMsg","تغییر وضعیت ناموفق: "+error.message);return}
- say("globalMsg",next?"محصول فعال شد.":"محصول از سایت عمومی مخفی شد.");await loadProducts();
-}
-window.toggleActive=toggleActive;
-async function deleteProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- if(!confirm(`محصول «${p.title}» برای همیشه از جدول حذف شود؟\nپیشنهاد امن‌تر: به‌جای حذف، آن را مخفی کن.`))return;
- const {error}=await db.from("coin_admin").delete().eq("id",id);
- if(error){say("globalMsg","حذف ناموفق: "+error.message);return}
- say("globalMsg","محصول حذف شد. فایل عکس در Storage باقی می‌ماند تا عکس مشترک یا موردنیاز دیگری ناخواسته پاک نشود.");
- if(editingId===id)resetForm();
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ const {error}=await db
+  .from("coin_admin")
+  .update({is_active:next,updated_at:new Date().toISOString()})
+  .eq("id",id);
+
+ if(error){
+  say("globalMsg","تغییر وضعیت ناموفق: "+error.message);
+  return;
+ }
+
+ say("globalMsg",next?"محصول فعال شد.":"محصول از سایت عمومی مخفی شد.");
  await loadProducts();
 }
+
+window.toggleActive=toggleActive;
+
+/* حذف دائمی */
+async function deleteProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ if(!confirm(`محصول «${p.title}» برای همیشه از جدول حذف شود؟
+پیشنهاد امن‌تر: به‌جای حذف، آن را مخفی کن.`))return;
+
+ const {error}=await db.from("coin_admin").delete().eq("id",id);
+
+ if(error){
+  say("globalMsg","حذف ناموفق: "+error.message);
+  return;
+ }
+
+ say("globalMsg","محصول حذف شد. فایل عکس در Storage باقی می‌ماند.");
+ if(editingId===id)resetForm();
+
+ await loadProducts();
+}
+
 window.deleteProduct=deleteProduct;
-$("newBtn").onclick=resetForm;$("cancelBtn").onclick=resetForm;$("reloadBtn").onclick=loadProducts;
-$("searchBox").oninput=renderProducts;$("statusFilter").onchange=renderProducts;
-(async()=>{const {data:{session}}=await db.auth.getSession();if(session)await enterPanel()})();
+
+/* دکمه‌ها و فیلترها */
+$("newBtn").onclick=resetForm;
+$("cancelBtn").onclick=resetForm;
+$("reloadBtn").onclick=loadProducts;
+$("searchBox").oninput=renderProducts;
+$("statusFilter").onchange=renderProducts;
+
+/* بررسی نشست قبلی */
+(async()=>{
+ const {data:{session}}=await db.auth.getSession();
+ if(session)await enterPanel();
+})();
 </script>
+
 </body>
 </html>
