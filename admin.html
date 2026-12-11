@@ -94,144 +94,307 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .preview img{width:90px;height:90px;object-fit:contain;background:white;border-radius:10px;padding:4px}
 .filehint{font-size:11px;color:var(--muted);line-height:1.9}
 
-/* صفحه ورود جدید */
+/* =====================================
+   طراحی اختصاصی صفحه ورود
+===================================== */
+
+body.login-mode{
+ background:
+ radial-gradient(ellipse at 50% 20%,rgba(224,182,95,.13),transparent 38%),
+ radial-gradient(ellipse at 10% 85%,rgba(37,76,124,.25),transparent 38%),
+ radial-gradient(ellipse at 95% 5%,rgba(37,76,124,.15),transparent 35%),
+ #061225;
+}
+
+body.login-mode main{
+ max-width:100%;
+ min-height:100vh;
+ padding:22px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+}
+
+body.login-mode .top{
+ width:100%;
+ max-width:1120px;
+ min-height:100px;
+ margin:4px auto 15px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ position:relative;
+ padding:10px 50px;
+}
+
+body.login-mode .top>div{
+ width:100%;
+ text-align:center;
+}
+
+body.login-mode .top h1{
+ margin:0 0 8px;
+ font-size:clamp(24px,4vw,35px);
+ font-weight:800;
+ letter-spacing:-.7px;
+ background:linear-gradient(110deg,#c99a43,#ffe8ac,#d5a34b);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 3px 13px rgba(224,182,95,.18));
+}
+
+body.login-mode .top small{
+ display:inline-block;
+ font-size:11px;
+ letter-spacing:1px;
+ color:#a9bad0;
+}
+
+body.login-mode .top>div:after{
+ content:"";
+ display:block;
+ width:105px;
+ height:2px;
+ margin:14px auto 0;
+ border-radius:20px;
+ background:linear-gradient(90deg,transparent,#e0b65f,transparent);
+}
+
+body.login-mode #logoutBtn{position:absolute;left:0;top:50%}
+
 #loginBox{
  position:relative;
- max-width:440px;
- margin:8vh auto 50px;
- padding:34px;
+ width:100%;
+ max-width:465px;
+ margin:clamp(25px,5vh,65px) auto 45px;
+ padding:38px 35px 29px;
  overflow:hidden;
- border:1px solid rgba(224,182,95,.25);
- border-radius:25px;
- background:linear-gradient(145deg,rgba(19,39,66,.96),rgba(8,23,43,.98));
- box-shadow:0 25px 80px rgba(0,0,0,.35),0 0 45px rgba(224,182,95,.045);
+ border:1px solid rgba(224,182,95,.30);
+ border-radius:27px;
+ background:
+ linear-gradient(145deg,rgba(20,43,72,.97),rgba(7,22,42,.99));
+ box-shadow:
+ 0 30px 90px rgba(0,0,0,.42),
+ 0 0 55px rgba(224,182,95,.055),
+ inset 0 1px 0 rgba(255,255,255,.055);
+ isolation:isolate;
 }
+
 #loginBox:before{
  content:"";
  position:absolute;
- width:240px;height:240px;
- border:1px solid rgba(224,182,95,.08);
+ z-index:-1;
+ width:270px;
+ height:270px;
+ border:1px solid rgba(224,182,95,.10);
  border-radius:50%;
- top:-145px;left:-100px;
- box-shadow:0 0 0 18px rgba(224,182,95,.025),0 0 0 38px rgba(224,182,95,.018);
+ top:-165px;
+ left:-110px;
+ box-shadow:
+ 0 0 0 18px rgba(224,182,95,.025),
+ 0 0 0 40px rgba(224,182,95,.018),
+ 0 0 0 65px rgba(224,182,95,.012);
  pointer-events:none;
 }
+
 #loginBox:after{
  content:"";
  position:absolute;
- width:180px;height:180px;
- border:1px solid rgba(224,182,95,.055);
+ z-index:-1;
+ width:220px;
+ height:220px;
+ border:1px solid rgba(224,182,95,.07);
  border-radius:50%;
- bottom:-125px;right:-90px;
+ bottom:-155px;
+ right:-110px;
+ box-shadow:0 0 0 22px rgba(224,182,95,.015);
  pointer-events:none;
 }
+
 .login-content{position:relative;z-index:1}
-.brand-mark{
- width:66px;height:66px;
- margin:0 auto 15px;
- display:grid;place-items:center;
- border:1px solid rgba(224,182,95,.55);
- border-radius:20px;
- color:var(--gold2);
- background:linear-gradient(145deg,rgba(224,182,95,.16),rgba(224,182,95,.035));
- font-size:25px;
- box-shadow:0 0 30px rgba(224,182,95,.08);
+
+.login-brand{
+ text-align:center;
+ margin-bottom:28px;
 }
-.login-brand{text-align:center;margin-bottom:26px}
+
+.brand-mark{
+ width:75px;
+ height:75px;
+ margin:0 auto 17px;
+ display:grid;
+ place-items:center;
+ border:1px solid rgba(245,217,148,.65);
+ border-radius:23px;
+ color:var(--gold2);
+ background:
+ linear-gradient(145deg,rgba(224,182,95,.20),rgba(224,182,95,.035));
+ font-size:30px;
+ font-weight:600;
+ box-shadow:
+ 0 0 35px rgba(224,182,95,.12),
+ inset 0 0 20px rgba(224,182,95,.055);
+ position:relative;
+}
+
+.brand-mark:after{
+ content:"";
+ position:absolute;
+ inset:6px;
+ border:1px solid rgba(245,217,148,.16);
+ border-radius:17px;
+}
+
 .login-brand .brand-name{
  color:var(--gold2);
- font-size:19px;
+ font-size:21px;
  font-weight:800;
- letter-spacing:2px;
+ letter-spacing:2.5px;
  direction:ltr;
+ text-shadow:0 2px 15px rgba(224,182,95,.16);
 }
+
 .login-brand .brand-sub{
- color:var(--muted);
- font-size:11px;
- margin-top:5px;
- letter-spacing:1px;
+ color:#91a5bd;
+ font-size:10px;
+ margin-top:7px;
+ letter-spacing:2px;
 }
+
 .login-title{
  text-align:center;
- font-size:20px;
+ font-size:22px;
  color:var(--text);
- margin-bottom:5px;
+ margin-bottom:8px;
+ font-weight:800;
 }
+
 .login-description{
  text-align:center;
  font-size:12px;
+ line-height:2;
  color:var(--muted);
- margin-bottom:25px;
+ margin-bottom:27px;
 }
-.login-field{margin:15px 0}
-.login-field label{font-size:12px;color:#c2ccda;margin-bottom:8px}
+
+.login-field{margin:17px 0}
+
+.login-field label{
+ font-size:12px;
+ color:#d0d9e5;
+ margin-bottom:9px;
+}
+
 .login-input-wrap{position:relative}
+
 .login-input-wrap input{
- height:48px;
- border-radius:12px;
- padding:12px 42px 12px 13px;
- background:rgba(5,17,33,.72);
- border:1px solid #304762;
- transition:border-color .2s,box-shadow .2s;
+ height:53px;
+ border-radius:13px;
+ padding:12px 45px 12px 55px;
+ background:rgba(4,15,30,.78);
+ border:1px solid #344d6a;
+ color:#f4f6fb;
+ font-size:13px;
+ transition:border-color .2s,box-shadow .2s,background .2s;
 }
+
+.login-input-wrap input::placeholder{color:#71849b}
+
 .login-input-wrap input:focus{
  outline:none;
  border-color:var(--gold);
- box-shadow:0 0 0 3px rgba(224,182,95,.10);
+ background:rgba(5,18,34,.95);
+ box-shadow:0 0 0 4px rgba(224,182,95,.09);
 }
+
 .field-icon{
  position:absolute;
- right:14px;
+ right:15px;
  top:50%;
  transform:translateY(-50%);
- color:#9aabc0;
- font-size:15px;
+ color:var(--gold);
+ font-size:16px;
  pointer-events:none;
 }
+
 .password-toggle{
  position:absolute;
- left:8px;
+ left:7px;
  top:50%;
  transform:translateY(-50%);
- padding:6px 9px;
+ padding:7px 9px;
  background:transparent;
- color:#aebdd0;
+ color:#b6c4d5;
  font-size:11px;
  font-weight:500;
 }
-.password-toggle:hover{background:rgba(255,255,255,.06);transform:translateY(-50%)}
+
+.password-toggle:hover{
+ background:rgba(255,255,255,.06);
+ transform:translateY(-50%);
+}
+
 .login-submit{
  width:100%;
- height:48px;
- margin-top:15px;
- border-radius:12px;
- background:linear-gradient(110deg,#c99a43,#f0d18a,#d9ad59);
+ height:53px;
+ margin-top:16px;
+ border-radius:13px;
+ background:linear-gradient(110deg,#c99a43,#f4d992,#d9ad59);
  color:#17263d;
- box-shadow:0 8px 22px rgba(201,154,67,.13);
+ box-shadow:
+ 0 9px 25px rgba(201,154,67,.16),
+ inset 0 1px 0 rgba(255,255,255,.4);
  font-size:14px;
+ font-weight:800;
+ letter-spacing:.1px;
 }
-.login-submit:hover{box-shadow:0 10px 28px rgba(201,154,67,.22)}
+
+.login-submit:hover{
+ box-shadow:0 12px 32px rgba(201,154,67,.25);
+ filter:brightness(1.07);
+}
+
+.login-submit:disabled{opacity:.65}
+
 .login-security{
  display:flex;
  justify-content:center;
  align-items:center;
- gap:7px;
- margin-top:22px;
- color:#91a5bd;
+ gap:8px;
+ margin-top:23px;
+ color:#a2b3c7;
  font-size:10px;
 }
+
 .security-dot{
- width:6px;height:6px;border-radius:50%;
+ width:7px;
+ height:7px;
+ border-radius:50%;
  background:var(--green);
- box-shadow:0 0 9px rgba(97,199,154,.5);
+ box-shadow:0 0 10px rgba(97,199,154,.65);
 }
+
 .login-divider{
  height:1px;
- background:linear-gradient(90deg,transparent,rgba(224,182,95,.25),transparent);
- margin:23px 0 14px;
+ background:linear-gradient(90deg,transparent,rgba(224,182,95,.30),transparent);
+ margin:23px 0 15px;
 }
-.login-footer{text-align:center;color:#71869f;font-size:10px}
-#loginMsg{text-align:center;min-height:25px;font-size:12px}
+
+.login-footer{
+ text-align:center;
+ color:#8295ac;
+ font-size:10px;
+ letter-spacing:.2px;
+}
+
+#loginMsg{
+ text-align:center;
+ min-height:25px;
+ font-size:12px;
+}
+
 #logoutBtn{border:1px solid var(--line)}
 
 @media(max-width:650px){
@@ -240,12 +403,37 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
  .panel{padding:14px}
  .product-head{align-items:flex-start}
  .thumb{width:62px;height:62px}
- #loginBox{margin:6vh 10px 30px;padding:27px 21px}
+
+ body.login-mode main{padding:15px 13px 25px}
+ body.login-mode .top{
+  min-height:90px;
+  margin:4px auto 5px;
+  padding:10px 5px;
+ }
+ body.login-mode .top h1{font-size:24px}
+ body.login-mode .top small{font-size:10px}
+ #loginBox{
+  margin:5vh auto 25px;
+  padding:30px 22px 25px;
+  border-radius:23px;
+ }
+ .brand-mark{width:68px;height:68px}
+ .login-brand .brand-name{font-size:19px}
+}
+
+@media(max-width:360px){
+ #loginBox{padding:25px 17px}
+ body.login-mode .top h1{font-size:21px}
+ .login-title{font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
 
-<body>
+<body class="login-mode">
 <main>
 
 <header class="top">
@@ -267,12 +455,16 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   </div>
 
   <h2 class="login-title">خوش آمدید</h2>
-  <div class="login-description">برای ورود به فضای مدیریت، اطلاعات حساب خود را وارد کنید.</div>
+  <div class="login-description">
+   برای ورود به فضای اختصاصی مدیریت، اطلاعات حساب خود را وارد کنید.
+  </div>
 
-  <label for="email">ایمیل حساب مدیر</label>
-  <div class="login-input-wrap">
-   <span class="field-icon">✉</span>
-   <input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب کاربری" dir="ltr">
+  <div class="login-field">
+   <label for="email">ایمیل حساب مدیر</label>
+   <div class="login-input-wrap">
+    <span class="field-icon">✉</span>
+    <input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب کاربری" dir="ltr">
+   </div>
   </div>
 
   <div class="login-field">
@@ -288,16 +480,17 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   <div id="loginMsg" class="notice"></div>
 
   <div class="login-divider"></div>
+
   <div class="login-security">
    <span class="security-dot"></span>
    اتصال امن · دسترسی محدود به مدیران مجاز
   </div>
-  <div class="login-footer">MASROURI COIN © مدیریت اختصاصی</div>
 
+  <div class="login-footer">MASROURI COIN © مدیریت اختصاصی</div>
  </div>
 </section>
 
-<!-- فضای مدیریت -->
+<!-- فضای مدیریت؛ بدون تغییر در امکانات -->
 <div id="adminArea" class="hidden">
 
  <section class="panel">
@@ -440,6 +633,7 @@ async function enterPanel(){
   return;
  }
 
+ document.body.classList.remove("login-mode");
  $("loginBox").classList.add("hidden");
  $("adminArea").classList.remove("hidden");
  $("logoutBtn").classList.remove("hidden");
@@ -474,6 +668,7 @@ $("loginBtn").onclick=async()=>{
 $("logoutBtn").onclick=async()=>{
  await db.auth.signOut();
 
+ document.body.classList.add("login-mode");
  $("adminArea").classList.add("hidden");
  $("logoutBtn").classList.add("hidden");
  $("loginBox").classList.remove("hidden");
@@ -796,68 +991,3 @@ $("statusFilter").onchange=renderProducts;
 
 </body>
 </html>
-
-header.top {
-  position: relative;
-  min-height: 125px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  margin: 8px 0 25px;
-  padding: 18px 55px;
-}
-
-header.top > div {
-  width: 100%;
-  text-align: center;
-}
-
-header.top h1 {
-  font-size: clamp(23px, 4vw, 34px);
-  font-weight: 800;
-  letter-spacing: -.5px;
-  background: linear-gradient(110deg, #c99a43, #ffe5a5, #d6aa55);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 12px rgba(224,182,95,.15));
-  margin-bottom: 10px;
-}
-
-header.top small {
-  display: inline-block;
-  color: #a9bad0;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-header.top > div::after {
-  content: "";
-  display: block;
-  width: 85px;
-  height: 2px;
-  margin: 15px auto 0;
-  border-radius: 10px;
-  background: linear-gradient(90deg, transparent, #e0b65f, transparent);
-}
-
-header.top #logoutBtn {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-@media(max-width:650px) {
-  header.top {
-    min-height: 115px;
-    padding: 15px 5px;
-  }
-  header.top #logoutBtn {
-    top: auto;
-    bottom: -5px;
-    left: 0;
-    transform: none;
-  }
-}
