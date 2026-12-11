@@ -1,1229 +1,609 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>مدیریت پیشرفته | MASROURI COIN</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<title>مدیریت بورس سکه مسروری | MASROURI COIN</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
- --bg:#071326;--panel:#10213b;--panel2:#0b1a30;
- --line:#29415f;--gold:#e0b65f;--gold2:#f5d994;
- --text:#edf3fc;--muted:#a9bad0;
- --red:#e46b6b;--green:#61c79a;
-}
+:root{--n:#071a3a;--n2:#102c58;--g:#d5a64b;--g2:#f6d98d;--bg:#f3f5f9;--white:#fff;--text:#17243a;--muted:#758198;--border:#e4e9f1;--red:#c43d4d;--green:#16865b}
 *{box-sizing:border-box}
-body{
- margin:0;color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;
- min-height:100vh;
- background:radial-gradient(ellipse at 50% 5%,rgba(224,182,95,.1),transparent 38%),var(--bg)
-}
-main{max-width:1150px;margin:auto;padding:20px}
-h1,h2,h3{margin:0 0 12px}
-h1{font-size:clamp(22px,4vw,32px);color:var(--gold)}
-h2{font-size:19px;color:var(--gold)}
-h3{font-size:15px}
-small,.muted{color:var(--muted)}
-.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:18px;margin:14px 0
-}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 20px}
-label{display:block;color:var(--muted);font-size:12px;margin:7px 0 5px}
-input,select,textarea{
- width:100%;padding:11px 12px;border-radius:10px;
- border:1px solid var(--line);background:var(--panel2);
- color:var(--text);font:inherit;min-width:0
-}
-textarea{min-height:80px;resize:vertical}
-button{
- border:0;border-radius:10px;padding:10px 15px;
- background:var(--gold);color:#14233a;font:inherit;
- font-weight:800;cursor:pointer;transition:.2s
-}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.secondary{background:#263e5c;color:white}
-.danger{background:#8c343b;color:white}
-.success{background:#23664e;color:white}
+body{margin:0;font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 .hidden{display:none!important}
+.muted{color:var(--muted);font-size:12px;line-height:2}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#24416d,transparent 35%),linear-gradient(135deg,#04122b,#102c58,#071a3a)}
+.login-card{background:white;border-radius:24px;padding:35px;width:min(100%,430px);box-shadow:0 25px 80px #0005;text-align:center}
+.logo{width:65px;height:65px;margin:auto auto 15px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,var(--g2),var(--g));font-size:32px;font-weight:900;color:var(--n)}
+.brand{font-size:23px;font-weight:900;color:var(--n);letter-spacing:2px}
+.subbrand{font-size:10px;letter-spacing:3px;color:#98743a}
+.login-card h2{color:var(--n);margin-top:28px}
+.field{margin:12px 0}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px #d5a64b22}
+.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:800;background:linear-gradient(120deg,var(--g2),var(--g));color:var(--n)}
+.btn:disabled{opacity:.5}
+.btn-dark{background:var(--n);color:white}
+.btn-red{background:#fff0f1;color:var(--red)}
+.btn-gray{background:#eef1f6;color:#39465c}
+.full{width:100%}
+.notice{display:none;padding:11px;border-radius:10px;margin:12px 0;font-size:12px;line-height:1.9}
+.notice.show{display:block}
+.notice.error{background:#fff0f1;color:#a52e3c}
+.notice.success{background:#e8f7ef;color:#176b49}
+.notice.info{background:#edf3ff;color:#244c87}
+.app{min-height:100vh}
+.topbar{background:linear-gradient(110deg,var(--n),var(--n2));color:white;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar small{display:block;color:var(--g2);font-size:10px;letter-spacing:2px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 65px)}
+.sidebar{background:white;border-left:1px solid var(--border);padding:16px}
+.nav{width:100%;text-align:right;padding:12px;border:0;border-radius:10px;background:transparent;color:#526078;margin:3px 0;font-weight:700}
+.nav.active,.nav:hover{background:#f7f0e2;color:#8b672b}
+main{padding:24px;min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.heading h1{font-size:21px;color:var(--n);margin:0}
+.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 8px 25px #071a3a0b}
+.panel h2{font-size:16px;color:var(--n);margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.notice{font-size:13px;line-height:2;color:var(--gold);white-space:pre-wrap;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
-.stat strong{display:block;font-size:23px;color:var(--gold)}
-.toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px}
-.product{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:13px;margin:10px 0}
-.product-head{display:flex;align-items:center;gap:12px}
-.thumb{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex-shrink:0}
-.product-head .grow{flex:1;min-width:0}
-.product-title{font-weight:800}
-.tag{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#243b58;color:#d9e7f7;margin:4px 2px}
-.tag.off{background:#563036;color:#ffd9d9}
-.tag.on{background:#1d503f;color:#c5f6df}
-.preview{display:flex;align-items:center;gap:12px;margin-top:8px}
-.preview img{width:90px;height:90px;object-fit:contain;background:white;border-radius:10px;padding:4px}
-.filehint{font-size:11px;color:var(--muted);line-height:1.9}
-
-/* صفحه ورود */
-body.login-mode{
- background:radial-gradient(ellipse at 50% 20%,rgba(224,182,95,.13),transparent 38%),#061225
-}
-body.login-mode main{
- max-width:100%;min-height:100vh;padding:22px;
- display:flex;flex-direction:column;align-items:center
-}
-body.login-mode .top{
- width:100%;max-width:1120px;min-height:100px;
- justify-content:center;text-align:center;position:relative;padding:10px 50px
-}
-body.login-mode .top>div{width:100%;text-align:center}
-body.login-mode .top h1{
- margin:0 0 8px;font-size:clamp(24px,4vw,35px);
- background:linear-gradient(110deg,#c99a43,#ffe8ac,#d5a34b);
- -webkit-background-clip:text;background-clip:text;color:transparent
-}
-body.login-mode .top small{font-size:11px;letter-spacing:1px}
-body.login-mode .top>div:after{
- content:"";display:block;width:105px;height:2px;margin:14px auto 0;
- background:linear-gradient(90deg,transparent,#e0b65f,transparent)
-}
-body.login-mode #logoutBtn{position:absolute;left:0;top:50%}
-#loginBox{
- width:100%;max-width:465px;margin:5vh auto 35px;padding:35px;
- border:1px solid rgba(224,182,95,.3);border-radius:25px;
- background:linear-gradient(145deg,#142b48,#07162a);
- box-shadow:0 30px 90px #0007
-}
-.login-brand{text-align:center;margin-bottom:25px}
-.brand-mark{
- width:72px;height:72px;margin:0 auto 15px;display:grid;place-items:center;
- border:1px solid var(--gold2);border-radius:22px;
- color:var(--gold2);font-size:30px;background:#e0b65f18
-}
-.brand-name{color:var(--gold2);font-size:21px;font-weight:800;letter-spacing:2px;direction:ltr}
-.brand-sub{color:#91a5bd;font-size:10px;margin-top:7px;letter-spacing:2px}
-.login-title{text-align:center;font-size:22px;color:var(--text);margin-bottom:8px}
-.login-description{text-align:center;font-size:12px;line-height:2;color:var(--muted);margin-bottom:25px}
-.login-field{margin:16px 0}
-.login-field label{color:#d0d9e5;margin-bottom:8px}
-.login-input-wrap{position:relative}
-.login-input-wrap input{
- height:53px;border-radius:13px;padding:12px 43px 12px 55px;
- background:#040f1e;border:1px solid #344d6a
-}
-.login-input-wrap input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px #e0b65f18}
-.field-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--gold)}
-.password-toggle{position:absolute;left:7px;top:50%;transform:translateY(-50%);background:transparent;color:#b6c4d5;font-size:11px}
-.login-submit{
- width:100%;height:53px;margin-top:16px;border-radius:13px;
- background:linear-gradient(110deg,#c99a43,#f4d992,#d9ad59)
-}
-.login-security{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:22px;color:#a2b3c7;font-size:10px}
-.security-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.login-divider{height:1px;background:#e0b65f44;margin:22px 0 15px}
-.login-footer{text-align:center;color:#8295ac;font-size:10px}
-#loginMsg{text-align:center;min-height:25px;font-size:12px}
-
-/* بخش دسترسی‌ها */
-.permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.permission-item{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
-.permission-item label{display:flex;align-items:center;gap:9px;margin:0;color:var(--text)}
-.permission-item input{width:auto}
-.role-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:9px 0}
-.role-card strong{color:var(--gold)}
-.section-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.section-tabs button{background:#263e5c;color:white}
-.section-tabs button.active{background:var(--gold);color:#14233a}
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-
-@media(max-width:650px){
- main{padding:12px}.grid,.stats,.toolbar,.permission-grid{grid-template-columns:1fr}
- .panel{padding:14px}.product-head{align-items:flex-start}.thumb{width:62px;height:62px}
- body.login-mode main{padding:15px 13px 25px}
- body.login-mode .top{min-height:90px;margin:4px auto 5px;padding:10px 5px}
- body.login-mode .top h1{font-size:24px}
- #loginBox{margin:5vh auto 25px;padding:28px 20px;border-radius:22px}
- .brand-name{font-size:19px}
-}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#f7f9fc;padding:17px;border-radius:12px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:23px;color:var(--n);margin-top:7px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
+td,th{padding:11px;border-bottom:1px solid var(--border);text-align:right}
+th{background:#f7f9fc;color:#68758a}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf3ff;color:#244c87;font-size:11px}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:4px;padding:8px}.nav{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}main{padding:13px}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.login-card{padding:25px 18px}.topbar{padding:12px}.panel{padding:14px}}
 </style>
 </head>
+<body>
 
-<body class="login-mode">
-<main>
-
-<header class="top">
- <div>
-  <h1>مدیریت بورس سکه مسروری</h1>
-  <small>MASROURI COIN · پنل اختصاصی مدیریت</small>
+<section class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <div class="logo">M</div>
+  <div class="brand">MASROURI COIN</div>
+  <div class="subbrand">MANAGEMENT SYSTEM</div>
+  <h2>مدیریت بورس سکه مسروری</h2>
+  <p class="muted">ورود امن به مرکز مدیریت سامانه</p>
+  <form id="loginForm">
+   <div class="field">
+    <label>ایمیل مدیر</label>
+    <input id="email" type="email" dir="ltr" required placeholder="admin@example.com">
+   </div>
+   <div class="field">
+    <label>رمز عبور</label>
+    <input id="password" type="password" dir="ltr" required>
+   </div>
+   <button class="btn full" id="loginBtn">ورود به پنل</button>
+   <div class="notice" id="loginNotice"></div>
+  </form>
  </div>
- <button id="logoutBtn" class="secondary hidden">خروج امن</button>
-</header>
-
-<section class="panel" id="loginBox">
- <div class="login-brand">
-  <div class="brand-mark">M</div>
-  <div class="brand-name">MASROURI COIN</div>
-  <div class="brand-sub">MANAGEMENT SYSTEM</div>
- </div>
- <h2 class="login-title">خوش آمدید</h2>
- <div class="login-description">برای ورود به فضای اختصاصی مدیریت، اطلاعات حساب خود را وارد کنید.</div>
-
- <div class="login-field">
-  <label for="email">ایمیل حساب مدیر</label>
-  <div class="login-input-wrap">
-   <span class="field-icon">✉</span>
-   <input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب کاربری" dir="ltr">
-  </div>
- </div>
-
- <div class="login-field">
-  <label for="password">رمز عبور</label>
-  <div class="login-input-wrap">
-   <span class="field-icon">◆</span>
-   <input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور حساب" dir="ltr">
-   <button type="button" class="password-toggle" id="togglePassword">نمایش</button>
-  </div>
- </div>
-
- <button id="loginBtn" class="login-submit">ورود امن به پنل</button>
- <div id="loginMsg" class="notice"></div>
- <div class="login-divider"></div>
- <div class="login-security"><span class="security-dot"></span>اتصال امن · دسترسی محدود به مدیران مجاز</div>
- <div class="login-footer">MASROURI COIN © مدیریت اختصاصی</div>
 </section>
 
-<div id="adminArea" class="hidden">
-
- <section class="panel">
-  <div class="top">
-   <div>
-    <h2 id="welcomeTitle">داشبورد مدیریت</h2>
-    <small id="roleLabel">در حال بررسی سطح دسترسی...</small>
-   </div>
-   <span class="tag on" id="connectionTag">اتصال برقرار</span>
+<div class="app hidden" id="adminApp">
+ <header class="topbar">
+  <div><b>MASROURI COIN</b><small>ADVANCED MANAGEMENT PANEL</small></div>
+  <div>
+   <span id="who"></span>
+   <button class="btn btn-red" id="logoutBtn">خروج</button>
   </div>
-  <div class="stats">
-   <div class="stat"><small>کل محصولات</small><strong id="totalCount">۰</strong></div>
-   <div class="stat"><small>محصولات فعال</small><strong id="activeCount">۰</strong></div>
-   <div class="stat"><small>محصولات مخفی</small><strong id="hiddenCount">۰</strong></div>
-  </div>
-  <div id="globalMsg" class="notice">پنل مدیریت آماده است.</div>
- </section>
+ </header>
+ <div class="layout">
+  <aside class="sidebar">
+   <button class="nav active" data-page="dashboard">◈ داشبورد</button>
+   <button class="nav" data-page="products">◈ مدیریت محصولات</button>
+   <button class="nav" data-page="prices">◈ مدیریت قیمت‌ها</button>
+   <button class="nav" data-page="managers">◈ مدیران و دسترسی‌ها</button>
+   <button class="nav" data-page="activity">◈ گزارش فعالیت</button>
+   <button class="nav" data-page="verification">◈ استعلام اصالت</button>
+   <button class="nav" data-page="content">◈ محتوای سایت</button>
+   <button class="nav" data-page="settings">◈ تنظیمات</button>
+  </aside>
 
- <section class="panel" id="permissionDenied" hidden>
-  <h2>دسترسی محدود است</h2>
-  <p class="muted">حساب شما فعال است، اما برای هیچ‌یک از بخش‌های مدیریتی مجوز لازم را ندارد.</p>
- </section>
+  <main>
+   <div class="heading"><h1>مدیریت بورس سکه مسروری</h1></div>
 
- <section class="panel" id="editorPanel">
-  <div class="top">
-   <h2 id="formTitle">افزودن محصول جدید</h2>
-   <button class="secondary" id="newBtn" type="button">فرم خالی</button>
-  </div>
-
-  <form id="productForm">
-   <div class="grid">
-    <div><label for="pid">شناسه یکتا</label><input id="pid" required maxlength="80" placeholder="MSR-000007"></div>
-    <div><label for="title">نام محصول</label><input id="title" required maxlength="160" placeholder="مثلاً شمش طلا"></div>
-    <div><label for="category">دسته‌بندی</label>
-     <select id="category">
-      <option value="coin">سکه</option><option value="bar">شمش</option>
-      <option value="parsian">پارسیان</option><option value="other">سایر محصولات</option>
-     </select>
+   <section class="page" id="page-dashboard">
+    <div class="panel">
+     <h2>داشبورد سامانه</h2>
+     <div class="stats">
+      <div class="stat"><small>کل محصولات</small><strong id="statProducts">۰</strong></div>
+      <div class="stat"><small>محصولات فعال</small><strong id="statActive">۰</strong></div>
+      <div class="stat"><small>مدیران</small><strong id="statManagers">۰</strong></div>
+      <div class="stat"><small>اتصال پایگاه داده</small><strong id="statConnection">...</strong></div>
+     </div>
     </div>
-    <div><label for="weight">وزن به گرم</label><input id="weight" type="number" min="0" step="0.001" value="0" required></div>
-    <div><label for="assay">عیار</label><input id="assay" type="number" min="0" step="1" value="900"></div>
-    <div><label for="price">قیمت به تومان</label><input id="price" type="number" min="0" step="1" placeholder="بدون قیمت خالی بماند"></div>
-    <div><label for="priceMode">روش قیمت‌گذاری</label>
-     <select id="priceMode"><option value="auto">خودکار</option><option value="manual">دستی</option></select>
+   </section>
+
+   <section class="page hidden" id="page-products">
+    <div class="panel">
+     <h2>افزودن و ویرایش محصول</h2>
+     <input type="hidden" id="editOriginalId">
+     <div class="grid">
+      <div class="field"><label>شناسه محصول</label><input id="pId" dir="ltr" placeholder="MSR-000007"></div>
+      <div class="field"><label>نام محصول</label><input id="pTitle" placeholder="نام محصول"></div>
+      <div class="field"><label>دسته‌بندی</label>
+       <select id="pCategory">
+        <option value="coin">سکه</option><option value="bar">شمش</option><option value="parsian">پارسیان</option><option value="other">سایر</option>
+       </select>
+      </div>
+      <div class="field"><label>وزن (گرم)</label><input id="pWeight" type="number" step=".001" value="0"></div>
+      <div class="field"><label>عیار</label><input id="pAssay" type="number" value="900"></div>
+      <div class="field"><label>قیمت (تومان)</label><input id="pPrice" type="number" min="0"></div>
+      <div class="field"><label>روش قیمت‌گذاری</label><select id="pPriceMode"><option value="auto">خودکار</option><option value="manual">دستی</option></select></div>
+      <div class="field"><label>ترتیب نمایش</label><input id="pOrder" type="number" value="0"></div>
+      <div class="field"><label>تصویر محصول</label><input id="pImage" type="file" accept="image/jpeg,image/png,image/webp"></div>
+      <div class="field"><label>وضعیت</label><select id="pActive"><option value="true">فعال</option><option value="false">مخفی</option></select></div>
+     </div>
+     <div class="field"><label>توضیحات</label><textarea id="pDescription" rows="3"></textarea></div>
+     <div class="actions">
+      <button class="btn" id="saveProductBtn">ذخیره محصول</button>
+      <button class="btn btn-gray" id="clearProductBtn">فرم جدید</button>
+     </div>
+     <div class="notice" id="productNotice"></div>
     </div>
-    <div><label for="displayOrder">ترتیب نمایش</label><input id="displayOrder" type="number" step="1" value="0"></div>
-   </div>
+    <div class="panel">
+     <h2>فهرست محصولات</h2>
+     <div class="grid">
+      <input id="productSearch" placeholder="جست‌وجو...">
+      <select id="productFilter"><option value="all">همه</option><option value="true">فعال</option><option value="false">مخفی</option></select>
+     </div>
+     <div id="productsList">در حال بارگذاری...</div>
+    </div>
+   </section>
 
-   <label for="description">توضیحات محصول</label>
-   <textarea id="description" maxlength="1500" placeholder="ویژگی‌ها و اطلاعات تکمیلی..."></textarea>
-   <label for="imageFile">تصویر محصول</label>
-   <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
-   <div class="filehint">JPG، PNG یا WebP · حداکثر ۵ مگابایت. در صورت انتخاب نکردن عکس جدید، تصویر قبلی حفظ می‌شود.</div>
-   <div class="preview">
-    <img id="imagePreview" alt="پیش‌نمایش تصویر" class="hidden">
-    <span id="imageLabel" class="muted">تصویری انتخاب نشده است.</span>
-   </div>
-   <label><input id="isActive" type="checkbox" checked style="width:auto;margin-left:7px"> نمایش محصول در سایت عمومی</label>
-   <div class="actions">
-    <button id="saveBtn" type="submit">ذخیره محصول</button>
-    <button id="cancelBtn" type="button" class="secondary">انصراف از ویرایش</button>
-   </div>
-   <div id="formMsg" class="notice"></div>
-  </form>
- </section>
+   <section class="page hidden" id="page-prices">
+    <div class="panel">
+     <h2>مدیریت قیمت‌ها</h2>
+     <p class="muted">تغییر قیمت محصولات و قیمت مرجع طلای ۱۸ عیار.</p>
+     <div id="pricesList">در حال بارگذاری...</div>
+     <div class="notice" id="pricesNotice"></div>
+    </div>
+   </section>
 
- <section class="panel" id="productsPanel">
-  <div class="top">
-   <h2>فهرست محصولات</h2>
-   <button class="secondary" id="reloadBtn">بارگذاری مجدد</button>
-  </div>
-  <div class="toolbar">
-   <input id="searchBox" placeholder="جست‌وجوی نام یا شناسه...">
-   <select id="statusFilter">
-    <option value="all">همه محصولات</option>
-    <option value="active">فقط فعال‌ها</option>
-    <option value="hidden">فقط مخفی‌ها</option>
-   </select>
-  </div>
-  <div id="productList" style="margin-top:12px">در حال دریافت اطلاعات...</div>
- </section>
+   <section class="page hidden" id="page-managers">
+    <div class="panel">
+     <h2>مدیریت مدیران و دسترسی‌ها</h2>
+     <p class="muted">در این نسخه، تخصیص مدیر با شناسه حساب موجود انجام می‌شود. تبدیل ایمیل به شناسه باید از طریق Edge Function امن انجام شود.</p>
+     <div class="grid">
+      <div class="field"><label>شناسه کاربر موجود در Supabase Auth</label><input id="managerUid" dir="ltr" placeholder="UUID"></div>
+      <div class="field"><label>نام نمایشی</label><input id="managerName"></div>
+      <div class="field"><label>نقش</label>
+       <select id="managerRole">
+        <option value="general_admin">مدیر کل</option><option value="product_manager">مدیر محصولات</option><option value="price_manager">مدیر قیمت‌ها</option><option value="support">پشتیبان</option><option value="observer">ناظر</option>
+       </select>
+      </div>
+      <div class="field"><label>وضعیت</label><select id="managerActive"><option value="true">فعال</option><option value="false">غیرفعال</option></select></div>
+     </div>
+     <div class="actions"><button class="btn" id="saveManagerBtn">ذخیره مدیر</button><button class="btn btn-gray" id="clearManagerBtn">پاک‌کردن فرم</button></div>
+     <div class="notice" id="managerNotice"></div>
+     <hr><div id="managerList">در حال بارگذاری...</div>
+     <hr><h2>مجوزهای اختصاصی</h2><div id="overrideBox">ابتدا مدیر را انتخاب کن.</div>
+    </div>
+   </section>
 
- <section class="panel" id="usersPanel">
-  <h2>مدیریت مدیران و دسترسی‌ها</h2>
-  <p class="muted">در این بخش می‌توانی برای حساب‌های از قبل ساخته‌شده، نقش و مجوز تعیین کنی.</p>
-  <div class="grid">
-   <div><label for="managerUid">شناسه کاربر (User ID)</label><input id="managerUid" dir="ltr" placeholder="UUID حساب در Supabase Auth"></div>
-   <div><label for="managerName">نام نمایشی</label><input id="managerName" placeholder="نام مدیر"></div>
-   <div><label for="managerRole">نقش مدیریتی</label>
-    <select id="managerRole">
-     <option value="general_admin">مدیر کل</option>
-     <option value="product_manager">مدیر محصولات</option>
-     <option value="price_manager">مدیر قیمت‌ها</option>
-     <option value="support">پشتیبان</option>
-     <option value="observer">ناظر</option>
-    </select>
-   </div>
-   <div><label for="managerActive">وضعیت حساب</label>
-    <select id="managerActive"><option value="true">فعال</option><option value="false">غیرفعال</option></select>
-   </div>
-  </div>
-  <div class="actions">
-   <button id="saveManagerBtn" type="button">ثبت مدیر / ذخیره تغییرات</button>
-   <button id="clearManagerBtn" type="button" class="secondary">پاک‌کردن فرم</button>
-  </div>
-  <div id="managerMsg" class="notice"></div>
-  <hr>
-  <div id="managerList">فهرست مدیران پس از ورود بارگذاری می‌شود.</div>
- </section>
+   <section class="page hidden" id="page-activity">
+    <div class="panel"><h2>گزارش فعالیت مدیران</h2><div id="activityList">در حال بارگذاری...</div></div>
+   </section>
 
- <section class="panel" id="activityPanel">
-  <div class="top"><h2>گزارش فعالیت مدیران</h2><button class="secondary" id="reloadActivityBtn">به‌روزرسانی</button></div>
-  <div id="activityList" class="muted">گزارش فعالیت‌ها در این قسمت نمایش داده می‌شود.</div>
- </section>
+   <section class="page hidden" id="page-verification">
+    <div class="panel">
+     <h2>جست‌وجوی استعلام محصول</h2>
+     <input id="verifyId" dir="ltr" placeholder="MSR-000001">
+     <button class="btn" id="verifyBtn">جست‌وجو</button>
+     <div id="verifyResult"></div>
+    </div>
+   </section>
 
+   <section class="page hidden" id="page-content">
+    <div class="panel">
+     <h2>محتوای سایت</h2>
+     <p class="muted">مدیریت پیام‌های سایت در مرحله اتصال به جدول محتوای سایت تکمیل می‌شود.</p>
+     <textarea id="announcement" rows="4" placeholder="پیام اطلاع‌رسانی"></textarea>
+     <button class="btn" id="saveAnnouncementBtn">ذخیره پیام</button>
+     <div class="notice" id="contentNotice"></div>
+    </div>
+   </section>
+
+   <section class="page hidden" id="page-settings">
+    <div class="panel"><h2>تنظیمات سامانه</h2><p>MASROURI COIN</p><p class="muted">دسترسی‌ها باید در پایگاه داده نیز با RLS کنترل شوند.</p></div>
+   </section>
+  </main>
+ </div>
 </div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 "use strict";
 
 /* تنظیمات اتصال */
-const SUPABASE_URL="https://votfgccikwehvynbhhtx.supabase.co";
-const SUPABASE_KEY="sb_publishable_qdF5kDrXd2TVZIGhJiXmzA_5EL7TVw-";
-const BUCKET="product-images";
+const SUPABASE_URL = "https://votfgccikwehvynbhhtx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qdF5kDrXd2TVZIGhJiXmzA_5EL7TVw-";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let products = [];
+let managers = [];
+let selectedManager = null;
 
-const $=id=>document.getElementById(id);
-
-let currentUser=null;
-let currentProfile=null;
-let permissions={};
-let products=[];
-let managers=[];
-let editingId=null;
-let currentImage="";
-let pendingFile=null;
-
-/* ابزارهای عمومی */
-function say(id,message){
- const el=$(id);
- if(el)el.textContent=message||"";
-}
-
-function esc(value){
- return String(value??"").replace(/[&<>"']/g,ch=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[ch]));
-}
-
-function fmt(n){
- return new Intl.NumberFormat("fa-IR").format(Number(n)||0);
-}
-
-function categoryName(c){
- return ({coin:"سکه",bar:"شمش",parsian:"پارسیان",other:"سایر"})[c]||"سایر";
-}
-
-function roleName(role){
- return ({
-  owner:"مالک اصلی",
-  general_admin:"مدیر کل",
-  product_manager:"مدیر محصولات",
-  price_manager:"مدیر قیمت‌ها",
-  support:"پشتیبان",
-  observer:"ناظر"
- })[role]||"بدون نقش";
-}
-
-function hasPermission(key){
- return currentProfile?.role_key==="owner" || permissions[key]===true;
-}
-
-function validImage(file){
- if(!file)return true;
- return ["image/jpeg","image/png","image/webp"].includes(file.type)
-  && file.size<=5*1024*1024;
-}
-
-function setVisible(id,visible){
- const el=$(id);
- if(el)el.classList.toggle("hidden",!visible);
-}
-
-/* اعمال دسترسی به بخش‌ها */
-function applyPermissions(){
- const map={
-  editorPanel:hasPermission("products.create")||hasPermission("products.edit"),
-  productsPanel:hasPermission("products.view"),
-  usersPanel:hasPermission("users.view")||hasPermission("users.manage"),
-  activityPanel:hasPermission("activity.view")
- };
-
- Object.entries(map).forEach(([id,allowed])=>setVisible(id,allowed));
-
- $("permissionDenied").hidden=Object.values(map).some(Boolean);
-
- $("roleLabel").textContent=
-  `${roleName(currentProfile.role_key)} · ${currentProfile.display_name||"مدیر"}`;
-
- $("welcomeTitle").textContent=
-  `خوش آمدید، ${currentProfile.display_name||"مدیر"}`;
-
-}
-
-/* گرفتن مجوزهای واقعی از دیتابیس */
-async function loadPermissions(){
- permissions={};
-
- if(currentProfile.role_key==="owner")return;
-
- const keys=[
-  "dashboard.view","products.view","products.create","products.edit",
-  "products.delete","products.toggle","prices.view","prices.edit",
-  "users.view","users.manage","activity.view","activity.export",
-  "verification.view","verification.manage","content.manage","settings.manage"
- ];
-
- for(const key of keys){
-  const {data,error}=await db.rpc("has_admin_permission",{
-   requested_permission:key
-  });
-
-  if(error){
-   throw new Error("بررسی دسترسی «"+key+"» ناموفق بود: "+error.message);
-  }
-
-  permissions[key]=data===true;
- }
-}
-
-/* بررسی حساب و نقش */
-async function checkAdmin(){
- const {data:{user},error:userError}=await db.auth.getUser();
-
- if(userError||!user)return false;
-
- currentUser=user;
-
- const {data:profile,error:profileError}=await db
-  .from("admin_profiles")
-  .select("user_id,display_name,role_key,is_active")
-  .eq("user_id",user.id)
-  .maybeSingle();
-
- if(profileError){
-  say("loginMsg","خطا در بررسی نقش مدیر: "+profileError.message);
-  return false;
- }
-
- if(!profile||profile.is_active!==true){
-  say("loginMsg","این حساب مدیر فعال و مجاز نیست.");
-  return false;
- }
-
- const {data:adminRecord,error:adminError}=await db
-  .from("admin_users")
-  .select("user_id")
-  .eq("user_id",user.id)
-  .maybeSingle();
-
- if(adminError){
-  say("loginMsg","خطا در بررسی فهرست مدیران: "+adminError.message);
-  return false;
- }
-
- if(!adminRecord){
-  say("loginMsg","حساب شما در فهرست مدیران مجاز نیست.");
-  return false;
- }
-
- currentProfile=profile;
-
- try{
-  await loadPermissions();
- }catch(err){
-  say("loginMsg",err.message);
-  return false;
- }
-
- return true;
-}
-
-/* ورود */
-$("togglePassword").onclick=()=>{
- const field=$("password");
- const visible=field.type==="password";
- field.type=visible?"text":"password";
- $("togglePassword").textContent=visible?"مخفی":"نمایش";
+const roleNames = {
+ general_admin:"مدیر کل",
+ product_manager:"مدیر محصولات",
+ price_manager:"مدیر قیمت‌ها",
+ support:"پشتیبان",
+ observer:"ناظر"
 };
 
-async function enterPanel(){
- const allowed=await checkAdmin();
-
- if(!allowed){
-  await db.auth.signOut();
-  return;
- }
-
- document.body.classList.remove("login-mode");
- $("loginBox").classList.add("hidden");
- $("adminArea").classList.remove("hidden");
- $("logoutBtn").classList.remove("hidden");
-
- applyPermissions();
-
- if(hasPermission("products.view"))await loadProducts();
- if(hasPermission("users.view")||hasPermission("users.manage"))await loadManagers();
- if(hasPermission("activity.view"))await loadActivity();
-}
-
-$("loginBtn").onclick=async()=>{
- const email=$("email").value.trim();
- const password=$("password").value;
-
- if(!email||!password){
-  say("loginMsg","ایمیل و رمز عبور را وارد کن.");
-  return;
- }
-
- $("loginBtn").disabled=true;
- say("loginMsg","در حال بررسی حساب و سطح دسترسی...");
-
- const {error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  say("loginMsg","ورود ناموفق: "+error.message);
-  $("loginBtn").disabled=false;
-  return;
- }
-
- await enterPanel();
- $("loginBtn").disabled=false;
-};
-
-$("logoutBtn").onclick=async()=>{
- await db.auth.signOut();
-
- currentUser=null;
- currentProfile=null;
- permissions={};
- products=[];
-
- document.body.classList.add("login-mode");
- $("adminArea").classList.add("hidden");
- $("logoutBtn").classList.add("hidden");
- $("loginBox").classList.remove("hidden");
- $("password").value="";
- say("loginMsg","با موفقیت از پنل خارج شدی.");
-};
-
-/* دریافت محصولات */
-async function loadProducts(){
- if(!hasPermission("products.view"))return;
-
- say("globalMsg","در حال دریافت محصولات...");
- $("productList").textContent="در حال دریافت...";
-
- const {data,error}=await db
-  .from("coin_admin")
-  .select("*")
-  .order("display_order",{ascending:true})
-  .order("title",{ascending:true});
-
- if(error){
-  say("globalMsg","خطا در دریافت محصولات: "+error.message);
-  $("productList").textContent="دریافت اطلاعات ناموفق بود.";
-  return;
- }
-
- products=data||[];
-
- $("totalCount").textContent=fmt(products.length);
- $("activeCount").textContent=fmt(products.filter(p=>p.is_active!==false).length);
- $("hiddenCount").textContent=fmt(products.filter(p=>p.is_active===false).length);
-
- say("globalMsg","فهرست محصولات به‌روز شد.");
- renderProducts();
-}
-
-/* نمایش فهرست محصولات */
-function renderProducts(){
- const term=$("searchBox").value.trim().toLowerCase();
- const filter=$("statusFilter").value;
-
- const rows=products.filter(p=>{
-  const matches=(`${p.id} ${p.title}`).toLowerCase().includes(term);
-  const status=filter==="all"||
-   (filter==="active"&&p.is_active!==false)||
-   (filter==="hidden"&&p.is_active===false);
-
-  return matches&&status;
- });
-
- if(!rows.length){
-  $("productList").innerHTML=
-   '<div class="product muted">محصولی با این مشخصات پیدا نشد.</div>';
-  return;
- }
-
- $("productList").innerHTML=rows.map(p=>{
-  const active=p.is_active!==false;
-  const canEdit=hasPermission("products.edit");
-  const canToggle=hasPermission("products.toggle");
-  const canDelete=hasPermission("products.delete");
-
-  return `<article class="product">
-   <div class="product-head">
-    ${p.image
-     ?`<img class="thumb" src="${esc(p.image)}" alt="">`
-     :`<div class="thumb" style="display:grid;place-items:center;color:#777">بدون عکس</div>`}
-    <div class="grow">
-     <div class="product-title">${esc(p.title)}</div>
-     <small dir="ltr">${esc(p.id)}</small>
-     <div>
-      <span class="tag">${categoryName(p.category)}</span>
-      <span class="tag ${active?"on":"off"}">${active?"فعال":"مخفی"}</span>
-      <span class="tag">${p.price_mode==="manual"?"قیمت دستی":"قیمت خودکار"}</span>
-     </div>
-    </div>
-   </div>
-
-   <div class="muted" style="font-size:12px;line-height:2;margin-top:8px">
-    وزن: ${fmt(p.weight)} گرم · عیار: ${fmt(p.assay)} ·
-    قیمت: ${p.price?fmt(p.price)+" تومان":"ثبت نشده"}
-   </div>
-
-   <div class="actions">
-    ${canEdit?`<button type="button" onclick="editProduct('${esc(p.id)}')">ویرایش</button>`:""}
-    ${canToggle?`<button type="button" class="secondary" onclick="toggleActive('${esc(p.id)}',${active?"false":"true"})">${active?"مخفی‌کردن":"نمایش در سایت"}</button>`:""}
-    ${canDelete?`<button type="button" class="danger" onclick="deleteProduct('${esc(p.id)}')">حذف دائمی</button>`:""}
-   </div>
-  </article>`;
- }).join("");
-}
-
-/* پاک‌کردن فرم */
-function resetForm(){
- editingId=null;
- currentImage="";
- pendingFile=null;
-
- $("productForm").reset();
- $("weight").value="0";
- $("assay").value="900";
- $("displayOrder").value="0";
- $("isActive").checked=true;
- $("pid").disabled=false;
-
- $("formTitle").textContent="افزودن محصول جدید";
- $("saveBtn").textContent="ذخیره محصول";
- $("imageFile").value="";
- $("imagePreview").classList.add("hidden");
- $("imagePreview").src="";
- $("imageLabel").textContent="تصویری انتخاب نشده است.";
-
- say("formMsg","");
-}
-
-/* ویرایش محصول */
-function editProduct(id){
- if(!hasPermission("products.edit"))return;
-
- const p=products.find(x=>x.id===id);
- if(!p)return;
-
- editingId=id;
- currentImage=p.image||"";
- pendingFile=null;
-
- $("pid").value=p.id;
- $("pid").disabled=true;
- $("title").value=p.title||"";
- $("category").value=p.category||"coin";
- $("weight").value=p.weight??0;
- $("assay").value=p.assay??900;
- $("price").value=p.price??"";
- $("priceMode").value=p.price_mode||"auto";
- $("displayOrder").value=p.display_order??0;
- $("description").value=p.description||"";
- $("isActive").checked=p.is_active!==false;
- $("imageFile").value="";
-
- $("formTitle").textContent="ویرایش محصول: "+p.title;
- $("saveBtn").textContent="ذخیره ویرایش";
-
- if(currentImage){
-  $("imagePreview").src=currentImage;
-  $("imagePreview").classList.remove("hidden");
-  $("imageLabel").textContent="تصویر فعلی محصول";
- }else{
-  $("imagePreview").classList.add("hidden");
-  $("imageLabel").textContent="محصول تصویر ندارد.";
- }
-
- say("formMsg","در حال ویرایش محصول موجود هستی.");
- $("editorPanel").scrollIntoView({behavior:"smooth"});
-}
-
-window.editProduct=editProduct;
-
-/* انتخاب عکس */
-$("imageFile").onchange=()=>{
- const file=$("imageFile").files[0];
- pendingFile=file||null;
-
- if(!file)return;
-
- if(!validImage(file)){
-  pendingFile=null;
-  $("imageFile").value="";
-  say("formMsg","فایل باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
-  return;
- }
-
- $("imagePreview").src=URL.createObjectURL(file);
- $("imagePreview").classList.remove("hidden");
- $("imageLabel").textContent=file.name;
- say("formMsg","");
-};
-
-/* آپلود عکس */
-async function uploadImage(file,id){
- const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
- const safeId=id.replace(/[^a-zA-Z0-9_-]/g,"_");
- const path=`${safeId}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
-
- const {error}=await db.storage.from(BUCKET).upload(
-  path,file,{contentType:file.type,upsert:false}
- );
-
- if(error)throw new Error("آپلود عکس ناموفق بود: "+error.message);
-
- const {data}=db.storage.from(BUCKET).getPublicUrl(path);
- return data.publicUrl;
-}
-
-/* ذخیره محصول */
-$("productForm").onsubmit=async e=>{
- e.preventDefault();
-
- const id=$("pid").value.trim();
- const title=$("title").value.trim();
- const weight=Number($("weight").value);
- const assay=Number($("assay").value);
- const priceRaw=$("price").value.trim();
- const price=priceRaw===""?null:Number(priceRaw);
- const file=pendingFile;
-
- if(editingId){
-  if(!hasPermission("products.edit")){
-   say("formMsg","مجوز ویرایش محصول را نداری.");
-   return;
-  }
- }else if(!hasPermission("products.create")){
-  say("formMsg","مجوز افزودن محصول را نداری.");
-  return;
- }
-
- if(!id||!title){
-  say("formMsg","شناسه و نام محصول الزامی است.");
-  return;
- }
-
- if(!/^[A-Za-z0-9_-]+$/.test(id)){
-  say("formMsg","شناسه فقط می‌تواند شامل حروف انگلیسی، عدد، خط تیره و زیرخط باشد.");
-  return;
- }
-
- if(!Number.isFinite(weight)||weight<0||!Number.isInteger(assay)||assay<0){
-  say("formMsg","وزن یا عیار معتبر نیست.");
-  return;
- }
-
- if(price!==null&&(!Number.isFinite(price)||price<0)){
-  say("formMsg","قیمت معتبر نیست.");
-  return;
- }
-
- if(!validImage(file)){
-  say("formMsg","فرمت یا حجم عکس مجاز نیست.");
-  return;
- }
-
- $("saveBtn").disabled=true;
- say("formMsg","در حال ذخیره اطلاعات...");
-
- try{
-  let image=currentImage;
-  if(file)image=await uploadImage(file,id);
-
-  const row={
-   id,title,
-   category:$("category").value,
-   weight,assay,price,
-   price_mode:$("priceMode").value,
-   display_order:Number($("displayOrder").value)||0,
-   description:$("description").value.trim(),
-   is_active:$("isActive").checked,
-   image:image||null,
-   updated_at:new Date().toISOString()
-  };
-
-  const {error}=await db.from("coin_admin").upsert(row,{onConflict:"id"});
-  if(error)throw new Error("ذخیره ناموفق بود: "+error.message);
-
-  say("formMsg","محصول با موفقیت ذخیره شد.");
-  resetForm();
-  await loadProducts();
-
- }catch(err){
-  say("formMsg",err.message||"خطای ناشناخته هنگام ذخیره.");
- }finally{
-  $("saveBtn").disabled=false;
- }
-};
-
-/* تغییر وضعیت فقط از طریق تابع امن دیتابیس */
-async function toggleActive(id,next){
- if(!hasPermission("products.toggle")){
-  say("globalMsg","مجوز تغییر وضعیت محصولات را نداری.");
-  return;
- }
-
- const {error}=await db.rpc("set_product_active",{
-  product_id:id,
-  new_active:next
- });
-
- if(error){
-  say("globalMsg","تغییر وضعیت ناموفق: "+error.message);
-  return;
- }
-
- say("globalMsg",next?"محصول فعال شد.":"محصول از سایت عمومی مخفی شد.");
- await loadProducts();
-}
-
-window.toggleActive=toggleActive;
-
-/* حذف دائمی */
-async function deleteProduct(id){
- if(!hasPermission("products.delete")){
-  say("globalMsg","مجوز حذف محصول را نداری.");
-  return;
- }
-
- const p=products.find(x=>x.id===id);
- if(!p)return;
-
- if(!confirm(`محصول «${p.title}» برای همیشه حذف شود؟
-پیشنهاد امن‌تر: ابتدا آن را مخفی کن.`))return;
-
- const {error}=await db.from("coin_admin").delete().eq("id",id);
-
- if(error){
-  say("globalMsg","حذف ناموفق: "+error.message);
-  return;
- }
-
- say("globalMsg","محصول حذف شد. فایل عکس در Storage باقی ماند.");
- if(editingId===id)resetForm();
-
- await loadProducts();
-}
-
-window.deleteProduct=deleteProduct;
-
-/* دکمه‌ها و فیلترها */
-$("newBtn").onclick=()=>{
- if(!hasPermission("products.create")){
-  say("formMsg","مجوز افزودن محصول را نداری.");
-  return;
- }
- resetForm();
-};
-
-$("cancelBtn").onclick=resetForm;
-$("reloadBtn").onclick=loadProducts;
-$("searchBox").oninput=renderProducts;
-$("statusFilter").onchange=renderProducts;
- /* =========================================
-   مدیریت مدیران
-========================================= */
-
-async function loadManagers(){
- if(!hasPermission("users.view")&&!hasPermission("users.manage"))return;
-
- $("managerList").textContent="در حال دریافت فهرست مدیران...";
-
- const {data,error}=await db
-  .from("admin_profiles")
-  .select("user_id,display_name,role_key,is_active,created_at")
-  .order("created_at",{ascending:false});
-
- if(error){
-  $("managerList").textContent="خطا در دریافت مدیران: "+error.message;
-  return;
- }
-
- managers=data||[];
-
- if(!managers.length){
-  $("managerList").textContent="هنوز مدیری ثبت نشده است.";
-  return;
- }
-
- $("managerList").innerHTML=managers.map(m=>`
-  <div class="role-card">
-   <strong>${esc(m.display_name||"مدیر")}</strong>
-   <div class="muted" style="font-size:11px;direction:ltr;overflow-wrap:anywhere">${esc(m.user_id)}</div>
-   <div>
-    <span class="tag">${roleName(m.role_key)}</span>
-    <span class="tag ${m.is_active?"on":"off"}">${m.is_active?"فعال":"غیرفعال"}</span>
-   </div>
-   <div class="actions">
-    ${m.role_key!=="owner"&&hasPermission("users.manage")
-      ?`<button type="button" class="secondary" onclick="selectManager('${esc(m.user_id)}')">مدیریت دسترسی</button>`
-      :""}
-   </div>
-  </div>
- `).join("");
-
-}
-
-/* انتخاب مدیر برای ویرایش */
-function selectManager(uid){
- if(!hasPermission("users.manage"))return;
-
- const manager=managers.find(m=>m.user_id===uid);
- if(!manager||manager.role_key==="owner")return;
-
- $("managerUid").value=manager.user_id;
- $("managerName").value=manager.display_name||"";
- $("managerRole").value=manager.role_key;
- $("managerActive").value=String(manager.is_active);
-
- loadOverrides(uid);
- $("managerMsg").textContent="مدیر انتخاب شد. نقش یا دسترسی‌های اختصاصی او را تغییر بده.";
-}
-
-window.selectManager=selectManager;
-
-/* ثبت یا ویرایش مدیر
-   حساب کاربر باید از قبل در Supabase Authentication ساخته شده باشد. */
-$("saveManagerBtn").onclick=async()=>{
- if(!hasPermission("users.manage")){
-  say("managerMsg","فقط مدیر دارای مجوز مدیریت کاربران می‌تواند این کار را انجام دهد.");
-  return;
- }
-
- const uid=$("managerUid").value.trim();
- const name=$("managerName").value.trim()||"مدیر";
- const role=$("managerRole").value;
- const active=$("managerActive").value==="true";
-
- if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uid)){
-  say("managerMsg","شناسه کاربر باید UUID معتبر باشد.");
-  return;
- }
-
- if(uid===currentUser.id){
-  say("managerMsg","برای جلوگیری از قفل‌شدن حساب مالک، تغییر نقش یا وضعیت حساب خودت از این بخش مجاز نیست.");
-  return;
- }
-
- const existing=managers.find(m=>m.user_id===uid);
- if(existing?.role_key==="owner"){
-  say("managerMsg","تغییر حساب مالک اصلی از این بخش مجاز نیست.");
-  return;
- }
-
- $("saveManagerBtn").disabled=true;
- say("managerMsg","در حال ثبت اطلاعات مدیر...");
-
- try{
-  /* ابتدا مطمئن می‌شویم حساب در فهرست مدیران مجاز قرار دارد */
-  const {error:adminError}=await db
-   .from("admin_users")
-   .upsert({user_id:uid},{onConflict:"user_id",ignoreDuplicates:true});
-
-  if(adminError)throw new Error("ثبت در فهرست مدیران ناموفق بود: "+adminError.message);
-
-  const {error:profileError}=await db
-   .from("admin_profiles")
-   .upsert({
-    user_id:uid,
-    display_name:name,
-    role_key:role,
-    is_active:active,
-    updated_at:new Date().toISOString()
-   },{onConflict:"user_id"});
-
-  if(profileError)throw new Error("ثبت نقش مدیر ناموفق بود: "+profileError.message);
-
-  say("managerMsg","اطلاعات مدیر با موفقیت ذخیره شد.");
-  clearManagerForm();
-  await loadManagers();
-
- }catch(err){
-  say("managerMsg",err.message||"خطای ثبت مدیر.");
- }finally{
-  $("saveManagerBtn").disabled=false;
- }
-};
-
-/* پاک‌کردن فرم مدیر */
-function clearManagerForm(){
- $("managerUid").value="";
- $("managerName").value="";
- $("managerRole").value="general_admin";
- $("managerActive").value="true";
-
- const box=$("overrideBox");
- if(box)box.remove();
-}
-
-$("clearManagerBtn").onclick=clearManagerForm;
-
-/* =========================================
-   مجوزهای اختصاصی هر مدیر
-========================================= */
-
-const permissionLabels={
+const permissionLabels = {
  "dashboard.view":"مشاهده داشبورد",
  "products.view":"مشاهده محصولات",
- "products.create":"افزودن محصول",
+ "products.add":"افزودن محصول",
  "products.edit":"ویرایش محصول",
- "products.delete":"حذف دائمی محصول",
- "products.toggle":"نمایش و مخفی‌سازی محصول",
+ "products.delete":"حذف محصول",
  "prices.view":"مشاهده قیمت‌ها",
  "prices.edit":"ویرایش قیمت‌ها",
  "users.view":"مشاهده مدیران",
  "users.manage":"مدیریت مدیران",
- "activity.view":"مشاهده گزارش فعالیت",
- "activity.export":"خروجی گزارش‌ها",
- "verification.view":"مشاهده استعلام‌ها",
- "verification.manage":"مدیریت استعلام‌ها",
- "content.manage":"مدیریت محتوای سایت",
+ "activity.view":"مشاهده گزارش‌ها",
+ "verification.view":"مشاهده استعلام",
+ "content.edit":"ویرایش محتوا",
  "settings.manage":"مدیریت تنظیمات"
 };
 
-async function loadOverrides(uid){
- if(!hasPermission("users.manage"))return;
+const rolePermissions = {
+ general_admin:Object.keys(permissionLabels),
+ product_manager:["dashboard.view","products.view","products.add","products.edit"],
+ price_manager:["dashboard.view","prices.view","prices.edit"],
+ support:["dashboard.view","verification.view"],
+ observer:["dashboard.view","products.view","prices.view","activity.view","verification.view"]
+};
 
- let box=$("overrideBox");
+function notice(id,message,type="info"){
+ const el=$(id);if(!el)return;
+ el.textContent=message;el.className="notice show "+type;
+}
+function clearNotice(id){const el=$(id);if(el)el.className="notice"}
+function fa(value){return Number(value||0).toLocaleString("fa-IR")}
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isOwner(){return currentUser?.id==="5ffefa68-289d-481a-9804-ecc09618ad1e"}
 
- if(!box){
-  box=document.createElement("section");
-  box.id="overrideBox";
-  box.className="panel";
-  $("usersPanel").appendChild(box);
- }
-
- box.innerHTML=`
-  <h3>دسترسی‌های اختصاصی مدیر</h3>
-  <p class="muted">برای هر مجوز می‌توانی حالت پیش‌فرض نقش، اجازه یا ممنوعیت اختصاصی تعیین کنی.</p>
-  <div id="overrideFields">در حال دریافت مجوزها...</div>
-  <div class="actions">
-   <button type="button" id="saveOverridesBtn">ذخیره دسترسی‌های اختصاصی</button>
-  </div>
-  <div id="overrideMsg" class="notice"></div>
- `;
-
- const {data,error}=await db
-  .from("admin_permission_overrides")
-  .select("permission_key,allowed")
-  .eq("user_id",uid);
-
- if(error){
-  say("overrideFields","دریافت دسترسی‌ها ناموفق بود: "+error.message);
-  return;
- }
-
- const existing={};
- (data||[]).forEach(item=>{
-  existing[item.permission_key]=item.allowed;
- });
-
- box.dataset.userId=uid;
-
- $("overrideFields").innerHTML=Object.entries(permissionLabels).map(([key,label])=>{
-  const value=Object.prototype.hasOwnProperty.call(existing,key)
-   ?(existing[key]?"allow":"deny")
-   :"inherit";
-
-  return `
-   <div class="permission-item">
-    <label>${esc(label)}</label>
-    <select data-permission="${esc(key)}">
-     <option value="inherit" ${value==="inherit"?"selected":""}>پیش‌فرض نقش</option>
-     <option value="allow" ${value==="allow"?"selected":""}>اجازه اختصاصی</option>
-     <option value="deny" ${value==="deny"?"selected":""}>ممنوعیت اختصاصی</option>
-    </select>
-   </div>
-  `;
- }).join("");
-
- $("saveOverridesBtn").onclick=()=>saveOverrides(uid);
+async function hasPermission(key){
+ if(isOwner())return true;
+ const {data,error}=await db.rpc("has_admin_permission",{requested_permission:key});
+ if(error){console.error(error);return false}
+ return data===true;
 }
 
-async function saveOverrides(uid){
- if(!hasPermission("users.manage"))return;
-
- const box=$("overrideBox");
- if(!box||box.dataset.userId!==uid)return;
-
- const controls=box.querySelectorAll("[data-permission]");
- say("overrideMsg","در حال ذخیره دسترسی‌ها...");
-
+async function logActivity(action,details=""){
  try{
-  for(const control of controls){
-   const key=control.dataset.permission;
-   const value=control.value;
+  await db.from("admin_activity_log").insert({
+   user_id:currentUser.id,
+   action,
+   details
+  });
+ }catch(e){console.warn("Activity log:",e)}
+}
 
-   if(value==="inherit"){
-    const {error}=await db
-     .from("admin_permission_overrides")
-     .delete()
-     .eq("user_id",uid)
-     .eq("permission_key",key);
+async function loadProfile(){
+ const {data,error}=await db.from("admin_profiles")
+  .select("user_id,display_name,role_key,is_active")
+  .eq("user_id",currentUser.id).maybeSingle();
+ if(error)throw error;
+ if(isOwner())return {display_name:"مالک سامانه",role_key:"general_admin",is_active:true};
+ if(!data||!data.is_active)throw new Error("حساب شما مجوز ورود به پنل را ندارد.");
+ return data;
+}
 
+async function enterPanel(){
+ const profile=await loadProfile();
+ $("loginScreen").classList.add("hidden");
+ $("adminApp").classList.remove("hidden");
+ $("who").textContent=profile.display_name||currentUser.email||"مدیر";
+ await refreshAll();
+ applyNavigationPermissions();
+}
+
+async function applyNavigationPermissions(){
+ const mapping={
+  dashboard:"dashboard.view",products:"products.view",prices:"prices.view",
+  managers:"users.view",activity:"activity.view",verification:"verification.view",
+  content:"content.edit",settings:"settings.manage"
+ };
+ for(const [page,key] of Object.entries(mapping)){
+  const allowed=await hasPermission(key);
+  const button=document.querySelector('[data-page="'+page+'"]');
+  if(button)button.classList.toggle("hidden",!allowed);
+ }
+ if(!$("page-dashboard").classList.contains("hidden"))return;
+ const first=document.querySelector(".nav:not(.hidden)");
+ if(first)first.click();
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("loginBtn");btn.disabled=true;btn.textContent="در حال ورود...";
+ clearNotice("loginNotice");
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:$("email").value.trim(),
+   password:$("password").value
+  });
+  if(error)throw error;
+  currentUser=data.user;
+  await enterPanel();
+ }catch(err){
+  notice("loginNotice",err.message||"ورود ناموفق بود.","error");
+  await db.auth.signOut();
+ }finally{btn.disabled=false;btn.textContent="ورود به پنل"}
+});
+
+$("logoutBtn").onclick=async()=>{
+ await db.auth.signOut();location.reload();
+};
+
+$("nav")?.addEventListener("click",()=>{});
+
+document.querySelectorAll(".nav").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  $("page-"+button.dataset.page).classList.remove("hidden");
+ });
+});
+
+async function refreshAll(){
+ $("statConnection").textContent="متصل";
+ await loadProducts();
+ await loadManagers();
+ await loadActivity();
+ await loadPrices();
+ $("statProducts").textContent=fa(products.length);
+ $("statActive").textContent=fa(products.filter(p=>p.is_active).length);
+ $("statManagers").textContent=fa(managers.length);
+}
+
+$("refreshBtn").onclick=()=>refreshAll().catch(e=>alert(e.message));
+
+async function loadProducts(){
+ const {data,error}=await db.from("coin_admin").select("*").order("display_order",{ascending:true});
+ if(error)throw error;
+ products=data||[];
+ renderProducts();
+}
+function renderProducts(){
+ const q=$("productSearch").value.trim().toLowerCase();
+ const filter=$("productFilter").value;
+ const list=products.filter(p=>{
+  const match=(p.title+" "+p.id).toLowerCase().includes(q);
+  const status=filter==="all"||(String(p.is_active)===filter);
+  return match&&status;
+ });
+ $("productsList").innerHTML=list.length?'<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>نام</th><th>دسته</th><th>وزن</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>'+
+ list.map(p=>`<tr>
+ <td dir="ltr">${safe(p.id)}</td><td>${safe(p.title)}</td><td>${safe(p.category||"coin")}</td>
+ <td>${fa(p.weight)} گرم</td><td>${fa(p.price)} تومان</td>
+ <td>${p.is_active?"فعال":"مخفی"}</td>
+ <td><button class="btn btn-gray" data-edit="${safe(p.id)}">ویرایش</button>
+ <button class="btn btn-gray" data-toggle="${safe(p.id)}">${p.is_active?"مخفی":"فعال"}</button>
+ <button class="btn btn-red" data-delete="${safe(p.id)}">حذف</button></td></tr>`).join("")+
+ '</tbody></table></div>':"<p class='muted'>محصولی یافت نشد.</p>";
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
+ document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleProduct(b.dataset.toggle));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete));
+}
+
+function clearProductForm(){
+ ["editOriginalId","pId","pTitle","pWeight","pPrice","pOrder","pDescription"].forEach(id=>$(id).value="");
+ $("pCategory").value="coin";$("pAssay").value="900";$("pPriceMode").value="auto";
+ $("pActive").value="true";$("pImage").value="";
+}
+$("clearProductBtn").onclick=clearProductForm;
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ $("editOriginalId").value=p.id;$("pId").value=p.id;$("pId").disabled=true;
+ $("pTitle").value=p.title||"";$("pCategory").value=p.category||"coin";
+ $("pWeight").value=p.weight??0;$("pAssay").value=p.assay??900;
+ $("pPrice").value=p.price??"";$("pPriceMode").value=p.price_mode||"auto";
+ $("pOrder").value=p.display_order??0;$("pDescription").value=p.description||"";
+ $("pActive").value=String(p.is_active);$("page-products").scrollIntoView({behavior:"smooth"});
+}
+async function uploadProductImage(file){
+ if(!file)return null;
+ if(file.size>5*1024*1024)throw new Error("حجم تصویر نباید بیشتر از ۵ مگابایت باشد.");
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("فرمت تصویر باید JPG، PNG یا WEBP باشد.");
+ const ext=file.name.split(".").pop().toLowerCase();
+ const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;
+ const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ const {data}=db.storage.from("product-images").getPublicUrl(path);
+ return data.publicUrl;
+}
+$("saveProductBtn").onclick=async()=>{
+ const btn=$("saveProductBtn");btn.disabled=true;
+ try{
+  if(!await hasPermission($("editOriginalId").value?"products.edit":"products.add"))throw new Error("اجازه انجام این عملیات را ندارید.");
+  const id=$("pId").value.trim(),title=$("pTitle").value.trim();
+  if(!id||!title)throw new Error("شناسه و نام محصول الزامی است.");
+  const old=products.find(p=>p.id===id);
+  let image=old?.image||null;
+  if($("pImage").files[0])image=await uploadProductImage($("pImage").files[0]);
+  const record={
+   id,title,category:$("pCategory").value,
+   weight:Number($("pWeight").value||0),
+   assay:Number($("pAssay").value||900),
+   price:$("pPrice").value?Number($("pPrice").value):null,
+   price_mode:$("pPriceMode").value,
+   display_order:Number($("pOrder").value||0),
+   description:$("pDescription").value.trim(),
+   image,is_active:$("pActive").value==="true",
+   updated_at:new Date().toISOString()
+  };
+  const {error}=await db.from("coin_admin").upsert(record);
+  if(error)throw error;
+  await logActivity(old?"ویرایش محصول":"افزودن محصول",id+" - "+title);
+  notice("productNotice","محصول با موفقیت ذخیره شد.","success");
+  $("pId").disabled=false;clearProductForm();await loadProducts();
+ }catch(e){notice("productNotice",e.message,"error")}
+ finally{btn.disabled=false}
+};
+async function toggleProduct(id){
+ try{
+  if(!await hasPermission("products.edit"))throw new Error("دسترسی ندارید.");
+  const p=products.find(x=>x.id===id);
+  const {error}=await db.from("coin_admin").update({is_active:!p.is_active}).eq("id",id);
+  if(error)throw error;
+  await logActivity("تغییر وضعیت محصول",id);
+  await loadProducts();
+ }catch(e){alert(e.message)}
+}
+async function deleteProduct(id){
+ if(!confirm("محصول حذف شود؟ این عملیات قابل بازگشت نیست."))return;
+ try{
+  if(!await hasPermission("products.delete"))throw new Error("دسترسی حذف ندارید.");
+  const {error}=await db.from("coin_admin").delete().eq("id",id);
+  if(error)throw error;
+  await logActivity("حذف محصول",id);await loadProducts();
+ }catch(e){alert(e.message)}
+}
+$("productSearch").oninput=renderProducts;
+$("productFilter").onchange=renderProducts;
+
+async function loadPrices(){
+ const {data,error}=await db.from("market_prices").select("*").order("title");
+ if(error){$("pricesList").textContent=error.message;return}
+ $("pricesList").innerHTML='<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان</th><th>قیمت</th><th>تغییر</th></tr></thead><tbody>'+
+ (data||[]).map(p=>`<tr><td dir="ltr">${safe(p.id)}</td><td>${safe(p.title)}</td><td>${fa(p.price)}</td><td><input type="number" min="0" id="price-${safe(p.id)}" value="${Number(p.price)||0}"><button class="btn" data-price="${safe(p.id)}">ذخیره</button></td></tr>`).join("")+
+ '</tbody></table></div>';
+ document.querySelectorAll("[data-price]").forEach(b=>b.onclick=()=>savePrice(b.dataset.price));
+}
+async function savePrice(id){
+ try{
+  if(!await hasPermission("prices.edit"))throw new Error("دسترسی ویرایش قیمت ندارید.");
+  const price=Number($("price-"+id).value);
+  if(!Number.isFinite(price)||price<0)throw new Error("قیمت نامعتبر است.");
+  const {error}=await db.from("market_prices").update({price,updated_at:new Date().toISOString()}).eq("id",id);
+  if(error)throw error;
+  await logActivity("تغییر قیمت",id+" = "+price);
+  notice("pricesNotice","قیمت ذخیره شد.","success");await loadPrices();
+ }catch(e){notice("pricesNotice",e.message,"error")}
+}
+
+async function loadManagers(){
+ const {data,error}=await db.from("admin_profiles").select("user_id,display_name,role_key,is_active,created_at").order("created_at");
+ if(error){$("managerList").textContent=error.message;return}
+ managers=data||[];renderManagers();
+ $("statManagers").textContent=fa(managers.length);
+}
+function renderManagers(){
+ $("managerList").innerHTML=managers.length?'<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>نام</th><th>نقش</th><th>وضعیت</th><th>انتخاب</th></tr></thead><tbody>'+
+ managers.map(m=>`<tr><td dir="ltr">${safe(m.user_id)}</td><td>${safe(m.display_name||"—")}</td><td>${safe(roleNames[m.role_key]||m.role_key)}</td><td>${m.is_active?"فعال":"غیرفعال"}</td><td><button class="btn btn-gray" data-manager="${safe(m.user_id)}">انتخاب</button></td></tr>`).join("")+
+ '</tbody></table></div>':"<p class='muted'>مدیری ثبت نشده است.</p>";
+ document.querySelectorAll("[data-manager]").forEach(b=>b.onclick=()=>selectManager(b.dataset.manager));
+}
+async function selectManager(uid){
+ selectedManager=uid;
+ const m=managers.find(x=>x.user_id===uid);if(!m)return;
+ $("managerUid").value=m.user_id;$("managerName").value=m.display_name||"";
+ $("managerRole").value=m.role_key;$("managerActive").value=String(m.is_active);
+ await loadOverrides(uid);
+}
+$("saveManagerBtn").onclick=async()=>{
+ try{
+  if(!isOwner()&&!await hasPermission("users.manage"))throw new Error("فقط مدیر دارای مجوز می‌تواند مدیر اضافه کند.");
+  const uid=$("managerUid").value.trim();
+  if(!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(uid))throw new Error("شناسه کاربر معتبر نیست.");
+  if(uid===currentUser.id&&!isOwner())throw new Error("امکان تغییر حساب خودتان وجود ندارد.");
+  const profile={
+   user_id:uid,display_name:$("managerName").value.trim(),
+   role_key:$("managerRole").value,is_active:$("managerActive").value==="true"
+  };
+  const {error:adminError}=await db.from("admin_users").upsert({user_id:uid});
+  if(adminError)throw adminError;
+  const {error}=await db.from("admin_profiles").upsert(profile);
+  if(error)throw error;
+  await logActivity("ذخیره مدیر",uid);
+  notice("managerNotice","اطلاعات مدیر ذخیره شد.","success");
+  await loadManagers();
+ }catch(e){notice("managerNotice",e.message,"error")}
+};
+$("clearManagerBtn").onclick=()=>{
+ ["managerUid","managerName"].forEach(id=>$(id).value="");
+ $("managerRole").value="general_admin";$("managerActive").value="true";
+ selectedManager=null;$("overrideBox").textContent="ابتدا مدیر را انتخاب کن.";
+};
+async function loadOverrides(uid){
+ const {data,error}=await db.from("admin_permission_overrides").select("permission_key,allowed").eq("user_id",uid);
+ if(error){$("overrideBox").textContent=error.message;return}
+ const existing=Object.fromEntries((data||[]).map(x=>[x.permission_key,x.allowed]));
+ $("overrideBox").innerHTML=Object.entries(permissionLabels).map(([key,label])=>
+ `<div class="field"><label>${safe(label)}</label><select data-override="${key}">
+ <option value="inherit">مطابق نقش</option><option value="true" ${existing[key]===true?"selected":""}>اجازه دارد</option>
+ <option value="false" ${existing[key]===false?"selected":""}>اجازه ندارد</option></select></div>`
+ ).join("")+'<button class="btn" id="saveOverridesBtn">ذخیره دسترسی‌ها</button>';
+ $("saveOverridesBtn").onclick=()=>saveOverrides(uid);
+}
+async function saveOverrides(uid){
+ try{
+  if(!isOwner()&&!await hasPermission("users.manage"))throw new Error("دسترسی ندارید.");
+  for(const el of document.querySelectorAll("[data-override]")){
+   const key=el.dataset.override,val=el.value;
+   if(val==="inherit"){
+    const {error}=await db.from("admin_permission_overrides").delete().eq("user_id",uid).eq("permission_key",key);
     if(error)throw error;
    }else{
-    const {error}=await db
-     .from("admin_permission_overrides")
-     .upsert({
-      user_id:uid,
-      permission_key:key,
-      allowed:value==="allow",
-      updated_at:new Date().toISOString()
-     },{onConflict:"user_id,permission_key"});
-
+    const {error}=await db.from("admin_permission_overrides").upsert({
+     user_id:uid,permission_key:key,allowed:val==="true"
+    },{onConflict:"user_id,permission_key"});
     if(error)throw error;
    }
   }
-
-  say("overrideMsg","دسترسی‌های اختصاصی ذخیره شدند.");
-
- }catch(err){
-  say("overrideMsg","ذخیره دسترسی‌ها ناموفق بود: "+(err.message||"خطای ناشناخته"));
- }
+  await logActivity("تغییر دسترسی مدیر",uid);
+  notice("managerNotice","دسترسی‌ها ذخیره شدند.","success");
+ }catch(e){notice("managerNotice",e.message,"error")}
 }
-
-/* =========================================
-   گزارش فعالیت مدیران
-========================================= */
 
 async function loadActivity(){
- if(!hasPermission("activity.view"))return;
-
- $("activityList").textContent="در حال دریافت گزارش‌ها...";
-
- const {data,error}=await db
-  .from("admin_activity_log")
-  .select("id,user_id,action,section,target_id,details,created_at")
-  .order("created_at",{ascending:false})
-  .limit(50);
-
- if(error){
-  $("activityList").textContent="دریافت گزارش ناموفق بود: "+error.message;
-  return;
- }
-
- if(!data||!data.length){
-  $("activityList").textContent="هنوز گزارشی ثبت نشده است.";
-  return;
- }
-
- $("activityList").innerHTML=data.map(item=>`
-  <div class="role-card">
-   <strong>${esc(item.action)}</strong>
-   <span class="tag">${esc(item.section)}</span>
-   <div class="muted" style="font-size:11px;line-height:2">
-    شناسه هدف: ${esc(item.target_id||"—")}<br>
-    کاربر: <span dir="ltr">${esc(item.user_id||"—")}</span><br>
-    زمان: ${esc(new Date(item.created_at).toLocaleString("fa-IR"))}
-   </div>
-  </div>
- `).join("");
+ const {data,error}=await db.from("admin_activity_log").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){$("activityList").textContent=error.message;return}
+ $("activityList").innerHTML=(data||[]).length?
+ '<div class="table-wrap"><table><thead><tr><th>زمان</th><th>کاربر</th><th>عملیات</th><th>جزئیات</th></tr></thead><tbody>'+
+ data.map(x=>`<tr><td>${x.created_at?new Date(x.created_at).toLocaleString("fa-IR"):"—"}</td><td dir="ltr">${safe(x.user_id)}</td><td>${safe(x.action)}</td><td>${safe(x.details)}</td></tr>`).join("")+
+ '</tbody></table></div>':"<p class='muted'>گزارشی وجود ندارد.</p>";
 }
 
-$("reloadActivityBtn").onclick=loadActivity;
+$("verifyBtn").onclick=async()=>{
+ const id=$("verifyId").value.trim();
+ const p=products.find(x=>x.id===id);
+ $("verifyResult").innerHTML=p?
+ `<div class="panel"><b>${safe(p.title)}</b><p>شناسه: ${safe(p.id)}</p><p>وزن: ${fa(p.weight)} گرم</p><p>عیار: ${fa(p.assay)}</p><p>وضعیت: ${p.is_active?"فعال":"غیرفعال"}</p></div>`:
+ "<p class='muted'>محصولی با این شناسه پیدا نشد.</p>";
+};
+$("saveAnnouncementBtn").onclick=()=>{
+ notice("contentNotice","برای ذخیره دائمی پیام، جدول محتوای سایت و سیاست‌های دسترسی باید در Supabase ساخته شوند.","info");
+};
 
-/* =========================================
-   ثبت رویدادهای پنل
-========================================= */
-
-async function logActivity(action,section,targetId,details={}){
- if(!currentUser)return;
-
- const {error}=await db.from("admin_activity_log").insert({
-  user_id:currentUser.id,
-  action,
-  section,
-  target_id:targetId||null,
-  details
- });
-
- if(error){
-  console.warn("ثبت گزارش فعالیت ناموفق بود:",error.message);
- }
+async function boot(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session)return;
+ currentUser=session.user;
+ try{await enterPanel()}
+ catch(e){alert(e.message);await db.auth.signOut();location.reload()}
 }
-
-/* ثبت گزارش پس از عملیات موفق */
-const originalLoadProducts=loadProducts;
-
-/* راه‌اندازی اولیه */
-(async()=>{
- try{
-  const {data:{session},error}=await db.auth.getSession();
-
-  if(error){
-   say("loginMsg","بررسی نشست ناموفق بود: "+error.message);
-   return;
-  }
-
-  if(session){
-   say("loginMsg","در حال بازیابی نشست...");
-   await enterPanel();
-  }
- }catch(err){
-  say("loginMsg",err.message||"خطا در راه‌اندازی پنل.");
- }
-})();
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){location.reload()}
+});
+boot();
 </script>
-
 </body>
 </html>
