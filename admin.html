@@ -5,140 +5,405 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#030711">
 <title>مدیریت بورس سکه مسروری | MASROURI COIN</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
- --navy:#071a3a;--navy2:#102c58;--navy3:#173966;
- --gold:#d5a64b;--gold2:#f6d98d;--gold3:#a77b32;
- --bg:#f1f3f7;--white:#fff;--text:#17243a;--muted:#8792a5;
- --border:#e5e9f0;--red:#c43d4d;--green:#16865b;
- --shadow:0 12px 35px rgba(7,26,58,.07)
+ --navy:#030914;
+ --navy2:#071a3a;
+ --navy3:#102c58;
+ --gold:#d5a64b;
+ --gold2:#f6d98d;
+ --gold3:#a77b32;
+ --bg:#030711;
+ --white:#0a1425;
+ --text:#edf1f8;
+ --muted:#9ba9bd;
+ --border:#1d304b;
+ --red:#e05b69;
+ --green:#35b887;
+ --shadow:0 12px 35px #0007;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--text)}
+body{
+ margin:0;
+ font-family:Vazirmatn,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:12px;line-height:2}
+
+/* LOGIN */
 .login-screen{
- min-height:100vh;display:grid;place-items:center;padding:20px;
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ padding:20px;
  background:
- radial-gradient(ellipse at 15% 15%,#294b79 0,transparent 35%),
- radial-gradient(ellipse at 85% 85%,#172f54 0,transparent 35%),
- linear-gradient(135deg,#030d20,#102c58,#06152e)
+ radial-gradient(ellipse at 15% 15%,#173966 0,transparent 38%),
+ radial-gradient(ellipse at 85% 85%,#172b48 0,transparent 38%),
+ linear-gradient(135deg,#01040a,#071a3a 55%,#020711);
+ position:relative;
+ overflow:hidden;
 }
+.login-screen:before,
+.login-screen:after{
+ content:"";
+ position:absolute;
+ width:300px;height:300px;
+ border:1px solid #d5a64b18;
+ border-radius:50%;
+ pointer-events:none;
+}
+.login-screen:before{top:-150px;right:-100px}
+.login-screen:after{bottom:-170px;left:-100px}
 .login-card{
- width:min(100%,440px);padding:38px 34px;background:#fff;
- border-radius:25px;box-shadow:0 30px 90px #0006;text-align:center;
- border:1px solid #ffffff55;position:relative;overflow:hidden
+ width:min(100%,450px);
+ padding:40px 34px;
+ background:linear-gradient(145deg,#101d32,#071222);
+ border-radius:25px;
+ box-shadow:0 30px 100px #000b,0 0 35px #d5a64b12;
+ text-align:center;
+ border:1px solid #d5a64b55;
+ position:relative;
+ overflow:hidden;
 }
-.login-card:before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold))}
+.login-card:before{
+ content:"";
+ position:absolute;
+ top:0;right:0;left:0;height:4px;
+ background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold));
+}
 .logo{
- width:72px;height:72px;margin:0 auto 15px;border-radius:22px;
- display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),var(--gold));
- font-size:35px;font-weight:900;color:var(--navy);
- box-shadow:0 8px 25px #d5a64b55
+ width:78px;height:78px;
+ margin:0 auto 17px;
+ border-radius:23px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,var(--gold2),var(--gold));
+ font-size:38px;font-weight:900;color:#071426;
+ box-shadow:0 8px 30px #d5a64b44;
 }
-.brand{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:2px}
-.subbrand{font-size:10px;letter-spacing:4px;color:var(--gold3);font-weight:800}
-.login-card h2{color:var(--navy);font-size:19px;margin:28px 0 5px}
+.brand{
+ font-size:25px;
+ font-weight:900;
+ color:var(--gold2);
+ letter-spacing:2px;
+}
+.subbrand{
+ font-size:10px;
+ letter-spacing:4px;
+ color:var(--gold);
+ font-weight:800;
+ margin-top:4px;
+}
+.login-card h2{
+ color:var(--gold2);
+ font-size:20px;
+ margin:29px 0 5px;
+}
+.login-card .muted{color:#aab7ca}
+.login-card .field{text-align:right}
+.login-card .btn{margin-top:8px}
+
+/* FIELDS */
 .field{margin:13px 0}
-label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#42516a}
+label{
+ display:block;
+ font-size:12px;
+ font-weight:800;
+ margin-bottom:7px;
+ color:#d5ddec;
+}
 input,select,textarea{
- width:100%;padding:12px 13px;border:1px solid var(--border);
- border-radius:11px;background:#fff;outline:none;color:var(--text)
+ width:100%;
+ padding:12px 13px;
+ border:1px solid #263d5b;
+ border-radius:11px;
+ background:#071426;
+ outline:none;
+ color:#f2f5fa;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5a64b22}
+input::placeholder,textarea::placeholder{color:#71839e}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px #d5a64b20;
+}
+input[type="file"]{padding:9px}
+input[type="file"]::file-selector-button{
+ background:#17345b;color:#f6d98d;
+ border:1px solid #365477;
+ padding:7px 12px;border-radius:8px;
+ margin-left:10px;cursor:pointer;
+}
+select option{background:#071426;color:#fff}
+
+/* BUTTONS */
 .btn{
- border:0;border-radius:11px;padding:11px 17px;font-weight:800;
+ border:0;
+ border-radius:11px;
+ padding:11px 17px;
+ font-weight:800;
  background:linear-gradient(120deg,var(--gold2),var(--gold));
- color:var(--navy);transition:.2s;box-shadow:0 4px 12px #d5a64b22
+ color:#071426;
+ transition:.2s;
+ box-shadow:0 4px 12px #d5a64b22;
 }
-.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn-dark{background:var(--navy);color:white;box-shadow:none}
-.btn-red{background:#fff0f1;color:var(--red);box-shadow:none}
-.btn-gray{background:#eef1f6;color:#39465c;box-shadow:none}
+.btn-dark{
+ background:#17345b;
+ color:white;
+ box-shadow:none;
+ border:1px solid #365477;
+}
+.btn-red{
+ background:#351923;
+ color:#ff9da7;
+ box-shadow:none;
+ border:1px solid #71313e;
+}
+.btn-gray{
+ background:#17263b;
+ color:#dce5f2;
+ box-shadow:none;
+ border:1px solid #2b405e;
+}
 .full{width:100%}
-.notice{display:none;padding:11px 13px;border-radius:10px;margin:12px 0;font-size:12px;line-height:1.9}
+
+/* NOTICES */
+.notice{
+ display:none;
+ padding:11px 13px;
+ border-radius:10px;
+ margin:12px 0;
+ font-size:12px;
+ line-height:1.9;
+}
 .notice.show{display:block}
-.notice.error{background:#fff0f1;color:#a52e3c}
-.notice.success{background:#e8f7ef;color:#176b49}
-.notice.info{background:#edf3ff;color:#244c87}
+.notice.error{background:#351923;color:#ffabb2;border:1px solid #71313e}
+.notice.success{background:#102e27;color:#80e0b8;border:1px solid #24634e}
+.notice.info{background:#112844;color:#a9d1ff;border:1px solid #244c70}
+
+/* MAIN APP */
 .app{min-height:100vh}
 .topbar{
- background:linear-gradient(110deg,#04132d,#102c58 65%,#173966);
- color:white;padding:15px 25px;display:flex;justify-content:space-between;
- align-items:center;gap:12px;box-shadow:0 5px 25px #071a3a22;
- border-bottom:2px solid var(--gold)
+ background:linear-gradient(110deg,#010711,#071a3a,#102c58);
+ color:white;
+ padding:15px 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ box-shadow:0 5px 25px #0005;
+ border-bottom:2px solid var(--gold);
 }
 .topbar b{font-size:18px;letter-spacing:1.5px}
-.topbar small{display:block;color:var(--gold2);font-size:9px;letter-spacing:3px;margin-top:3px}
-.top-actions{display:flex;align-items:center;gap:12px}
-#who{font-size:12px;color:#f6d98d}
-.layout{display:grid;grid-template-columns:255px 1fr;min-height:calc(100vh - 68px)}
-.sidebar{
- background:linear-gradient(180deg,#071a3a,#0b2348);
- padding:22px 14px;border-left:1px solid #203b62;
- display:flex;flex-direction:column;gap:5px
+.topbar small{
+ display:block;
+ color:var(--gold2);
+ font-size:9px;
+ letter-spacing:3px;
+ margin-top:3px;
 }
-.side-brand{padding:10px 12px 22px;margin-bottom:10px;border-bottom:1px solid #ffffff18}
+.top-actions{display:flex;align-items:center;gap:12px}
+#who{font-size:12px;color:var(--gold2)}
+.layout{
+ display:grid;
+ grid-template-columns:255px 1fr;
+ min-height:calc(100vh - 68px);
+}
+.sidebar{
+ background:linear-gradient(180deg,#050c18,#071a3a);
+ padding:22px 14px;
+ border-left:1px solid #263c59;
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+}
+.side-brand{
+ padding:10px 12px 22px;
+ margin-bottom:10px;
+ border-bottom:1px solid #ffffff18;
+}
 .side-brand strong{display:block;color:#fff;font-size:16px}
 .side-brand span{color:var(--gold2);font-size:10px;letter-spacing:2px}
 .nav{
- width:100%;text-align:right;padding:13px 14px;border:1px solid transparent;
- border-radius:11px;background:transparent;color:#c5d0e0;margin:2px 0;
- font-weight:700;font-size:13px;transition:.2s
+ width:100%;
+ text-align:right;
+ padding:13px 14px;
+ border:1px solid transparent;
+ border-radius:11px;
+ background:transparent;
+ color:#bdc9da;
+ margin:2px 0;
+ font-weight:700;
+ font-size:13px;
+ transition:.2s;
 }
-.nav:hover{background:#ffffff0d;color:#fff;border-color:#ffffff12}
+.nav:hover{
+ background:#d5a64b12;
+ color:var(--gold2);
+ border-color:#ffffff12;
+}
 .nav.active{
- background:linear-gradient(100deg,#d5a64b22,#d5a64b12);
- color:var(--gold2);border-color:#d5a64b55;
- box-shadow:inset -3px 0 var(--gold)
+ background:linear-gradient(100deg,#d5a64b25,#d5a64b0c);
+ color:var(--gold2);
+ border-color:#d5a64b66;
+ box-shadow:inset -3px 0 var(--gold);
 }
-main{padding:27px;min-width:0}
+main{padding:27px;min-width:0;background:#030711}
 .heading{
- display:flex;justify-content:space-between;align-items:center;
- margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid var(--border)
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:22px;
+ padding-bottom:17px;
+ border-bottom:1px solid var(--border);
 }
-.heading h1{font-size:22px;color:var(--navy);margin:0;font-weight:900}
-.heading h1:after{content:"";display:block;width:55px;height:3px;background:var(--gold);margin-top:9px;border-radius:5px}
+.heading h1{
+ font-size:22px;
+ color:var(--gold2);
+ margin:0;
+ font-weight:900;
+}
+.heading h1:after{
+ content:"";
+ display:block;
+ width:55px;height:3px;
+ background:var(--gold);
+ margin-top:9px;
+ border-radius:5px;
+}
 .panel{
- background:white;border:1px solid var(--border);border-radius:17px;
- padding:22px;margin-bottom:19px;box-shadow:var(--shadow)
+ background:linear-gradient(145deg,#0c192c,#071222);
+ border:1px solid #1b304c;
+ border-radius:17px;
+ padding:22px;
+ margin-bottom:19px;
+ box-shadow:0 12px 35px #0004;
+ color:#edf1f8;
 }
-.panel h2{font-size:16px;color:var(--navy);margin:0 0 17px;font-weight:900}
-.panel h2:before{content:"";display:inline-block;width:4px;height:17px;background:var(--gold);border-radius:4px;margin-left:9px;vertical-align:-3px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.panel h2{
+ font-size:16px;
+ color:var(--gold2);
+ margin:0 0 17px;
+ font-weight:900;
+}
+.panel h2:before{
+ content:"";
+ display:inline-block;
+ width:4px;height:17px;
+ background:var(--gold);
+ border-radius:4px;
+ margin-left:9px;
+ vertical-align:-3px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+}
 .stat{
- background:linear-gradient(145deg,#fff,#f7f8fb);
- padding:19px;border-radius:14px;border:1px solid var(--border);
- position:relative;overflow:hidden
+ background:linear-gradient(145deg,#10213a,#081426);
+ padding:19px;
+ border-radius:14px;
+ border:1px solid #263b58;
+ position:relative;
+ overflow:hidden;
 }
-.stat:after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold2),var(--gold))}
-.stat small{color:var(--muted);font-size:11px;font-weight:700}
-.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:8px;font-weight:900}
+.stat:after{
+ content:"";
+ position:absolute;
+ right:0;top:0;bottom:0;
+ width:4px;
+ background:linear-gradient(var(--gold2),var(--gold));
+}
+.stat small{color:#aab8ca;font-size:11px;font-weight:700}
+.stat strong{
+ display:block;
+ font-size:24px;
+ color:var(--gold2);
+ margin-top:8px;
+ font-weight:900;
+}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
-td,th{padding:13px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
-th{background:#f5f7fa;color:#65738a;font-weight:800}
-tbody tr:hover{background:#fcfaf5}
+.table-wrap{
+ overflow:auto;
+ border:1px solid #263b58;
+ border-radius:12px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:12px;
+ min-width:600px;
+ color:#e8edf5;
+}
+td,th{
+ padding:13px 12px;
+ border-bottom:1px solid #1c304a;
+ text-align:right;
+ white-space:nowrap;
+}
+th{
+ background:#10233d;
+ color:var(--gold2);
+ font-weight:800;
+ border-color:#263b58;
+}
+tbody tr:hover{background:#152943}
 tbody tr:last-child td{border-bottom:0}
-.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf3ff;color:#244c87;font-size:11px}
-hr{border:0;border-top:1px solid var(--border);margin:23px 0}
-#overrideBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#overrideBox .field{background:#f8f9fb;padding:10px;border-radius:10px;margin:0}
+td .btn{padding:7px 10px;font-size:11px;margin:2px}
+.tag{
+ display:inline-block;
+ padding:4px 9px;
+ border-radius:20px;
+ background:#142c4b;
+ color:var(--gold2);
+ font-size:11px;
+}
+hr{border:0;border-top:1px solid #263b58;margin:23px 0}
+#overrideBox{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+#overrideBox .field{
+ background:#0c1b30;
+ border:1px solid #263b58;
+ padding:10px;
+ border-radius:10px;
+ margin:0;
+}
 #overrideBox label{font-size:11px}
 #overrideBox select{padding:9px}
 .page{animation:appear .25s ease}
-@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes appear{
+ from{opacity:.5;transform:translateY(5px)}
+ to{opacity:1;transform:none}
+}
 @media(max-width:900px){
  .layout{grid-template-columns:1fr}
- .sidebar{display:flex;flex-direction:row;overflow-x:auto;gap:5px;padding:9px}
+ .sidebar{
+  display:flex;
+  flex-direction:row;
+  overflow-x:auto;
+  gap:5px;
+  padding:9px;
+  background:#050c18;
+  border-bottom:1px solid #263b58;
+ }
  .side-brand{display:none}
  .nav{white-space:nowrap;width:auto;padding:11px 13px}
  main{padding:17px}
@@ -160,6 +425,7 @@ hr{border:0;border-top:1px solid var(--border);margin:23px 0}
 }
 </style>
 </head>
+
 <body>
 
 <section class="login-screen" id="loginScreen">
@@ -169,6 +435,7 @@ hr{border:0;border-top:1px solid var(--border);margin:23px 0}
   <div class="subbrand">MANAGEMENT SYSTEM</div>
   <h2>مدیریت بورس سکه مسروری</h2>
   <p class="muted">ورود امن به مرکز مدیریت سامانه</p>
+
   <form id="loginForm">
    <div class="field">
     <label>ایمیل مدیر</label>
@@ -186,15 +453,22 @@ hr{border:0;border-top:1px solid var(--border);margin:23px 0}
 
 <div class="app hidden" id="adminApp">
  <header class="topbar">
-  <div><b>MASROURI COIN</b><small>ADVANCED MANAGEMENT PANEL</small></div>
+  <div>
+   <b>MASROURI COIN</b>
+   <small>ADVANCED MANAGEMENT PANEL</small>
+  </div>
   <div class="top-actions">
    <span id="who"></span>
    <button class="btn btn-red" id="logoutBtn">خروج از پنل</button>
   </div>
  </header>
+
  <div class="layout">
   <aside class="sidebar">
-   <div class="side-brand"><strong>مرکز مدیریت</strong><span>MASROURI COIN</span></div>
+   <div class="side-brand">
+    <strong>مرکز مدیریت</strong>
+    <span>MASROURI COIN</span>
+   </div>
    <button class="nav active" data-page="dashboard">◈ داشبورد اصلی</button>
    <button class="nav" data-page="products">◈ مدیریت محصولات</button>
    <button class="nav" data-page="prices">◈ مدیریت قیمت‌ها</button>
@@ -237,16 +511,29 @@ hr{border:0;border-top:1px solid var(--border);margin:23px 0}
       <div class="field"><label>نام محصول</label><input id="pTitle" placeholder="نام محصول"></div>
       <div class="field"><label>دسته‌بندی</label>
        <select id="pCategory">
-        <option value="coin">سکه</option><option value="bar">شمش</option><option value="parsian">پارسیان</option><option value="other">سایر</option>
+        <option value="coin">سکه</option>
+        <option value="bar">شمش</option>
+        <option value="parsian">پارسیان</option>
+        <option value="other">سایر</option>
        </select>
       </div>
       <div class="field"><label>وزن (گرم)</label><input id="pWeight" type="number" step=".001" value="0"></div>
       <div class="field"><label>عیار</label><input id="pAssay" type="number" value="900"></div>
       <div class="field"><label>قیمت (تومان)</label><input id="pPrice" type="number" min="0"></div>
-      <div class="field"><label>روش قیمت‌گذاری</label><select id="pPriceMode"><option value="auto">خودکار</option><option value="manual">دستی</option></select></div>
+      <div class="field"><label>روش قیمت‌گذاری</label>
+       <select id="pPriceMode">
+        <option value="auto">خودکار</option>
+        <option value="manual">دستی</option>
+       </select>
+      </div>
       <div class="field"><label>ترتیب نمایش</label><input id="pOrder" type="number" value="0"></div>
       <div class="field"><label>تصویر محصول</label><input id="pImage" type="file" accept="image/jpeg,image/png,image/webp"></div>
-      <div class="field"><label>وضعیت محصول</label><select id="pActive"><option value="true">فعال</option><option value="false">مخفی</option></select></div>
+      <div class="field"><label>وضعیت محصول</label>
+       <select id="pActive">
+        <option value="true">فعال</option>
+        <option value="false">مخفی</option>
+       </select>
+      </div>
      </div>
      <div class="field"><label>توضیحات محصول</label><textarea id="pDescription" rows="3"></textarea></div>
      <div class="actions">
@@ -255,11 +542,16 @@ hr{border:0;border-top:1px solid var(--border);margin:23px 0}
      </div>
      <div class="notice" id="productNotice"></div>
     </div>
+
     <div class="panel">
      <h2>فهرست محصولات</h2>
      <div class="grid">
       <input id="productSearch" placeholder="جست‌وجوی نام یا شناسه...">
-      <select id="productFilter"><option value="all">همه محصولات</option><option value="true">فقط فعال</option><option value="false">فقط مخفی</option></select>
+      <select id="productFilter">
+       <option value="all">همه محصولات</option>
+       <option value="true">فقط فعال</option>
+       <option value="false">فقط مخفی</option>
+      </select>
      </div>
      <div id="productsList">در حال بارگذاری...</div>
     </div>
@@ -283,26 +575,47 @@ hr{border:0;border-top:1px solid var(--border);margin:23px 0}
       <div class="field"><label>نام نمایشی</label><input id="managerName"></div>
       <div class="field"><label>نقش مدیریتی</label>
        <select id="managerRole">
-        <option value="general_admin">مدیر کل</option><option value="product_manager">مدیر محصولات</option><option value="price_manager">مدیر قیمت‌ها</option><option value="support">پشتیبان</option><option value="observer">ناظر</option>
+        <option value="general_admin">مدیر کل</option>
+        <option value="product_manager">مدیر محصولات</option>
+        <option value="price_manager">مدیر قیمت‌ها</option>
+        <option value="support">پشتیبان</option>
+        <option value="observer">ناظر</option>
        </select>
       </div>
-      <div class="field"><label>وضعیت حساب</label><select id="managerActive"><option value="true">فعال</option><option value="false">غیرفعال</option></select></div>
+      <div class="field"><label>وضعیت حساب</label>
+       <select id="managerActive">
+        <option value="true">فعال</option>
+        <option value="false">غیرفعال</option>
+       </select>
+      </div>
      </div>
-     <div class="actions"><button class="btn" id="saveManagerBtn">ذخیره مدیر</button><button class="btn btn-gray" id="clearManagerBtn">پاک‌کردن فرم</button></div>
+     <div class="actions">
+      <button class="btn" id="saveManagerBtn">ذخیره مدیر</button>
+      <button class="btn btn-gray" id="clearManagerBtn">پاک‌کردن فرم</button>
+     </div>
      <div class="notice" id="managerNotice"></div>
-     <hr><div id="managerList">در حال بارگذاری...</div>
-     <hr><h2>مجوزهای اختصاصی مدیر انتخاب‌شده</h2><div id="overrideBox">ابتدا مدیر را انتخاب کن.</div>
+     <hr>
+     <div id="managerList">در حال بارگذاری...</div>
+     <hr>
+     <h2>مجوزهای اختصاصی مدیر انتخاب‌شده</h2>
+     <div id="overrideBox">ابتدا مدیر را انتخاب کن.</div>
     </div>
    </section>
 
    <section class="page hidden" id="page-activity">
-    <div class="panel"><h2>گزارش فعالیت مدیران</h2><div id="activityList">در حال بارگذاری...</div></div>
+    <div class="panel">
+     <h2>گزارش فعالیت مدیران</h2>
+     <div id="activityList">در حال بارگذاری...</div>
+    </div>
    </section>
 
    <section class="page hidden" id="page-verification">
     <div class="panel">
      <h2>جست‌وجوی استعلام محصول</h2>
-     <div class="grid"><input id="verifyId" dir="ltr" placeholder="MSR-000001"><button class="btn" id="verifyBtn">جست‌وجوی شناسه</button></div>
+     <div class="grid">
+      <input id="verifyId" dir="ltr" placeholder="MSR-000001">
+      <button class="btn" id="verifyBtn">جست‌وجوی شناسه</button>
+     </div>
      <div id="verifyResult"></div>
     </div>
    </section>
@@ -368,63 +681,103 @@ const permissionLabels = {
 function isOwner(){
  return currentUser?.id==="5ffefa68-289d-481a-9804-ecc09618ad1e";
 }
+
 function notice(id,message,type="info"){
- const el=$(id);if(!el)return;
- el.textContent=message;el.className="notice show "+type;
+ const el=$(id);
+ if(!el)return;
+ el.textContent=message;
+ el.className="notice show "+type;
 }
-function clearNotice(id){const el=$(id);if(el)el.className="notice"}
-function fa(value){return Number(value||0).toLocaleString("fa-IR")}
+
+function clearNotice(id){
+ const el=$(id);
+ if(el)el.className="notice";
+}
+
+function fa(value){
+ return Number(value||0).toLocaleString("fa-IR");
+}
+
 function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 async function hasPermission(key){
  if(isOwner())return true;
- const {data,error}=await db.rpc("has_admin_permission",{requested_permission:key});
- if(error){console.error(error);return false}
+ const {data,error}=await db.rpc("has_admin_permission",{
+  requested_permission:key
+ });
+ if(error){
+  console.error(error);
+  return false;
+ }
  return data===true;
 }
 
 async function logActivity(action,details=""){
  try{
   await db.from("admin_activity_log").insert({
-   user_id:currentUser.id,action,details
+   user_id:currentUser.id,
+   action,
+   details
   });
- }catch(e){console.warn("Activity log:",e)}
+ }catch(e){
+  console.warn("Activity log:",e);
+ }
 }
 
 async function loadProfile(){
  if(isOwner()){
-  return {display_name:"مالک سامانه",role_key:"general_admin",is_active:true};
+  return {
+   display_name:"مالک سامانه",
+   role_key:"general_admin",
+   is_active:true
+  };
  }
+
  const {data,error}=await db.from("admin_profiles")
   .select("user_id,display_name,role_key,is_active")
-  .eq("user_id",currentUser.id).maybeSingle();
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+
  if(error)throw error;
- if(!data||!data.is_active)throw new Error("حساب شما مجوز ورود به پنل را ندارد.");
+ if(!data||!data.is_active){
+  throw new Error("حساب شما مجوز ورود به پنل را ندارد.");
+ }
  return data;
 }
 
 async function enterPanel(){
  const profile=await loadProfile();
+
  $("loginScreen").classList.add("hidden");
  $("adminApp").classList.remove("hidden");
  $("who").textContent=profile.display_name||currentUser.email||"مدیر";
+
  await refreshAll();
  await applyNavigationPermissions();
 }
 
 async function applyNavigationPermissions(){
  const mapping={
-  dashboard:"dashboard.view",products:"products.view",prices:"prices.view",
-  managers:"users.view",activity:"activity.view",verification:"verification.view",
-  content:"content.edit",settings:"settings.manage"
+  dashboard:"dashboard.view",
+  products:"products.view",
+  prices:"prices.view",
+  managers:"users.view",
+  activity:"activity.view",
+  verification:"verification.view",
+  content:"content.edit",
+  settings:"settings.manage"
  };
+
  for(const [page,key] of Object.entries(mapping)){
   const allowed=await hasPermission(key);
   const button=document.querySelector('[data-page="'+page+'"]');
   if(button)button.classList.toggle("hidden",!allowed);
  }
+
  const active=document.querySelector(".nav.active");
  if(!active||active.classList.contains("hidden")){
   const first=document.querySelector(".nav:not(.hidden)");
@@ -434,21 +787,29 @@ async function applyNavigationPermissions(){
 
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const btn=$("loginBtn");btn.disabled=true;btn.textContent="در حال ورود...";
+
+ const btn=$("loginBtn");
+ btn.disabled=true;
+ btn.textContent="در حال ورود...";
  clearNotice("loginNotice");
+
  try{
   const {data,error}=await db.auth.signInWithPassword({
    email:$("email").value.trim(),
    password:$("password").value
   });
+
   if(error)throw error;
+
   currentUser=data.user;
   await enterPanel();
+
  }catch(err){
   notice("loginNotice",err.message||"ورود ناموفق بود.","error");
   await db.auth.signOut();
  }finally{
-  btn.disabled=false;btn.textContent="ورود به پنل مدیریت";
+  btn.disabled=false;
+  btn.textContent="ورود به پنل مدیریت";
  }
 });
 
@@ -460,8 +821,10 @@ $("logoutBtn").onclick=async()=>{
 document.querySelectorAll(".nav").forEach(button=>{
  button.addEventListener("click",()=>{
   if(button.classList.contains("hidden"))return;
+
   document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
   button.classList.add("active");
+
   document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
   $("page-"+button.dataset.page).classList.remove("hidden");
  });
@@ -469,258 +832,523 @@ document.querySelectorAll(".nav").forEach(button=>{
 
 async function refreshAll(){
  $("statConnection").textContent="متصل";
+
  await loadProducts();
  await loadManagers();
  await loadActivity();
  await loadPrices();
+
  $("statProducts").textContent=fa(products.length);
  $("statActive").textContent=fa(products.filter(p=>p.is_active).length);
  $("statManagers").textContent=fa(managers.length);
 }
 
 async function loadProducts(){
- const {data,error}=await db.from("coin_admin").select("*").order("display_order",{ascending:true});
+ const {data,error}=await db.from("coin_admin")
+  .select("*")
+  .order("display_order",{ascending:true});
+
  if(error)throw error;
+
  products=data||[];
  renderProducts();
 }
+
 function renderProducts(){
  const q=$("productSearch").value.trim().toLowerCase();
  const filter=$("productFilter").value;
+
  const list=products.filter(p=>{
   const match=(p.title+" "+p.id).toLowerCase().includes(q);
   const status=filter==="all"||(String(p.is_active)===filter);
   return match&&status;
  });
+
  $("productsList").innerHTML=list.length?
  '<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>نام</th><th>دسته</th><th>وزن</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>'+
  list.map(p=>`<tr>
- <td dir="ltr">${safe(p.id)}</td><td>${safe(p.title)}</td><td>${safe(p.category||"coin")}</td>
- <td>${fa(p.weight)} گرم</td><td>${fa(p.price)} تومان</td>
+ <td dir="ltr">${safe(p.id)}</td>
+ <td>${safe(p.title)}</td>
+ <td>${safe(p.category||"coin")}</td>
+ <td>${fa(p.weight)} گرم</td>
+ <td>${fa(p.price)} تومان</td>
  <td>${p.is_active?"فعال":"مخفی"}</td>
- <td><button class="btn btn-gray" data-edit="${safe(p.id)}">ویرایش</button>
+ <td>
+ <button class="btn btn-gray" data-edit="${safe(p.id)}">ویرایش</button>
  <button class="btn btn-gray" data-toggle="${safe(p.id)}">${p.is_active?"مخفی":"فعال"}</button>
- <button class="btn btn-red" data-delete="${safe(p.id)}">حذف</button></td></tr>`).join("")+
- '</tbody></table></div>':"<p class='muted'>محصولی یافت نشد.</p>";
- document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
- document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleProduct(b.dataset.toggle));
- document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete));
+ <button class="btn btn-red" data-delete="${safe(p.id)}">حذف</button>
+ </td>
+ </tr>`).join("")+
+ '</tbody></table></div>':
+ "<p class='muted'>محصولی یافت نشد.</p>";
+
+ document.querySelectorAll("[data-edit]").forEach(b=>{
+  b.onclick=()=>editProduct(b.dataset.edit);
+ });
+ document.querySelectorAll("[data-toggle]").forEach(b=>{
+  b.onclick=()=>toggleProduct(b.dataset.toggle);
+ });
+ document.querySelectorAll("[data-delete]").forEach(b=>{
+  b.onclick=()=>deleteProduct(b.dataset.delete);
+ });
 }
 
 function clearProductForm(){
- ["editOriginalId","pId","pTitle","pWeight","pPrice","pOrder","pDescription"].forEach(id=>$(id).value="");
- $("pCategory").value="coin";$("pAssay").value="900";$("pPriceMode").value="auto";
- $("pActive").value="true";$("pImage").value="";$("pId").disabled=false;
+ [
+  "editOriginalId","pId","pTitle","pWeight",
+  "pPrice","pOrder","pDescription"
+ ].forEach(id=>$(id).value="");
+
+ $("pCategory").value="coin";
+ $("pAssay").value="900";
+ $("pPriceMode").value="auto";
+ $("pActive").value="true";
+ $("pImage").value="";
+ $("pId").disabled=false;
 }
+
 $("clearProductBtn").onclick=clearProductForm;
 
 function editProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- $("editOriginalId").value=p.id;$("pId").value=p.id;$("pId").disabled=true;
- $("pTitle").value=p.title||"";$("pCategory").value=p.category||"coin";
- $("pWeight").value=p.weight??0;$("pAssay").value=p.assay??900;
- $("pPrice").value=p.price??"";$("pPriceMode").value=p.price_mode||"auto";
- $("pOrder").value=p.display_order??0;$("pDescription").value=p.description||"";
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ $("editOriginalId").value=p.id;
+ $("pId").value=p.id;
+ $("pId").disabled=true;
+ $("pTitle").value=p.title||"";
+ $("pCategory").value=p.category||"coin";
+ $("pWeight").value=p.weight??0;
+ $("pAssay").value=p.assay??900;
+ $("pPrice").value=p.price??"";
+ $("pPriceMode").value=p.price_mode||"auto";
+ $("pOrder").value=p.display_order??0;
+ $("pDescription").value=p.description||"";
  $("pActive").value=String(p.is_active);
+
  $("page-products").scrollIntoView({behavior:"smooth"});
 }
 
 async function uploadProductImage(file){
  if(!file)return null;
- if(file.size>5*1024*1024)throw new Error("حجم تصویر نباید بیشتر از ۵ مگابایت باشد.");
- if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("فرمت تصویر باید JPG، PNG یا WEBP باشد.");
+
+ if(file.size>5*1024*1024){
+  throw new Error("حجم تصویر نباید بیشتر از ۵ مگابایت باشد.");
+ }
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  throw new Error("فرمت تصویر باید JPG، PNG یا WEBP باشد.");
+ }
+
  const ext=file.name.split(".").pop().toLowerCase();
  const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;
- const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+
+ const {error}=await db.storage.from("product-images").upload(
+  path,file,
+  {upsert:false,contentType:file.type}
+ );
+
  if(error)throw error;
+
  const {data}=db.storage.from("product-images").getPublicUrl(path);
  return data.publicUrl;
 }
 
 $("saveProductBtn").onclick=async()=>{
- const btn=$("saveProductBtn");btn.disabled=true;
+ const btn=$("saveProductBtn");
+ btn.disabled=true;
+
  try{
   const original=$("editOriginalId").value;
-  if(!await hasPermission(original?"products.edit":"products.add"))throw new Error("اجازه انجام این عملیات را ندارید.");
-  const id=$("pId").value.trim(),title=$("pTitle").value.trim();
-  if(!id||!title)throw new Error("شناسه و نام محصول الزامی است.");
+
+  if(!await hasPermission(original?"products.edit":"products.add")){
+   throw new Error("اجازه انجام این عملیات را ندارید.");
+  }
+
+  const id=$("pId").value.trim();
+  const title=$("pTitle").value.trim();
+
+  if(!id||!title){
+   throw new Error("شناسه و نام محصول الزامی است.");
+  }
+
   const old=products.find(p=>p.id===id);
   let image=old?.image||null;
-  if($("pImage").files[0])image=await uploadProductImage($("pImage").files[0]);
+
+  if($("pImage").files[0]){
+   image=await uploadProductImage($("pImage").files[0]);
+  }
+
   const record={
-   id,title,category:$("pCategory").value,
+   id,
+   title,
+   category:$("pCategory").value,
    weight:Number($("pWeight").value||0),
    assay:Number($("pAssay").value||900),
    price:$("pPrice").value?Number($("pPrice").value):null,
    price_mode:$("pPriceMode").value,
    display_order:Number($("pOrder").value||0),
    description:$("pDescription").value.trim(),
-   image,is_active:$("pActive").value==="true",
+   image,
+   is_active:$("pActive").value==="true",
    updated_at:new Date().toISOString()
   };
+
   const {error}=await db.from("coin_admin").upsert(record);
   if(error)throw error;
+
   await logActivity(old?"ویرایش محصول":"افزودن محصول",id+" - "+title);
+
   notice("productNotice","محصول با موفقیت ذخیره شد.","success");
-  clearProductForm();await loadProducts();
+  clearProductForm();
+  await loadProducts();
+
   $("statProducts").textContent=fa(products.length);
   $("statActive").textContent=fa(products.filter(p=>p.is_active).length);
- }catch(e){notice("productNotice",e.message,"error")}
- finally{btn.disabled=false}
+
+ }catch(e){
+  notice("productNotice",e.message,"error");
+ }finally{
+  btn.disabled=false;
+ }
 };
 
 async function toggleProduct(id){
  try{
-  if(!await hasPermission("products.edit"))throw new Error("دسترسی ندارید.");
+  if(!await hasPermission("products.edit")){
+   throw new Error("دسترسی ندارید.");
+  }
+
   const p=products.find(x=>x.id===id);
-  const {error}=await db.from("coin_admin").update({is_active:!p.is_active}).eq("id",id);
+  if(!p)return;
+
+  const {error}=await db.from("coin_admin")
+   .update({is_active:!p.is_active})
+   .eq("id",id);
+
   if(error)throw error;
+
   await logActivity("تغییر وضعیت محصول",id);
   await loadProducts();
+
   $("statActive").textContent=fa(products.filter(x=>x.is_active).length);
- }catch(e){alert(e.message)}
+
+ }catch(e){
+  alert(e.message);
+ }
 }
+
 async function deleteProduct(id){
  if(!confirm("محصول حذف شود؟ این عملیات قابل بازگشت نیست."))return;
+
  try{
-  if(!await hasPermission("products.delete"))throw new Error("دسترسی حذف ندارید.");
+  if(!await hasPermission("products.delete")){
+   throw new Error("دسترسی حذف ندارید.");
+  }
+
   const {error}=await db.from("coin_admin").delete().eq("id",id);
   if(error)throw error;
+
   await logActivity("حذف محصول",id);
   await loadProducts();
+
   $("statProducts").textContent=fa(products.length);
   $("statActive").textContent=fa(products.filter(p=>p.is_active).length);
- }catch(e){alert(e.message)}
+
+ }catch(e){
+  alert(e.message);
+ }
 }
+
 $("productSearch").oninput=renderProducts;
 $("productFilter").onchange=renderProducts;
 
 async function loadPrices(){
- const {data,error}=await db.from("market_prices").select("*").order("title");
- if(error){$("pricesList").textContent=error.message;return}
- $("pricesList").innerHTML='<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان</th><th>قیمت فعلی</th><th>قیمت جدید</th></tr></thead><tbody>'+
- (data||[]).map(p=>`<tr><td dir="ltr">${safe(p.id)}</td><td>${safe(p.title)}</td><td>${fa(p.price)} تومان</td><td><input type="number" min="0" id="price-${safe(p.id)}" value="${Number(p.price)||0}"><button class="btn" data-price="${safe(p.id)}">ذخیره</button></td></tr>`).join("")+
+ const {data,error}=await db.from("market_prices")
+  .select("*")
+  .order("title");
+
+ if(error){
+  $("pricesList").textContent=error.message;
+  return;
+ }
+
+ $("pricesList").innerHTML=
+ '<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان</th><th>قیمت فعلی</th><th>قیمت جدید</th></tr></thead><tbody>'+
+ (data||[]).map(p=>`<tr>
+ <td dir="ltr">${safe(p.id)}</td>
+ <td>${safe(p.title)}</td>
+ <td>${fa(p.price)} تومان</td>
+ <td>
+ <input type="number" min="0" id="price-${safe(p.id)}" value="${Number(p.price)||0}">
+ <button class="btn" data-price="${safe(p.id)}">ذخیره</button>
+ </td>
+ </tr>`).join("")+
  '</tbody></table></div>';
- document.querySelectorAll("[data-price]").forEach(b=>b.onclick=()=>savePrice(b.dataset.price));
+
+ document.querySelectorAll("[data-price]").forEach(b=>{
+  b.onclick=()=>savePrice(b.dataset.price);
+ });
 }
+
 async function savePrice(id){
  try{
-  if(!await hasPermission("prices.edit"))throw new Error("دسترسی ویرایش قیمت ندارید.");
+  if(!await hasPermission("prices.edit")){
+   throw new Error("دسترسی ویرایش قیمت ندارید.");
+  }
+
   const price=Number($("price-"+id).value);
-  if(!Number.isFinite(price)||price<0)throw new Error("قیمت نامعتبر است.");
-  const {error}=await db.from("market_prices").update({price,updated_at:new Date().toISOString()}).eq("id",id);
+
+  if(!Number.isFinite(price)||price<0){
+   throw new Error("قیمت نامعتبر است.");
+  }
+
+  const {error}=await db.from("market_prices")
+   .update({
+    price,
+    updated_at:new Date().toISOString()
+   })
+   .eq("id",id);
+
   if(error)throw error;
+
   await logActivity("تغییر قیمت",id+" = "+price);
-  notice("pricesNotice","قیمت ذخیره شد.","success");await loadPrices();
- }catch(e){notice("pricesNotice",e.message,"error")}
+  notice("pricesNotice","قیمت ذخیره شد.","success");
+  await loadPrices();
+
+ }catch(e){
+  notice("pricesNotice",e.message,"error");
+ }
 }
 
 async function loadManagers(){
- const {data,error}=await db.from("admin_profiles").select("user_id,display_name,role_key,is_active,created_at").order("created_at");
- if(error){$("managerList").textContent=error.message;return}
- managers=data||[];renderManagers();
+ const {data,error}=await db.from("admin_profiles")
+  .select("user_id,display_name,role_key,is_active,created_at")
+  .order("created_at");
+
+ if(error){
+  $("managerList").textContent=error.message;
+  return;
+ }
+
+ managers=data||[];
+ renderManagers();
  $("statManagers").textContent=fa(managers.length);
 }
+
 function renderManagers(){
  $("managerList").innerHTML=managers.length?
  '<div class="table-wrap"><table><thead><tr><th>شناسه کاربر</th><th>نام</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>'+
- managers.map(m=>`<tr><td dir="ltr">${safe(m.user_id)}</td><td>${safe(m.display_name||"—")}</td><td>${safe(roleNames[m.role_key]||m.role_key)}</td><td>${m.is_active?"فعال":"غیرفعال"}</td><td><button class="btn btn-gray" data-manager="${safe(m.user_id)}">انتخاب</button></td></tr>`).join("")+
- '</tbody></table></div>':"<p class='muted'>مدیری ثبت نشده است.</p>";
- document.querySelectorAll("[data-manager]").forEach(b=>b.onclick=()=>selectManager(b.dataset.manager));
+ managers.map(m=>`<tr>
+ <td dir="ltr">${safe(m.user_id)}</td>
+ <td>${safe(m.display_name||"—")}</td>
+ <td>${safe(roleNames[m.role_key]||m.role_key)}</td>
+ <td>${m.is_active?"فعال":"غیرفعال"}</td>
+ <td><button class="btn btn-gray" data-manager="${safe(m.user_id)}">انتخاب</button></td>
+ </tr>`).join("")+
+ '</tbody></table></div>':
+ "<p class='muted'>مدیری ثبت نشده است.</p>";
+
+ document.querySelectorAll("[data-manager]").forEach(b=>{
+  b.onclick=()=>selectManager(b.dataset.manager);
+ });
 }
+
 async function selectManager(uid){
  selectedManager=uid;
- const m=managers.find(x=>x.user_id===uid);if(!m)return;
- $("managerUid").value=m.user_id;$("managerName").value=m.display_name||"";
- $("managerRole").value=m.role_key;$("managerActive").value=String(m.is_active);
+
+ const m=managers.find(x=>x.user_id===uid);
+ if(!m)return;
+
+ $("managerUid").value=m.user_id;
+ $("managerName").value=m.display_name||"";
+ $("managerRole").value=m.role_key;
+ $("managerActive").value=String(m.is_active);
+
  await loadOverrides(uid);
 }
+
 $("saveManagerBtn").onclick=async()=>{
  try{
-  if(!isOwner()&&!await hasPermission("users.manage"))throw new Error("فقط مدیر دارای مجوز می‌تواند مدیر اضافه کند.");
+  if(!isOwner()&&!await hasPermission("users.manage")){
+   throw new Error("فقط مدیر دارای مجوز می‌تواند مدیر اضافه کند.");
+  }
+
   const uid=$("managerUid").value.trim();
-  if(!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(uid))throw new Error("شناسه کاربر معتبر نیست.");
-  if(uid===currentUser.id&&!isOwner())throw new Error("امکان تغییر حساب خودتان وجود ندارد.");
+
+  if(!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(uid)){
+   throw new Error("شناسه کاربر معتبر نیست.");
+  }
+
+  if(uid===currentUser.id&&!isOwner()){
+   throw new Error("امکان تغییر حساب خودتان وجود ندارد.");
+  }
+
   const profile={
-   user_id:uid,display_name:$("managerName").value.trim(),
-   role_key:$("managerRole").value,is_active:$("managerActive").value==="true"
+   user_id:uid,
+   display_name:$("managerName").value.trim(),
+   role_key:$("managerRole").value,
+   is_active:$("managerActive").value==="true"
   };
-  const {error:adminError}=await db.from("admin_users").upsert({user_id:uid});
+
+  const {error:adminError}=await db.from("admin_users")
+   .upsert({user_id:uid});
+
   if(adminError)throw adminError;
+
   const {error}=await db.from("admin_profiles").upsert(profile);
   if(error)throw error;
+
   await logActivity("ذخیره مدیر",uid);
   notice("managerNotice","اطلاعات مدیر ذخیره شد.","success");
   await loadManagers();
- }catch(e){notice("managerNotice",e.message,"error")}
+
+ }catch(e){
+  notice("managerNotice",e.message,"error");
+ }
 };
+
 $("clearManagerBtn").onclick=()=>{
  ["managerUid","managerName"].forEach(id=>$(id).value="");
- $("managerRole").value="general_admin";$("managerActive").value="true";
- selectedManager=null;$("overrideBox").textContent="ابتدا مدیر را انتخاب کن.";
+ $("managerRole").value="general_admin";
+ $("managerActive").value="true";
+ selectedManager=null;
+ $("overrideBox").textContent="ابتدا مدیر را انتخاب کن.";
 };
+
 async function loadOverrides(uid){
- const {data,error}=await db.from("admin_permission_overrides").select("permission_key,allowed").eq("user_id",uid);
- if(error){$("overrideBox").textContent=error.message;return}
- const existing=Object.fromEntries((data||[]).map(x=>[x.permission_key,x.allowed]));
- $("overrideBox").innerHTML=Object.entries(permissionLabels).map(([key,label])=>
- `<div class="field"><label>${safe(label)}</label><select data-override="${key}">
- <option value="inherit">مطابق نقش</option><option value="true" ${existing[key]===true?"selected":""}>اجازه دارد</option>
- <option value="false" ${existing[key]===false?"selected":""}>اجازه ندارد</option></select></div>`
- ).join("")+'<button class="btn" id="saveOverridesBtn">ذخیره دسترسی‌ها</button>';
+ const {data,error}=await db.from("admin_permission_overrides")
+  .select("permission_key,allowed")
+  .eq("user_id",uid);
+
+ if(error){
+  $("overrideBox").textContent=error.message;
+  return;
+ }
+
+ const existing=Object.fromEntries(
+  (data||[]).map(x=>[x.permission_key,x.allowed])
+ );
+
+ $("overrideBox").innerHTML=
+ Object.entries(permissionLabels).map(([key,label])=>
+ `<div class="field">
+ <label>${safe(label)}</label>
+ <select data-override="${key}">
+ <option value="inherit">مطابق نقش</option>
+ <option value="true" ${existing[key]===true?"selected":""}>اجازه دارد</option>
+ <option value="false" ${existing[key]===false?"selected":""}>اجازه ندارد</option>
+ </select>
+ </div>`
+ ).join("")+
+ '<button class="btn" id="saveOverridesBtn">ذخیره دسترسی‌ها</button>';
+
  $("saveOverridesBtn").onclick=()=>saveOverrides(uid);
 }
+
 async function saveOverrides(uid){
  try{
-  if(!isOwner()&&!await hasPermission("users.manage"))throw new Error("دسترسی ندارید.");
+  if(!isOwner()&&!await hasPermission("users.manage")){
+   throw new Error("دسترسی ندارید.");
+  }
+
   for(const el of document.querySelectorAll("[data-override]")){
-   const key=el.dataset.override,val=el.value;
+   const key=el.dataset.override;
+   const val=el.value;
+
    if(val==="inherit"){
-    const {error}=await db.from("admin_permission_overrides").delete().eq("user_id",uid).eq("permission_key",key);
+    const {error}=await db.from("admin_permission_overrides")
+     .delete()
+     .eq("user_id",uid)
+     .eq("permission_key",key);
+
     if(error)throw error;
+
    }else{
-    const {error}=await db.from("admin_permission_overrides").upsert({
-     user_id:uid,permission_key:key,allowed:val==="true"
-    },{onConflict:"user_id,permission_key"});
+    const {error}=await db.from("admin_permission_overrides")
+     .upsert({
+      user_id:uid,
+      permission_key:key,
+      allowed:val==="true"
+     },{onConflict:"user_id,permission_key"});
+
     if(error)throw error;
    }
   }
+
   await logActivity("تغییر دسترسی مدیر",uid);
   notice("managerNotice","دسترسی‌ها ذخیره شدند.","success");
- }catch(e){notice("managerNotice",e.message,"error")}
+
+ }catch(e){
+  notice("managerNotice",e.message,"error");
+ }
 }
 
 async function loadActivity(){
- const {data,error}=await db.from("admin_activity_log").select("*").order("created_at",{ascending:false}).limit(100);
- if(error){$("activityList").textContent=error.message;return}
+ const {data,error}=await db.from("admin_activity_log")
+  .select("*")
+  .order("created_at",{ascending:false})
+  .limit(100);
+
+ if(error){
+  $("activityList").textContent=error.message;
+  return;
+ }
+
  $("activityList").innerHTML=(data||[]).length?
  '<div class="table-wrap"><table><thead><tr><th>زمان</th><th>کاربر</th><th>عملیات</th><th>جزئیات</th></tr></thead><tbody>'+
- data.map(x=>`<tr><td>${x.created_at?new Date(x.created_at).toLocaleString("fa-IR"):"—"}</td><td dir="ltr">${safe(x.user_id)}</td><td>${safe(x.action)}</td><td>${safe(x.details)}</td></tr>`).join("")+
- '</tbody></table></div>':"<p class='muted'>گزارشی وجود ندارد.</p>";
+ data.map(x=>`<tr>
+ <td>${x.created_at?new Date(x.created_at).toLocaleString("fa-IR"):"—"}</td>
+ <td dir="ltr">${safe(x.user_id)}</td>
+ <td>${safe(x.action)}</td>
+ <td>${safe(x.details)}</td>
+ </tr>`).join("")+
+ '</tbody></table></div>':
+ "<p class='muted'>گزارشی وجود ندارد.</p>";
 }
 
 $("verifyBtn").onclick=async()=>{
  const id=$("verifyId").value.trim();
  const p=products.find(x=>x.id===id);
+
  $("verifyResult").innerHTML=p?
- `<div class="panel"><b>${safe(p.title)}</b><p>شناسه: ${safe(p.id)}</p><p>وزن: ${fa(p.weight)} گرم</p><p>عیار: ${fa(p.assay)}</p><p>وضعیت: ${p.is_active?"فعال":"غیرفعال"}</p></div>`:
+ `<div class="panel">
+ <b>${safe(p.title)}</b>
+ <p>شناسه: ${safe(p.id)}</p>
+ <p>وزن: ${fa(p.weight)} گرم</p>
+ <p>عیار: ${fa(p.assay)}</p>
+ <p>وضعیت: ${p.is_active?"فعال":"غیرفعال"}</p>
+ </div>`:
  "<p class='muted'>محصولی با این شناسه پیدا نشد.</p>";
 };
 
 $("saveAnnouncementBtn").onclick=()=>{
- notice("contentNotice","برای ذخیره دائمی پیام، جدول محتوای سایت و سیاست‌های دسترسی باید در Supabase ساخته شوند.","info");
+ notice(
+  "contentNotice",
+  "برای ذخیره دائمی پیام، جدول محتوای سایت و سیاست‌های دسترسی باید در Supabase ساخته شوند.",
+  "info"
+ );
 };
 
 async function boot(){
  const {data:{session}}=await db.auth.getSession();
  if(!session)return;
+
  currentUser=session.user;
- try{await enterPanel()}
- catch(e){alert(e.message);await db.auth.signOut();location.reload()}
+
+ try{
+  await enterPanel();
+ }catch(e){
+  alert(e.message);
+  await db.auth.signOut();
+  location.reload();
+ }
 }
+
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT")location.reload();
 });
+
 boot();
 </script>
 </body>
