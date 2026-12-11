@@ -585,13 +585,14 @@ footer a{color:var(--goldlight)}
 
 const SITE_URL="https://masrouri-verify.github.io/masrouri-verify/";
 
-const coins=[
- {id:"MSR-000006",name:"ربع سکه عادی",weight:"۲٫۰۳۳",type:"عادی",image:"rob-adi-MSR-000006.jpg"},
- {id:"MSR-000005",name:"نیم سکه عادی",weight:"۴٫۰۶۶",type:"عادی",image:"nim-adi-MSR-000005.jpg"},
- {id:"MSR-000004",name:"تمام سکه عادی",weight:"۸٫۱۳۳",type:"عادی",image:"tamam-adi-MSR-000004.jpg"},
- {id:"MSR-000003",name:"ربع سکه بانکی",weight:"۲٫۰۳۳",type:"بانکی",image:"rob-banki-MSR-000003.jpg"},
- {id:"MSR-000002",name:"نیم سکه بانکی",weight:"۴٫۰۶۶",type:"بانکی",image:"nim-banki-MSR-000002.jpg"},
- {id:"MSR-000001",name:"تمام سکه بانکی",weight:"۸٫۱۳۳",type:"بانکی",image:"tamam-banki-MSR-000001.jpg"}
+/* آرایه محصولات قابل به‌روزرسانی توسط catalog-sync.js */
+let coins=[
+ {id:"MSR-000006",name:"ربع سکه عادی",weight:"۲٫۰۳۳",assay:900,type:"عادی",category:"coin",image:"rob-adi-MSR-000006.jpg"},
+ {id:"MSR-000005",name:"نیم سکه عادی",weight:"۴٫۰۶۶",assay:900,type:"عادی",category:"coin",image:"nim-adi-MSR-000005.jpg"},
+ {id:"MSR-000004",name:"تمام سکه عادی",weight:"۸٫۱۳۳",assay:900,type:"عادی",category:"coin",image:"tamam-adi-MSR-000004.jpg"},
+ {id:"MSR-000003",name:"ربع سکه بانکی",weight:"۲٫۰۳۳",assay:900,type:"بانکی",category:"coin",image:"rob-banki-MSR-000003.jpg"},
+ {id:"MSR-000002",name:"نیم سکه بانکی",weight:"۴٫۰۶۶",assay:900,type:"بانکی",category:"coin",image:"nim-banki-MSR-000002.jpg"},
+ {id:"MSR-000001",name:"تمام سکه بانکی",weight:"۸٫۱۳۳",assay:900,type:"بانکی",category:"coin",image:"tamam-banki-MSR-000001.jpg"}
 ];
 
 const $=id=>document.getElementById(id);
@@ -604,7 +605,7 @@ const fa=n=>new Intl.NumberFormat("fa-IR").format(Math.round(n));
 const money=n=>fa(n)+" تومان";
 const normalize=s=>String(s||"").trim().toUpperCase();
 const findCoin=id=>coins.find(c=>c.id===normalize(id));
-const imageURL=c=>new URL(c.image,SITE_URL).href;
+const imageURL=c=>new URL(c.image||"",SITE_URL).href;
 const coinURL=c=>SITE_URL+"?code="+encodeURIComponent(c.id);
 const qrURL=c=>"https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data="+encodeURIComponent(coinURL(c));
 
@@ -628,11 +629,13 @@ function renderCoins(list=coins){
  $("coinGrid").innerHTML=list.length?list.map(c=>{
   const p=window.MasrouriPrices?.getPrice(c);
   const status=getLocalStatus(c);
+  const photo=c.image?
+   `<img src="${imageURL(c)}" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:
+   "";
   return `<article class="card">
    <div class="card-top">
     <div class="coin-photo">
-     <img src="${imageURL(c)}" alt="${c.name}" loading="lazy"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+     ${photo}
      <div class="coin-fallback">سکه</div>
     </div>
     <div class="card-info">
@@ -640,8 +643,8 @@ function renderCoins(list=coins){
      <span class="serial">${c.id}</span>
      <div class="spec">
       وزن: ${c.weight} گرم<br>
-      عیار: ۹۰۰<br>
-      نوع: ${c.type}<br>
+      عیار: ${fa(c.assay||900)}<br>
+      نوع: ${c.type||c.category||"محصول"}<br>
       ${status}
      </div>
      <div class="coin-price" data-price-for="${c.id}">
@@ -664,9 +667,10 @@ function renderCoins(list=coins){
     </label>
    </div>
   </article>`;
- }).join(""):'<div class="empty">سکه‌ای پیدا نشد.</div>';
+ }).join(""):'<div class="empty">محصولی برای نمایش وجود ندارد.</div>';
 
- $("resultsCount").textContent=fa(list.length)+" سکه";
+ $("resultsCount").textContent=fa(list.length)+" محصول";
+ $("coinMetric").textContent=fa(coins.length);
 }
 
 function applyFilters(){
@@ -694,15 +698,16 @@ function showCoin(id,updateURL=false){
 
  const p=window.MasrouriPrices?.getPrice(c);
  $("detailTitle").textContent=c.name;
- $("detailPhoto").innerHTML=
-  `<img class="detail-photo" src="${imageURL(c)}" alt="${c.name}" onerror="this.style.display='none'">`;
+ $("detailPhoto").innerHTML=c.image?
+  `<img class="detail-photo" src="${imageURL(c)}" alt="${c.name}" onerror="this.style.display='none'">`:
+  "";
 
  $("detailGrid").innerHTML=`
-  <div class="detail-item"><small>نام سکه</small><strong>${c.name}</strong></div>
+  <div class="detail-item"><small>نام محصول</small><strong>${c.name}</strong></div>
   <div class="detail-item"><small>شناسه اختصاصی</small><strong>${c.id}</strong></div>
   <div class="detail-item"><small>وزن</small><strong>${c.weight} گرم</strong></div>
-  <div class="detail-item"><small>عیار</small><strong>۹۰۰</strong></div>
-  <div class="detail-item"><small>نوع</small><strong>${c.type}</strong></div>
+  <div class="detail-item"><small>عیار</small><strong>${fa(c.assay||900)}</strong></div>
+  <div class="detail-item"><small>نوع</small><strong>${c.type||c.category||"محصول"}</strong></div>
   <div class="detail-item"><small>قیمت مرجع</small><strong>${p?money(p.price):"در دسترس نیست"}</strong></div>
   <div class="detail-item"><small>وضعیت نمایشی</small><strong>${getLocalStatus(c)}</strong></div>`;
 
@@ -740,7 +745,7 @@ function toggleCompare(id,checked){
 
  if(selectedCompare.length>4){
   selectedCompare=selectedCompare.slice(0,4);
-  toast("حداکثر ۴ سکه را مقایسه کن.");
+  toast("حداکثر ۴ محصول را مقایسه کن.");
  }
 
  write("masrouri-compare",selectedCompare);
@@ -752,7 +757,7 @@ function renderCompare(){
  const chosen=coins.filter(c=>selectedCompare.includes(c.id));
 
  if(!chosen.length){
-  $("compareResult").textContent="هنوز سکه‌ای برای مقایسه انتخاب نشده است.";
+  $("compareResult").textContent="هنوز محصولی برای مقایسه انتخاب نشده است.";
   return;
  }
 
@@ -764,8 +769,8 @@ function renderCompare(){
    <tbody>
     <tr><td>شناسه</td>${chosen.map(c=>`<td>${c.id}</td>`).join("")}</tr>
     <tr><td>وزن</td>${chosen.map(c=>`<td>${c.weight} گرم</td>`).join("")}</tr>
-    <tr><td>عیار</td>${chosen.map(()=>"<td>۹۰۰</td>").join("")}</tr>
-    <tr><td>نوع</td>${chosen.map(c=>`<td>${c.type}</td>`).join("")}</tr>
+    <tr><td>عیار</td>${chosen.map(c=>`<td>${fa(c.assay||900)}</td>`).join("")}</tr>
+    <tr><td>نوع</td>${chosen.map(c=>`<td>${c.type||c.category||"محصول"}</td>`).join("")}</tr>
     <tr><td>قیمت</td>${chosen.map(c=>{
      const p=window.MasrouriPrices?.getPrice(c);
      return `<td>${p?money(p.price):"ناموجود"}</td>`;
@@ -890,7 +895,6 @@ function drawChart(){
  const gridColor=getComputedStyle(document.body).getPropertyValue("--line");
  const textColor=getComputedStyle(document.body).getPropertyValue("--muted");
 
- /* خطوط راهنمای افقی */
  ctx.lineWidth=1;
  ctx.strokeStyle=gridColor;
  ctx.fillStyle=textColor;
@@ -907,7 +911,6 @@ function drawChart(){
   ctx.fillText(fa(val),w-5,yy+4);
  }
 
- /* سطح زیر نمودار */
  const gradient=ctx.createLinearGradient(0,pad.top,0,h-pad.bottom);
  gradient.addColorStop(0,"rgba(213,166,75,.28)");
  gradient.addColorStop(1,"rgba(213,166,75,.015)");
@@ -923,7 +926,6 @@ function drawChart(){
  ctx.fillStyle=gradient;
  ctx.fill();
 
- /* خط اصلی */
  ctx.beginPath();
  data.forEach((d,i)=>{
   if(i===0)ctx.moveTo(x(i),y(Number(d.p)));
@@ -935,7 +937,6 @@ function drawChart(){
  ctx.lineCap="round";
  ctx.stroke();
 
- /* نقاط داده */
  data.forEach((d,i)=>{
   const px=x(i),py=y(Number(d.p));
   chartPoints.push({x:px,y:py,data:d,index:i});
@@ -951,7 +952,6 @@ function drawChart(){
   }
  });
 
- /* نشان آخرین قیمت */
  const lastX=x(data.length-1);
  const lastY=y(last);
  ctx.beginPath();
@@ -1075,8 +1075,10 @@ setInterval(updateDashboard,15000);
 setTimeout(updateDashboard,1200);
 </script>
 
+<!-- اتصال Supabase و سیستم همگام‌سازی کاتالوگ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="prices-fixed.js?v=20261211-3"></script>
-<script src="catalog-sync.js?v=2"></script>
+<script src="prices-fixed.js?v=20261211-4"></script>
+<script src="catalog-sync.js?v=20261211-4"></script>
+
 </body>
 </html>
