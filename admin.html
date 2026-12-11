@@ -796,3 +796,68 @@ $("statusFilter").onchange=renderProducts;
 
 </body>
 </html>
+
+header.top {
+  position: relative;
+  min-height: 125px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 8px 0 25px;
+  padding: 18px 55px;
+}
+
+header.top > div {
+  width: 100%;
+  text-align: center;
+}
+
+header.top h1 {
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  background: linear-gradient(110deg, #c99a43, #ffe5a5, #d6aa55);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(224,182,95,.15));
+  margin-bottom: 10px;
+}
+
+header.top small {
+  display: inline-block;
+  color: #a9bad0;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+header.top > div::after {
+  content: "";
+  display: block;
+  width: 85px;
+  height: 2px;
+  margin: 15px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent, #e0b65f, transparent);
+}
+
+header.top #logoutBtn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media(max-width:650px) {
+  header.top {
+    min-height: 115px;
+    padding: 15px 5px;
+  }
+  header.top #logoutBtn {
+    top: auto;
+    bottom: -5px;
+    left: 0;
+    transform: none;
+  }
+}
