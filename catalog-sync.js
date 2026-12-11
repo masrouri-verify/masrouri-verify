@@ -1,4 +1,3 @@
-
 "use strict";
 
 (async function MasrouriCatalogSync() {
@@ -10,7 +9,7 @@
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 
   const number = value => new Intl.NumberFormat("fa-IR").format(Number(value) || 0);
@@ -28,6 +27,7 @@
   const originalCoins = [...coins];
   const originalById = new Map(originalCoins.map(c => [c.id, c]));
   const originalGetPrice = window.MasrouriPrices?.getPrice?.bind(window.MasrouriPrices);
+  const originalGetGold = window.MasrouriPrices?.getGold?.bind(window.MasrouriPrices);
 
   let loaded = false;
   let refreshTimer = null;
@@ -37,20 +37,32 @@
     const category = row.category || "coin";
     const title = row.title || old?.name || row.id;
 
+    let type = categories[category] || "سایر محصولات";
+
+    if (category === "coin") {
+      if (row.id === "MSR-000001" || row.id === "MSR-000002" || row.id === "MSR-000003") {
+        type = "بانکی";
+      } else if (row.id === "MSR-000004" || row.id === "MSR-000005" || row.id === "MSR-000006") {
+        type = "عادی";
+      } else {
+        type = old?.type || "سکه";
+      }
+    }
+
     return {
       ...old,
       id: row.id,
       name: title,
       title,
       category,
-      type: category === "coin"
-        ? (old?.type || "سکه")
-        : (categories[category] || "سایر محصولات"),
+      type,
       weight: Number(row.weight) || 0,
       assay: Number(row.assay ?? old?.assay ?? 900),
-      image: row.image || old?.image || "",
-      description: row.description || "",
+      image: row.image ?? "",
+      description: row.description ?? "",
       price: row.price == null ? null : Number(row.price),
+      wage_percent: Number(row.wage_percent) || 0,
+      profit_percent: Number(row.profit_percent) || 0,
       price_mode: row.price_mode || "auto",
       is_active: row.is_active !== false,
       display_order: Number(row.display_order) || 0
@@ -58,19 +70,42 @@
   }
 
   function getPrice(product) {
-    if (product.price_mode === "manual" && product.price > 0) {
+    if (!product) return null;
+
+    if (product.price_mode === "manual") {
+      const manual = Number(product.price);
+      if (!Number.isFinite(manual) || manual <= 0) return null;
+
       return {
-        price: product.price,
+        price: manual,
         stale: false,
         basis: "قیمت ثبت‌شده توسط مدیریت"
       };
     }
 
     if (product.category === "coin" && originalGetPrice) {
-      return originalGetPrice(product);
+      const result = originalGetPrice(product);
+      if (result && Number(result.price) > 0) return result;
     }
 
-    return null;
+    const gold = Number(originalGetGold?.() || 0);
+    const weight = Number(product.weight) || 0;
+    const assay = Number(product.assay) || 0;
+
+    if (!gold || weight <= 0 || assay <= 0) return null;
+
+    const wage = Number(product.wage_percent) || 0;
+    const profit = Number(product.profit_percent) || 0;
+
+    return {
+      price: Math.round(
+        weight * gold * (assay / 750) *
+        (1 + wage / 100) *
+        (1 + profit / 100)
+      ),
+      stale: false,
+      basis: "محاسبه بر اساس نرخ طلای ۱۸ عیار"
+    };
   }
 
   if (window.MasrouriPrices) {
@@ -83,7 +118,7 @@
 
     if (!list.length) {
       grid.innerHTML = '<div class="empty">محصول فعالی برای نمایش وجود ندارد.</div>';
-      $("resultsCount").textContent = "۰ محصول";
+      if ($("resultsCount")) $("resultsCount").textContent = "۰ محصول";
       return;
     }
 
@@ -119,7 +154,7 @@
                 ${weight > 0 ? `وزن: ${weightText(weight)} گرم` : "وزن: ثبت نشده"}
                 <br>عیار: ${number(product.assay)}
                 <br>نوع: ${escapeHTML(product.type)}
-                <br>${escapeHTML(getLocalStatus(product))}
+                <br>${escapeHTML(typeof getLocalStatus === "function" ? getLocalStatus(product) : "")}
               </div>
               ${product.description
                 ? `<div class="spec">${escapeHTML(product.description)}</div>`
@@ -150,8 +185,8 @@
         </article>`;
     }).join("");
 
-    $("resultsCount").textContent = number(list.length) + " محصول";
-    $("coinMetric").textContent = number(coins.length);
+    if ($("resultsCount")) $("resultsCount").textContent = number(list.length) + " محصول";
+    if ($("coinMetric")) $("coinMetric").textContent = number(coins.length);
   }
 
   function applyProductFilters() {
@@ -187,46 +222,55 @@
   }
 
   function showProduct(id, updateURL = false) {
-    const product = findCoin(id);
+    const product = typeof findCoin === "function"
+      ? findCoin(id)
+      : coins.find(p => p.id === id);
 
     if (!product) {
-      $("lookupMessage").textContent = "شناسه محصول پیدا نشد.";
+      if ($("lookupMessage")) $("lookupMessage").textContent = "شناسه محصول پیدا نشد.";
       return;
     }
 
     const price = getPrice(product);
     const weight = Number(product.weight) || 0;
 
-    $("detailTitle").textContent = product.name;
-    $("detailPhoto").innerHTML = product.image
-      ? `<img class="detail-photo" src="${escapeHTML(product.image)}"
-          alt="${escapeHTML(product.name)}"
-          onerror="this.style.display='none'">`
-      : "";
+    if ($("detailTitle")) $("detailTitle").textContent = product.name;
 
-    $("detailGrid").innerHTML = `
-      <div class="detail-item"><small>نام محصول</small><strong>${escapeHTML(product.name)}</strong></div>
-      <div class="detail-item"><small>شناسه</small><strong>${escapeHTML(product.id)}</strong></div>
-      <div class="detail-item"><small>وزن</small><strong>${weight > 0 ? weightText(weight) + " گرم" : "ثبت نشده"}</strong></div>
-      <div class="detail-item"><small>عیار</small><strong>${number(product.assay)}</strong></div>
-      <div class="detail-item"><small>دسته‌بندی</small><strong>${escapeHTML(product.type)}</strong></div>
-      <div class="detail-item"><small>قیمت</small><strong>${price ? number(price.price) + " تومان" : "در دسترس نیست"}</strong></div>
-      <div class="detail-item"><small>وضعیت</small><strong>فعال در سامانه</strong></div>
-    `;
+    if ($("detailPhoto")) {
+      $("detailPhoto").innerHTML = product.image
+        ? `<img class="detail-photo" src="${escapeHTML(product.image)}"
+            alt="${escapeHTML(product.name)}"
+            onerror="this.style.display='none'">`
+        : "";
+    }
 
-    $("detail").classList.add("visible");
-    $("serialInput").value = product.id;
-    $("lookupMessage").textContent = "شناسنامه " + product.name + " نمایش داده شد.";
+    if ($("detailGrid")) {
+      $("detailGrid").innerHTML = `
+        <div class="detail-item"><small>نام محصول</small><strong>${escapeHTML(product.name)}</strong></div>
+        <div class="detail-item"><small>شناسه</small><strong>${escapeHTML(product.id)}</strong></div>
+        <div class="detail-item"><small>وزن</small><strong>${weight > 0 ? weightText(weight) + " گرم" : "ثبت نشده"}</strong></div>
+        <div class="detail-item"><small>عیار</small><strong>${number(product.assay)}</strong></div>
+        <div class="detail-item"><small>دسته‌بندی</small><strong>${escapeHTML(product.type)}</strong></div>
+        <div class="detail-item"><small>قیمت</small><strong>${price ? number(price.price) + " تومان" : "در دسترس نیست"}</strong></div>
+        <div class="detail-item"><small>وضعیت</small><strong>فعال در سامانه</strong></div>
+      `;
+    }
+
+    $("detail")?.classList.add("visible");
+    if ($("serialInput")) $("serialInput").value = product.id;
+    if ($("lookupMessage")) $("lookupMessage").textContent = "شناسنامه " + product.name + " نمایش داده شد.";
 
     if (updateURL) {
       history.pushState({ productId: product.id }, "", "?code=" + encodeURIComponent(product.id));
     }
 
-    $("detailArea").scrollIntoView({ behavior: "smooth" });
+    $("detailArea")?.scrollIntoView({ behavior: "smooth" });
   }
 
   function renderProductComparison() {
     const chosen = coins.filter(p => selectedCompare.includes(p.id));
+
+    if (!$("compareResult")) return;
 
     if (!chosen.length) {
       $("compareResult").textContent = "هنوز محصولی برای مقایسه انتخاب نشده است.";
@@ -251,7 +295,6 @@
       </div>`;
   }
 
-  // جایگزینی توابع عمومی صفحه
   window.renderCoins = renderProducts;
   window.applyFilters = applyProductFilters;
   window.showCoin = showProduct;
@@ -279,7 +322,10 @@
         coins.some(p => p.id === id)
       );
 
-      write("masrouri-compare", selectedCompare);
+      if (typeof write === "function") {
+        write("masrouri-compare", selectedCompare);
+      }
+
       updateFilterOptions();
       renderProducts();
       renderProductComparison();
@@ -287,7 +333,7 @@
       const params = new URLSearchParams(location.search);
       const requested = params.get("code") || params.get("id");
 
-      if (requested && findCoin(requested)) {
+      if (requested && coins.some(p => p.id === requested)) {
         showProduct(requested, false);
       }
 
@@ -304,18 +350,20 @@
   $("coinTypeFilter")?.addEventListener("change", applyProductFilters);
 
   $("resetFilters")?.addEventListener("click", () => {
-    $("coinSearch").value = "";
-    $("coinTypeFilter").value = "همه";
+    if ($("coinSearch")) $("coinSearch").value = "";
+    if ($("coinTypeFilter")) $("coinTypeFilter").value = "همه";
     applyProductFilters();
   });
 
-  // همگام‌سازی اولیه
+  window.addEventListener("masrouri-prices-updated", () => {
+    renderProducts();
+    renderProductComparison();
+  });
+
   await loadCatalog();
 
-  // همگام‌سازی دوره‌ای
   refreshTimer = setInterval(loadCatalog, REFRESH_INTERVAL);
 
-  // همگام‌سازی لحظه‌ای
   db.channel("masrouri-public-catalog")
     .on("postgres_changes", {
       event: "*",
