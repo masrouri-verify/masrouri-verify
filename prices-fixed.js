@@ -52,6 +52,7 @@ function makeSnapshot(payload){
  }
 
  const bank={};
+
  Object.entries(BANK_SYMBOLS).forEach(([id,symbol])=>{
   bank[id]=read(symbol);
  });
@@ -67,18 +68,32 @@ function makeSnapshot(payload){
 function getPrice(coin){
  if(!snapshot||!coin)return null;
 
- if(coin.type==="عادی"){
-  const weight=normalizeWeight(coin.weight);
-  if(!Number.isFinite(weight)||weight<=0)return null;
+ if(coin.price_mode==="manual"){
+  const manual=Number(coin.price);
+  if(!Number.isFinite(manual)||manual<=0)return null;
 
   return {
-   price:weight*snapshot.gold.price*(900/750)*1.02,
+   price:manual,
+   stale:false,
+   basis:"قیمت ثبت‌شده توسط مدیریت"
+  };
+ }
+
+ if(coin.type==="عادی"){
+  const weight=normalizeWeight(coin.weight);
+  const assay=Number(coin.assay)||900;
+
+  if(!Number.isFinite(weight)||weight<=0||assay<=0)return null;
+
+  return {
+   price:Math.round(weight*snapshot.gold.price*(assay/750)*1.02),
    stale:snapshot.gold.stale,
    basis:"ارزش طلای عیار ۹۰۰ + ۲٪"
   };
  }
 
  const bank=snapshot.bank[coin.id];
+
  if(!bank)return null;
 
  return {
@@ -92,6 +107,7 @@ function saveHistory(){
  if(!snapshot?.gold?.price)return;
 
  let history=[];
+
  try{
   history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
  }catch(_){}
@@ -99,18 +115,39 @@ function saveHistory(){
  const now=Date.now();
  const last=history[history.length-1];
 
- // ذخیره حداکثر هر ۱۵ دقیقه برای جلوگیری از تکرار داده
  if(last&&now-last.t<15*60*1000)return;
 
- history.push({t:now,p:snapshot.gold.price});
+ history.push({
+  t:now,
+  p:snapshot.gold.price
+ });
 
- // نگهداری حداکثر ۳۰ روز داده
  const cutoff=now-30*24*60*60*1000;
  history=history.filter(x=>x.t>=cutoff).slice(-3000);
 
  try{
   localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
  }catch(_){}
+}
+
+function money(value){
+ return new Intl.NumberFormat("fa-IR",{
+  maximumFractionDigits:0
+ }).format(Math.round(value))+" تومان";
+}
+
+function formatTime(value){
+ if(!value)return "نامشخص";
+
+ const d=new Date(value);
+
+ if(Number.isNaN(d.getTime()))return "نامشخص";
+
+ return new Intl.DateTimeFormat("fa-IR",{
+  dateStyle:"short",
+  timeStyle:"short",
+  timeZone:"Asia/Tehran"
+ }).format(d);
 }
 
 function applySnapshot(data,fromCache){
@@ -144,38 +181,26 @@ function applySnapshot(data,fromCache){
  });
 
  const gold=document.getElementById("goldMetric");
+
  if(gold)gold.textContent=money(snapshot.gold.price);
 
  const full=document.getElementById("fullMetric");
  const fullCoin=window.findCoin&&window.findCoin("MSR-000001");
  const fullPrice=fullCoin&&getPrice(fullCoin);
+
  if(full)full.textContent=fullPrice?money(fullPrice.price):"—";
 
  const status=document.getElementById("marketStatus");
+
  if(status)status.textContent=statusText;
 
  window.dispatchEvent(new CustomEvent("masrouri-prices-updated"));
 }
 
-function money(value){
- return new Intl.NumberFormat("fa-IR",{maximumFractionDigits:0})
-  .format(Math.round(value))+" تومان";
-}
-
-function formatTime(value){
- if(!value)return "نامشخص";
- const d=new Date(value);
- if(Number.isNaN(d.getTime()))return "نامشخص";
- return new Intl.DateTimeFormat("fa-IR",{
-  dateStyle:"short",
-  timeStyle:"short",
-  timeZone:"Asia/Tehran"
- }).format(d);
-}
-
 async function updatePrices(){
  try{
   const response=await fetch(DATA_URL,{cache:"no-store"});
+
   if(!response.ok)throw new Error("HTTP "+response.status);
 
   const payload=await response.json();
@@ -188,6 +213,8 @@ async function updatePrices(){
   }catch(_){}
 
  }catch(error){
+  console.error("MASROURI price feed:",error);
+
   let cached=null;
 
   try{
@@ -196,12 +223,16 @@ async function updatePrices(){
 
   if(cached&&cached.gold&&cached.bank){
    applySnapshot(cached,true);
+
    statusText="اتصال برقرار نشد؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود.";
+
    const status=document.getElementById("marketStatus");
    if(status)status.textContent=statusText;
+
   }else{
    snapshot=null;
    statusText="دریافت نرخ ناموفق بود؛ قیمت ساختگی نمایش داده نمی‌شود.";
+
    const status=document.getElementById("marketStatus");
    if(status)status.textContent=statusText;
   }
